@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light;--ink:#1b2342;--go:#6a3fb5;--paper:#fff;--line:#c8cfd6}
+:root{color-scheme:light;--ink:#1b2342;--go:#6a3fb5}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:#dcefee;color:var(--ink);font:18px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden}
@@ -14,52 +14,39 @@ body{margin:0;background:#dcefee;color:var(--ink);font:18px/1.5 -apple-system,"P
 #fallback{position:fixed;inset:8px;display:grid;place-items:center}#fallback svg{width:100%;height:100%;min-height:0}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #labels div{position:absolute;left:0;top:0;white-space:nowrap;font-weight:700;will-change:transform}
-.place{font-size:14px;padding:1px 8px;border-radius:8px;background:rgba(255,255,255,.88)}
-.place.here,.place.goal{color:#fff;font-size:18px;padding:5px 12px;border-radius:12px;background:var(--ink)}
-.place.goal{background:var(--go)}
-header{position:fixed;top:12px;left:12px;right:12px;max-width:620px;margin:auto;background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-header svg{width:46px;height:46px;flex:none}
-h1{font-size:25px;line-height:1.2;margin:0}header p{margin:2px 0 0;font-size:16px;line-height:1.35}
+header{position:fixed;top:12px;left:12px;right:12px;max-width:620px;margin:auto;color:#fff;padding:10px;display:flex;gap:8px;align-items:center}
+header svg{width:36px;height:36px;flex:none;display:block}
+h1{font-size:25px;line-height:1.2;margin:0}header p{margin:2px 0 0}
 header>div{flex:1}
 button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;min-height:50px;padding:8px 10px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #ffb100;outline-offset:2px}
-#sound{width:50px;height:50px;padding:9px;flex:none;border:0;background:rgba(255,255,255,.16);color:#fff}#sound svg{width:100%;height:100%;display:block}
+#sound{width:46px;height:46px;padding:9px;flex:none;border:0;background:rgba(255,255,255,.16);color:#fff}#sound svg{width:100%;height:100%;display:block}
 #sound[aria-pressed=true]{background:#fff;color:var(--ink)}
 #mini svg{display:block;width:100%;height:auto}
 footer button{font-size:17px;padding:8px 4px}
-@media(max-width:380px){h1{font-size:22px}header p{font-size:15px}footer button{font-size:15.5px}}
-footer{position:fixed;left:12px;right:12px;bottom:14px;max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-footer small{grid-column:1/-1;justify-self:center;background:rgba(255,255,255,.9);border-radius:8px;padding:2px 10px;font-size:14px}
-#next{grid-column:1/-1;background:var(--go);border-color:var(--go);color:#fff;font-size:22px;min-height:68px}
+@media(max-width:380px){h1{font-size:22px}footer button{font-size:16px}}
+footer{position:fixed;left:12px;right:12px;bottom:14px;max-width:620px;margin:auto;display:flex;flex-wrap:wrap;gap:6px}
+#next{background:var(--go);border-color:var(--go);color:#fff;font-size:22px}
 #next:disabled{background:#fff;color:var(--ink);border-color:var(--ink)}
 #sheet{position:fixed;inset:0;background:#fff;overflow:auto;padding:22px 18px 28px}
-#sheet>div{max-width:620px;margin:auto}#sheet h2{font-size:30px;line-height:1.2;margin:0 0 10px}
+#sheet>div{max-width:620px;margin:auto}#sheet h2{line-height:1.2}
 #sheet svg{display:block;width:100%;height:auto;max-height:52vh}
 #sheet ol{font-size:21px;padding-left:1.4em;margin:14px 0}#sheet li{margin:8px 0}#sheet button{width:100%}
 #load{position:fixed;inset:auto 0 45%;text-align:center;font-weight:700}
 
-#home{position:fixed;left:0;right:0;bottom:0;max-height:76%;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 20px}
-#home>div{max-width:620px;margin:auto}#home h2{font-size:28px;line-height:1.2;margin:0 0 10px}
+#home{position:fixed;left:0;right:0;bottom:0;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 20px}
+#home>div{max-width:620px;margin:auto}#home h2{font-size:26px;line-height:1.2;margin:0}
 #home label{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px}
-select{font:inherit;font-weight:700;font-size:18px;color:var(--ink);background:#eef1f3;border:2px solid var(--ink);border-radius:12px;min-height:50px;padding:6px 10px;flex:1}
+select{font:inherit;font-weight:700;font-size:18px;color:var(--ink);background:#eef1f3;border:2px solid var(--ink);min-height:50px;padding:6px 10px;flex:1}
 select:focus-visible{outline:4px solid #ffb100}
-.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.go button{min-height:64px;font-size:20px;color:#fff;border:0;background:var(--c)}
-.go button:disabled{background:#e4e8eb;color:#4a5262;font-size:17px;line-height:1.25}.go small{display:block;font-weight:400;font-size:14px}
-#tasks{grid-template-columns:repeat(3,minmax(0,1fr))}
-#tasks button{padding:5px 2px}
-#home p{font-size:14px;margin:12px 0 0;color:#4a5262}
-#pick{display:flex;gap:9px;grid-column:1/-1}#pick button{flex:1}
-#tip{position:fixed;left:12px;right:12px;bottom:158px;max-width:620px;margin:auto;background:#fff3cf;border-radius:14px;padding:10px 14px;font-size:17px;line-height:1.4;font-weight:700}
+.go button{font-size:20px;color:#fff;border:0;background:var(--c)}
+.go button:disabled{background:#e4e8eb;color:#4a5262;font-size:17px;line-height:1.25}.go small{display:block;font-weight:400}
+#home p{font-size:14px;margin:8px 0 0;color:#4a5262}
+#tip{position:fixed;left:12px;right:12px;bottom:158px;max-width:620px;margin:auto;background:#fff3cf;padding:10px 14px;font-size:17px;font-weight:700}
 #mini{width:62px;min-height:44px;flex:none;border:0;padding:3px;border-radius:10px}
-header{gap:8px;padding:10px;box-shadow:0 5px 18px #162d4224}
-header svg{width:36px;height:36px;display:block}
-#sound{height:46px;width:46px}
 #home{border-top:1px solid #fff;box-shadow:0 -8px 32px #18335412;max-height:72%;padding-bottom:max(16px,env(safe-area-inset-bottom))}
-#home h2{font-size:26px}
-#home button:enabled,#next:enabled{box-shadow:inset 0 -3px 0 #14274821}
 button:enabled:active{filter:brightness(.93)}
-#say,#toast,#leave{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;border-radius:16px;background:#fff;box-shadow:0 3px 12px #19244c26;text-align:center;font-size:18px;font-weight:700;line-height:1.3;padding:8px 16px}
+#say,#toast,#leave{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#fff;text-align:center;font-size:18px;font-weight:700;padding:8px 16px}
 #say{pointer-events:none;white-space:pre-line}
 #toast{z-index:10;background:var(--ink);color:white;top:44%;pointer-events:none}
 #leave{bottom:16px}
@@ -67,21 +54,20 @@ button:enabled:active{filter:brightness(.93)}
 #return{background:var(--ink);color:white;margin-bottom:12px}
 #sheet [data-shut]{cursor:pointer}
 #home select{min-height:48px}
-.place{box-shadow:0 2px 6px #162d4215}
 @media(max-height:740px){
   #home{padding:10px 12px}#home h2{font-size:23px}#home label{margin-bottom:8px}
-  .go button{min-height:51px;padding:5px;font-size:19px}#home p{margin-top:7px}
-  #next{min-height:54px;font-size:20px}footer button{min-height:46px;padding:5px 2px}
-  footer{bottom:8px;gap:6px}#tip{bottom:120px;font-size:16px}#say{font-size:16px}
+  .go button{font-size:19px}
+  #next{font-size:20px}footer button{min-height:46px;padding:5px 2px}
+  footer{bottom:8px}#tip{bottom:120px;font-size:16px}#say{font-size:16px}
 }
-@media(max-width:390px){header{left:6px;right:6px;top:7px;gap:6px;padding:8px}header h1{font-size:21px}header p{font-size:15px}#mini{width:52px}#icon svg{width:30px}#pick select{font-size:16px;padding:4px}}
+@media(max-width:390px){header{left:6px;right:6px;top:7px;gap:6px;padding:8px}header h1{font-size:21px}#mini{width:52px}#icon svg{width:30px}}
 @media(min-width:900px),(orientation:landscape) and (max-height:600px){
   #home{top:12px;bottom:12px;left:auto;right:12px;width:clamp(326px,38vw,484px);border-radius:24px;max-height:none;display:flex;flex-direction:column}
   #home>div{margin:auto 0}#home label{flex-wrap:wrap}
 }
 @media(orientation:landscape) and (max-height:550px){
-  header{top:6px;padding:5px 10px}header h1{font-size:20px}#mini{width:46px}header p{font-size:15px}
-  footer{grid-template-columns:2.1fr 1fr 1fr 1.2fr}#next{grid-column:auto;font-size:17px}
+  header{top:6px;padding:5px 10px}header h1{font-size:20px}#mini{width:46px}
+  #next{font-size:17px}
   #tip{bottom:70px;padding:6px 12px;max-height:17vh}#say{white-space:normal;font-size:15px;padding:5px 9px}
 }
 
@@ -91,10 +77,9 @@ button:enabled:active{filter:brightness(.93)}
 .grp h3{font-size:17px;line-height:1.25;margin:0 0 7px;color:#1b2342}
 .grp>div{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .grp button{min-height:54px;padding:4px 2px}.grp .exam{grid-column:span 2}
-#tour{min-height:54px}#home h2{margin-bottom:7px}.grp .no{font-size:25px}.grp .no:disabled{font-size:18px}.grp small{font-size:clamp(11px,3.2vw,13px)}
-#kinbox>div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#kinbox select{background:#fff;min-height:54px;margin:0}
-#home p{margin-top:8px}@media(max-width:899px) and (orientation:portrait){#home{max-height:76%;padding-top:12px}}#home #where{background:#1b2342;color:#fff;border-radius:16px;padding:9px 11px;margin-bottom:10px;flex-wrap:nowrap}#where select{background:#fff}
-@media(max-height:740px){.go{gap:7px}.grp{padding:6px 9px 8px}.grp h3{font-size:16px;margin-bottom:4px}.grp button,#kinbox select{min-height:46px}#home #where{padding:6px 9px;margin-bottom:7px}}
+#home h2{margin-bottom:7px}.grp .no{font-size:25px}.grp .no:disabled{font-size:18px}.grp small{font-size:clamp(11px,3.2vw,13px)}
+#home #where{background:#1b2342;color:#fff;border-radius:16px;padding:9px 11px;margin-bottom:10px;flex-wrap:nowrap}#where select{background:#fff}
+@media(max-height:740px){.go{gap:7px}.grp{padding:6px 9px 8px}.grp h3{font-size:16px;margin-bottom:4px}.grp button{min-height:46px}#home #where{padding:6px 9px;margin-bottom:7px}}
 /* 共同控制項表面。不改首頁分組、字串與按鈕點選範圍。 */
 :root{--lift:0 2px 4px #13294815,0 7px 18px #13294819;--round:16px;--edge:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #13294822}
 header,#tip,#say,#leave,#toast{box-shadow:var(--lift);border-radius:var(--round)}
@@ -106,7 +91,6 @@ footer button:not(#next),#next:disabled{box-shadow:0 2px 6px #162d4219,inset 0 -
 footer button,select,#home button,#sound,#mini{border-radius:13px}
 #say{border:1px solid #e2eaef;padding-block:7px}
 #sound,#mini{box-shadow:inset 0 0 0 1px #ffffff26}
-.place:not(.here,.goal){background:#fffffff0;box-shadow:0 1px 2px #14284c18,0 3px 8px #14284c0d}
 @media(prefers-reduced-motion:no-preference){
   button:enabled{transition:filter .12s,box-shadow .12s}
   @media(hover:hover){button:enabled:hover{filter:brightness(1.06)}}
@@ -124,9 +108,9 @@ header:has(#lookBack:not([hidden])) h1{font-size:clamp(16px,5vw,23px)}
   #home{max-height:65%;padding:10px 13px 12px}
   #home h2{font-size:23px;margin-bottom:6px}
   #home #where{padding:5px 8px;margin-bottom:7px}
-  #where select,.grp button,#kinbox select,#tour{min-height:46px}
+  #where select,.grp button{min-height:46px}
   .go{gap:7px}.grp{padding:6px 9px 8px}.grp h3{font-size:16px;margin-bottom:5px}
-  #home p{margin-top:5px}#kinbox>div{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+  #home p{margin-top:5px}
 }
 #mapTools,#mapCard,#tourBar{position:fixed;display:flex;align-items:center;gap:5px;padding:4px;border-radius:17px;box-shadow:var(--lift);background:#fffffffa}
 #mapTools button,#tourBar button,#mapCard button,#mapCard select{min-height:44px;padding:5px 9px;font-size:16px;border:0;background:#edf3f5;border-radius:12px}
@@ -149,32 +133,23 @@ header:has(#lookBack:not([hidden])) h1{font-size:clamp(16px,5vw,23px)}
 #labels .stem:before{content:"";width:5px;height:5px;border:1px solid white;border-radius:50%;background:var(--tone);position:absolute;left:-3px;top:-3px}
 @media(max-width:599px){#labels .place{font-size:13px;line-height:18px;padding:2px 5px 2px 3px;gap:3px}#labels .place svg{width:17px;height:17px}}
 #restrooms{width:min(350px,94vw);border:none;border-radius:22px;color:var(--ink);box-shadow:var(--lift);padding:18px}
-#restrooms::backdrop{background:#13274470}#restrooms h2{font-size:22px;margin:0 0 10px}
-#restrooms button{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+#restrooms::backdrop{background:#13274470}#restrooms h2{font-size:22px;margin:0}
+#wcList button{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:8px}
 #restrooms svg{width:26px;height:26px}
 /* 領藥前可先改去繳費。繳費後的兩個去向共用原本的主按鈕列。 */
 #tip[data-pay="true"]{display:flex;gap:8px;align-items:center;padding:8px 10px;min-height:60px}
 #tipLine{flex:1}
 #payFirst{font-size:16px;min-height:44px;white-space:nowrap;padding:5px 8px}
-footer[data-paid="true"] #next{grid-column:span 2;font-size:clamp(17px,5vw,22px)}
 #sheetPay,#sheetHome,#sheetFlow,#sheetWorse{margin-block:6px}
 #sheetTip:empty,#sheetEnd:empty{display:none}
 #sheet[data-paid="true"] #sheetPay{background:var(--go);color:white;border-color:var(--go)}
 #sheet[data-paid="true"] #return{background:white;color:var(--ink)}
 @media(orientation:landscape) and (max-height:550px){
-  footer[data-paid="true"]{grid-template-columns:1.85fr 1fr .85fr 1fr 1.12fr}
-  footer[data-paid="true"] #next{grid-column:auto;font-size:16px}
   #tip[data-pay="true"]{padding:4px 9px;min-height:52px}
 }
 /* 問答只在步行畫面啟用，固定入口和原來的三個次要操作共用一列。 */
-footer.askMode{grid-template-columns:3.4fr 4.4fr 5.4fr 5.4fr;column-gap:5px}
-footer.askMode>button:not(#next),#askOpen{font-size:clamp(13px,4.18vw,17px);padding-inline:1px}
 #askBox{display:contents}
 #askOpen,#askGo{background:#006c65;border-color:#005852;color:white}
-@media(orientation:landscape) and (max-height:550px){
-  footer.askMode{grid-template-columns:2.2fr 1fr 1.1fr 1.35fr 1.35fr}
-  footer.askMode>button:not(#next),#askOpen{font-size:clamp(13px,2.65vw,16px)}
-}
 #askBox .askHint{position:fixed;left:0;top:0;width:44px;height:44px;min-height:44px;border:none;padding:0;background:none;display:grid;place-items:center;box-shadow:none;color:white;overflow:visible}
 .askHint::before{content:"？";display:block;width:27px;height:27px;border:2px solid white;border-radius:50% 50% 50% 6px;background:#006c65;box-shadow:0 2px 5px #1123414d;font:800 20px/27px sans-serif}
 .askHint span{position:absolute;transform:translate(-50%,-50%);width:max-content;min-width:86px;white-space:pre;background:#fff;color:#123457;border:1px solid #216263;border-radius:9px;font-size:15px;line-height:19px;padding:2px 4px;box-shadow:var(--lift)}
@@ -205,27 +180,14 @@ body:has(#askDialog[open]) :is(header,#say,#toast,footer>button,#askOpen,.askHin
 #shade,#veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,#142c4200 39%,#142c4226 100%)}
 #shade[data-turn="true"]{background:radial-gradient(ellipse,#142c4200 35%,#142c4245 100%)}
 #veil{background:#e6efef;opacity:0}
-footer,footer.askMode,footer[data-paid="true"]{display:flex;flex-wrap:wrap;gap:6px}
-footer button{min-width:0}
 footer>button,#askOpen{flex:1 0 0;padding-inline:1px;white-space:nowrap}
-footer.askMode>button:not(#next),#askOpen{font-size:clamp(13px,4vw,17px)}
 footer #flat,#askOpen{flex-grow:1.35}
-.primary{display:flex;flex:0 0 100%;gap:6px;min-width:0}
+.primary{display:flex;flex:0 0 100%;gap:6px}
 #next{flex:1 1 auto;min-height:56px}
-#payReturn{flex:0 0 32%;font-size:clamp(14px,4vw,17px)}
-footer:has(#payReturn:not([hidden])) #next{font-size:clamp(16px,5vw,22px)}
 footer[data-stage="play"] #flat{flex-grow:2}
-footer[data-stage="wait"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:4px}
-footer[data-stage="wait"] #cheat{grid-column:1/-1}
-footer[data-stage="wait"] .primary{grid-column:span 9}
-footer[data-stage="wait"] :is(#back,#worse,#askOpen){grid-column:span 3}
-footer[data-stage="wait"] :is(#worse,#askOpen){font-size:clamp(12px,3.85vw,17px)}
-footer[data-stage="wait"] #next{font-size:clamp(15px,4.7vw,21px)}
-footer[data-stage="wait"] #previewClinic{grid-column:span 6}
-footer[data-stage="follow"] :is(#worse,#askOpen){flex-grow:1.45}
 #track{flex:2.5;position:relative;display:flex;align-items:center;border-radius:14px;background:white;box-shadow:0 2px 8px #14274822}
-#seek{width:100%;margin:0 10px;height:44px;min-width:0;cursor:pointer;accent-color:var(--go)}
-#ticks{position:absolute;inset:6px 18px;pointer-events:none}
+#seek{width:100%;height:44px;min-width:0;cursor:pointer;accent-color:var(--go)}
+#ticks{position:absolute;inset-block:6px;pointer-events:none}
 #ticks i{position:absolute;background:var(--go);width:3px;height:7px;border-radius:2px}
 #cheat{flex:0 0 100%;border-radius:16px;background:white;padding:9px 12px;box-shadow:0 2px 12px #14274826;max-height:24vh;overflow:auto;overscroll-behavior:contain;text-align:left}
 #cheatMap{float:right;border:0;width:clamp(62px,19vw,96px);padding:0;margin:0 0 3px 6px;overflow:hidden}
@@ -234,10 +196,10 @@ footer[data-stage="follow"] :is(#worse,#askOpen){flex-grow:1.45}
 #cheat li::marker{color:var(--go)}
 #notice{clear:both;font-size:clamp(13px,3.7vw,16px);margin:5px 0 0;color:#415366}
 #home h2{display:inline-block}
-#flowHome{float:right;min-height:44px;padding:4px 10px;font-size:17px;margin-bottom:5px}
+#flowHome{float:right}
 #where{clear:both}
-#home #busy{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-bottom:7px;padding:4px 11px;font-size:17px;text-align:left;background:#fff;color:#1b2342;border:2px solid var(--busy,#8b93a5)}
-#busy b{color:var(--busy,#4a5262)}#busy small{margin-left:auto;font-size:13px;color:#4a5262}
+#home #busy{display:flex;align-items:center;width:100%;min-height:44px;margin-bottom:7px;padding-block:4px;text-align:left;background:#fff;color:#1b2342;border:2px solid var(--busy,#8b93a5)}
+#busy b{color:var(--busy,#4a5262)}#busy small{margin-left:auto;color:#4a5262}
 .busyBars{display:flex;align-items:end;gap:3px;height:20px}.busyBars i{width:6px;height:9px;border-radius:2px;background:#d9dee6}.busyBars i:nth-child(2){height:14px}.busyBars i:nth-child(3){height:20px}.busyBars i.on{background:var(--busy)}
 #busyList{display:grid;grid-template-columns:1fr auto;gap:0;margin:8px 0}#busyList>*{margin:0;padding:9px 2px;border-bottom:1px solid #dfe4ea}#busyList dd{font-weight:800;text-align:right}
 .instructions{color:var(--ink);border:0;border-radius:22px;padding:18px;width:min(94vw,520px);max-height:92dvh;font-size:19px;line-height:1.5}
@@ -264,9 +226,44 @@ button.urgent{color:white;background:#a1263e;border-color:#a1263e}
 @media(orientation:landscape) and (max-height:550px){
   #cheat{position:fixed;left:6px;top:24vh;max-height:44vh;width:33vw}
   #cheatMap{width:52px}#cheat ol{font-size:15px}
-  footer.askMode,footer[data-paid="true"],footer{gap:4px;bottom:4px}
+  footer{gap:4px;bottom:4px}
   footer button,footer #next{min-height:44px;padding-block:2px}
 }
+/*fpv*/#mapTools [aria-pressed=true],#fpvWalk[aria-pressed=true],#fpvHold{color:#fff;background:#006c65}#fpvTop{order:-3}#fpvWalk{order:-2}.fpv header{flex-wrap:wrap;gap:3px;padding:4px}.fpv h1{font-size:16px;overflow-wrap:anywhere}.fpv header button,.fpv footer button:not(#next){font-size:16px}.fpv header button{min-height:44px;padding:2px 1px;flex:none}.fpv :is(#sub,#sound,#icon,footer>button:not(#fpvGo,#fpvHold),.primary,#cheat){display:none}#fpvMap{width:90px;order:2;overflow:hidden;position:relative}#fpvMap:not([data-fp2=""]):after{content:attr(data-fp2);position:absolute;bottom:3px;left:0;right:0;background:#fff;line-height:18px}#fpvMap svg{width:100%;height:54px;display:block;border-radius:8px}#fpvHold{order:-2;touch-action:none;user-select:none;-webkit-touch-callout:none}#fpvGo{order:-1}body:has(#askDialog[open]) #fp2Ways{visibility:hidden}#mapCard #fpvAt{font-size:16px}#fp2Ways{order:-3;display:flex;flex:0 0 100%;gap:6px;justify-content:center}#fp2Ways button{flex:1;max-width:134px;min-height:44px;padding:2px;background:#e2f6f2;border-color:#006c65;color:#004d48}#fp2Ways button:active{background:#fff}.fpv #toast{top:auto;bottom:max(122px,25vh);font-size:16px;padding:7px 9px}#fp2Map{padding:10px;width:min(94vw,410px);background:#fff;color:var(--ink);border:0;border-radius:18px;text-align:center}#fp2Map::backdrop{background:#12204388}#fp2Map svg{width:100%;height:min(58vh,360px);display:block;margin:5px auto}#fp2Map button{font-size:16px;margin:2px;min-height:44px;padding:4px 14px}#fp2Above{color:#fff;background:#006c65}@media(orientation:portrait)and (min-width:350px){#fp2Ways.fp2End{flex:0 0 54px}.fpv:has(.fp2End) #toast{bottom:72px}}@media(orientation:portrait)and (min-width:350px)and (max-height:740px){.fpv:has(.fp2End) #toast{bottom:58px;padding-block:3px}}@media(max-width:500px){#home{max-height:57%}#mapTools [aria-pressed]{flex:1 0 45%}#mapCard :is(button,select,strong){font-size:16px;max-width:108px;padding:2px}}@media(orientation:landscape)and (min-width:760px){.fpv footer.askMode{max-width:none;flex-wrap:nowrap}.fpv #fp2Ways{flex:0 0 min(34%,296px);margin-right:auto}.fpv :is(#fpvHold,#fpvGo){max-width:92px}.fpv #askOpen{max-width:110px}.fpv #toast{bottom:72px;left:12px;transform:none}}/*/fpv*/
+/* arr */
+#arrResume{width:100%;background:#006c65;color:white;margin-bottom:6px}
+#arrResume:not([hidden])+h2{display:none}
+#home :is(#tour,#flowHome){font-size:16px;min-height:44px;padding:3px 6px;margin-bottom:6px}
+#tour{color:white;background:#08736d;border-color:#08736d}
+#home #busy{gap:5px;padding-inline:6px;font-size:16px}
+#busy #busyTime{text-align:right;font-size:15px}
+#kinbox>div{grid-template-columns:1fr}
+#arrExtra,#arrGroups,#arrNumbers,#arrTo{display:grid;gap:6px;grid-template-columns:repeat(2,1fr);margin-top:8px}
+#arrNumbers{grid-template-columns:repeat(3,1fr)}
+#arrTo{grid-template-columns:1.15fr 1fr 1.5fr minmax(44px,.95fr) 1.15fr;gap:4px}
+#arrGroups [aria-pressed=true],#arrTo button{background:var(--c,#1b2342);color:white;border:0}
+#arrBeds button,#arrTo button,#arrExtra button{min-height:48px;font-size:18px;padding:4px}
+#arrPanel #cheat{position:static;width:auto;max-height:none;margin-top:12px}
+#arrPanel li{margin:0}
+#arrPanel #cheat ol{font-size:16px}
+#arrWait{order:1;flex-basis:100%;text-align:center}
+header:has(~footer[data-stage="wait"]:not([hidden])) h1{font-size:19px}
+footer #sub{flex:0 0 100%;margin:0;background:#fff0bf;color:#702629;padding:8px 12px;border-radius:12px;font-size:20px;line-height:1.35;font-weight:700;box-shadow:var(--lift)}
+footer.askMode>button:not(#next),#askOpen,#arrMore,#lookBack,header p{font-size:16px}
+footer #askOpen{order:1}
+#arrMore{min-width:60px}
+#arrTo button,#arrNumbers button[data-bed=pc]{font-size:16px;padding-inline:1px}
+#flowPanel{max-width:94vw}
+body:has(#askDialog[open]) footer #sub{visibility:hidden}
+#flowPanel .bar button{flex:none}
+#arrPanel,#arrBeds,#flowPanel{overflow:auto;overscroll-behavior:contain}
+footer[data-arr] .primary{flex-wrap:wrap;min-height:92px;align-content:end}
+footer[data-arr] .primary :is(#next,#arrHome,#arrMore){min-height:48px;padding:5px}
+footer[data-arr] :is(#next,#arrHome){flex:1;font-size:19px}
+footer[data-arr="kin"] #arrHome{order:-1;background:var(--go);border-color:var(--go);color:white}
+footer[data-arr="kin"] #next{background:white;color:var(--ink)}
+footer[data-arr="kin"] #arrHome,footer[data-arr="two"] #next{flex-basis:100%}
+/*rob*/#home{z-index:1;overflow-anchor:none}#load{bottom:auto;top:12%;margin:auto}@media(min-width:900px),(orientation:landscape)and (max-height:600px){#load{right:44%;top:45%}}#mapCard{z-index:2}#track{min-height:44px;touch-action:none;cursor:grab}#seek{pointer-events:none;margin:0 14px}#ticks{inset-inline:22px}#sheet{width:100%;height:100%;max-height:none;max-width:none;border:0;margin:0;color:inherit;padding-top:0}.robBar,.instructions .bar:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;position:sticky;top:0;background:#fff;padding-block:8px;z-index:1}#sheet #close,.instructions .bar>button,#cancelWC{width:auto;flex:none;font-size:16px;white-space:nowrap;padding:6px;min-height:44px;margin:0}#sheet h2{font-size:21px;margin:0}#home:not([hidden])~#toast{left:var(--rx,50%);top:var(--ry,18%);max-width:var(--rw,94%);max-height:var(--rh);overflow:auto;transform:translate(-50%,-50%);font-size:16px;padding:6px}footer.askMode>button:not(#next),footer.askMode #askOpen{white-space:normal;font-size:clamp(14px,4vw,17px);line-height:1.2}footer[data-stage=wait] #next{text-wrap:balance;line-height:1.25}@media(max-width:399px){#bigmap[data-route=true] svg>text,#bigmap[data-exit=false] [data-exit-tag] text,#bigmap[data-route=false] svg>text[fill=white]{display:none}#bigmap[data-route=true] svg>text.robWait{display:block}#sheet{padding-inline:10px}.instructions{padding:12px}}@media(max-width:299px){header{flex-wrap:wrap;max-height:34vh;overflow:auto;padding:5px;gap:3px;justify-content:space-evenly}header>div{flex-basis:100%;order:-5}#lookBack{order:0}header h1{font-size:16px}header p{font-size:14px;line-height:1.2}header #mini{width:44px}#mapTools,#tourBar{flex-wrap:nowrap;overflow:auto;justify-content:start}#mapTools button,#mapTools [aria-pressed],#tourBar>*{flex:none}footer,footer[data-stage=wait]{display:flex;overflow:auto;max-height:38vh;inset-inline:6px}footer>button,footer.askMode #askOpen{flex-basis:100%;white-space:normal}footer .primary,.instructions .bar,.robBar{flex-wrap:wrap}.primary>*{min-width:100%}#cheat{max-height:20vh}footer .primary{order:-1}footer,header{overscroll-behavior:contain}#say,#tip{max-height:14vh;overflow:auto;padding:4px;font-size:16px}#tip[data-pay=true]{display:block}.instructions .bar:last-child{position:static}.instructions h2,#sheet h2{font-size:17px}#home .grp:not(#kinbox)>div,#arrTo,#arrNumbers{grid-template-columns:1fr 1fr}#arrExtra{grid-template-columns:1fr}}@media(min-width:400px){#robKey{display:none}}#robKey{margin:6px 0;font-size:16px;font-weight:700}#robKey span:before{content:"";display:inline-block;background:var(--dot);width:.72em;height:.72em;border-radius:50%;margin-right:4px}#robKey span{display:inline-block}@media(max-width:340px){#robKey span{max-width:100%}}/*/rob*/
 </style>
 </head>
 <body>
@@ -275,11 +272,11 @@ button.urgent{color:white;background:#a1263e;border-color:#a1263e}
 <div id="shade" hidden></div><div id="veil" hidden></div>
 <div id="labels"></div>
 <div id="mapTools" role="group" aria-label="地圖操作" hidden><button id="zoomOut" aria-label="縮小地圖" data-zoom>−</button><button id="zoomIn" aria-label="放大地圖" data-zoom>＋</button><button id="fitMap">回到全圖</button></div>
-<div id="mapCard" hidden><strong id="spotName"></strong><select id="pickEnd" aria-label="選擇要去的位置" hidden></select><button id="take">帶我去</button><button id="hideCard" aria-label="關閉地點">關閉</button></div>
+<div id="mapCard" hidden><strong id="spotName"></strong><select id="pickEnd" aria-label="選擇要去的位置" hidden></select><button id="take">帶我去</button><button id="hideCard" aria-label="關閉地點">關閉</button><span id="arrWait" hidden>就是家屬等待區那排椅子</span></div>
 <div id="tourBar" hidden><span id="tourCount"></span><button id="prevTour">上一站</button><button id="pauseTour">暫停</button><button id="nextTour">下一站</button></div>
-<dialog id="restrooms" aria-labelledby="wcTitle"><h2 id="wcTitle">上廁所</h2><div id="wcList"></div><button id="cancelWC">取消</button></dialog>
+<dialog id="restrooms" aria-labelledby="wcTitle"><div class="robBar"><h2 id="wcTitle">上廁所</h2><button id="cancelWC">取消</button></div><div id="wcList"></div></dialog>
 <p id="load">正在準備急診室…</p>
-<header hidden><span id="icon"></span><div aria-live="polite"><h1 id="title"></h1><p id="sub"></p></div>
+<header hidden><span id="icon"></span><div id="arrHeading" aria-live="polite"><h1 id="title"></h1><p id="sub"></p></div>
 <button id="sound" aria-pressed="false" aria-label="念出來"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button><button id="mini" aria-label="打開平面路線圖" hidden></button></header>
 <button id="leave" hidden>回首頁</button>
 <div id="say" hidden></div><div id="toast" role="status" hidden></div>
@@ -292,34 +289,43 @@ button.urgent{color:white;background:#a1263e;border-color:#a1263e}
 </section>
 <div class="primary">
   <div id="track" hidden><div id="ticks"></div><input type="range" id="seek" min="0" step="0.1" aria-label="路線播放進度"></div>
-  <button id="next"></button><button id="payReturn" hidden>帶我回去</button>
+  <button id="next"></button><button id="arrHome" hidden>接下來要去哪？</button><button id="arrMore" aria-haspopup="dialog" hidden>更多</button>
 </div>
-<button id="back">回首頁</button><button id="again">再播一次</button><button id="flat">看路線小抄</button>
-<button id="previewClinic" hidden>先看等一下怎麼走</button><button id="worse" class="urgent" hidden>症狀加重了</button>
+<button id="back">回首頁</button><button id="flat">看路線小抄</button>
 </footer>
-<section id="home"><div><h2>你想做什麼？</h2>
-<button id="flowHome" aria-haspopup="dialog">看診流程</button>
+<dialog id="arrPanel" class="instructions" aria-label="更多">
+<div class="bar"><h2>更多</h2><button id="arrClose">關閉</button></div>
+<div id="arrExtra"><button id="previewClinic" hidden>先看等一下怎麼走</button><button id="payReturn" hidden></button>
+<button id="again" hidden>再播一次</button><button id="worse" class="urgent" hidden>症狀加重了</button></div>
+</dialog>
+<dialog id="arrBeds" class="instructions" aria-label="家人在哪一床">
+<div class="bar"><h2>家人在哪一床</h2><button id="arrCancel">取消</button></div>
+<div id="arrGroups"></div><div id="arrNumbers"></div></dialog>
+<section id="home"><div><button id="arrResume" hidden>回到候診畫面</button><h2>你想做什麼？</h2>
+<div><button id="tour">第一次來？看急診室導覽</button>
+<button id="flowHome" aria-haspopup="dialog">看診流程</button></div>
 <label for="from" id="where">我在<select id="from"></select></label>
 <button id="busy" aria-haspopup="dialog"><span class="busyBars" aria-hidden="true"><i></i><i></i><i></i></span><span>忙碌程度 <b id="busyWord">讀取中</b></span><small id="busyTime"></small></button>
 <div class="go" id="go"></div>
 <p>測試版：路線和距離還沒到現場核對。</p></div></section>
-<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" hidden><div><h2 id="stitle"></h2><div id="bigmap"></div><p id="sheetNotice"></p><p id="sheetTip"></p><ol id="list"></ol><p id="sheetEnd"></p><button id="sheetPay" hidden></button><button id="return" hidden>帶我回去</button><button id="sheetFlow" hidden>看完診，接下來呢？</button><button id="sheetWorse" class="urgent" hidden>症狀加重了</button><button id="close">回到3D帶路</button><button id="sheetHome" hidden>回首頁</button></div></section>
+<dialog id="sheet" aria-modal="true" aria-labelledby="stitle" hidden><div><div class="robBar"><h2 id="stitle"></h2><button id="close">回到3D帶路</button></div><div id="bigmap"></div><div id="robKey"></div><p id="sheetNotice"></p><p id="sheetTip"></p><ol id="list"></ol><p id="sheetEnd"></p><button id="sheetPay" hidden></button><button id="return" hidden></button><button id="sheetFlow" hidden>看完診，接下來呢？</button><button id="sheetWorse" class="urgent" hidden>症狀加重了</button><button id="sheetHome" hidden>回首頁</button></div></dialog>
 <dialog id="flowPanel" class="instructions" aria-labelledby="flowTitle">
 <div class="bar"><h2 id="flowTitle">看診流程</h2><button id="flowClose">關閉</button></div>
 <ol id="flowText"></ol><p>手機不會通知，請留意廣播</p>
-<button id="flowWait" hidden>帶我回候診區</button><button id="flowBack" hidden>帶我回去</button>
+<button id="flowWait" hidden>帶我回候診區</button>
+<div id="arrRef" hidden><strong>醫師請你去</strong><div id="arrTo"></div></div>
 <div class="bar"><button id="flowWorse" class="urgent">症狀加重了</button><button id="flowRead">念出來</button></div>
 </dialog>
 <dialog id="busyPanel" class="instructions" aria-labelledby="busyTitle">
 <div class="bar"><h2 id="busyTitle">目前忙碌程度</h2><button id="busyClose">關閉</button></div>
 <p id="busyLead"></p><dl id="busyList"></dl><p id="busyNote"></p></dialog>
 <dialog id="urgentPanel" class="instructions" aria-labelledby="urgentTitle">
-<div class="bar"><h2 id="urgentTitle">症狀加重了</h2><button id="urgentRead">念出來</button><button id="urgentClose">關閉</button></div>
-<p id="urgentText"></p><label>從哪裡出發<select id="urgentStart"></select></label>
+<div class="bar"><h2 id="urgentTitle">症狀加重了</h2><button id="urgentClose">關閉</button></div>
+<p id="urgentText"></p><button id="urgentRead">念出來</button><label>從哪裡出發<select id="urgentStart"></select></label>
 <label id="clinicLabel">原看診區<select id="urgentClinic"></select></label>
 <button id="toNurse" hidden>帶我去護理站</button><button id="toClinic">帶我去原看診區</button>
 <p id="urgentNote" role="status"></p></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js" async id="robLib" onerror="this.dataset.failed=1"></script>
 <script>
 {
 /* LAYOUT_BEGIN
@@ -410,7 +416,7 @@ const ROOMS = [
   room('k39','',[780,275,853,329],{lock:true},[],'n'),
   room('pay','批價掛號',[853,275,908,329],{lock:false,c:C.brown,kind:'desk'},[['e',291,16,'-']],'s'),
   room('tri','檢傷分類',[780,373,842,402],{lock:false,c:C.teal,kind:'desk'},[],'nswe'),
-  room('waiting','家屬等待區',[597,370,684,429],{lock:false,c:C.teal,kind:'seats'},[],'nswe'),
+  room('waiting','家屬等待區',[597,370,684,429],{lock:false,c:C.teal,kind:'seats',label:'候診區'},[],'nswe'),
   room('k40','',[684,375,727,462],{lock:true,kind:'cart'},[['w',391,25,'slide']]),
   room('ambulance','救護車入口',[727,406,786,459],{lock:false,c:C.teal,kind:'passage'},[['n',757,30,'slide'],['s',757,36,'pair']]),
   room('wash','除汙室',[786,406,850,459],{lock:false,c:C.teal},[['w',433,22,'slide','wash']]),
@@ -612,7 +618,7 @@ const EMERGENCY=[
   {n:'急3',box:[873,196,888,224]},{n:'急5',box:[802,289,816,318]}
 ]
 const EAST=757,EXIT_X=451
-const N={surgWest:[575,SURG_Y,'外科處理室旁邊'],medWest:[575,MED_Y,'留觀區護理站旁邊'],in:[911,400],h1:[911,350,'入口前方'],tri:[805,350],h4:[575,350,byId.waiting.lock?'中央走道':'家屬等待區前面'],
+const N={surgWest:[575,SURG_Y,'外科處理室旁邊'],medWest:[575,MED_Y,'留觀區護理站旁邊'],in:[911,400],h1:[911,350,'入口前方'],tri:[805,350],h4:[575,350,byId.waiting.lock?'中央走道':'候診區前面'],
  payJ:[881,350,'批價掛號櫃台前面'],pay:[881,336],cprJ:[EAST,260,'急救室前面'],cprDoor:[EAST,GATE.y+12],
  bay:[EAST,433,'救護車入口裡面'],wash:[779,433],
  pharmacyJ:[933,350,'批價掛號旁的走廊口'],pharmacyPair:[933,122,'雙開門'],pharmacy:[933,39],
@@ -629,16 +635,16 @@ const LINKS=['in-h1','h1-payJ','payJ-tri','payJ-pay','ctJ-bay','bay-wash','tri-c
 // end的p為門或床尾，out指向走道，side決定迎接者站畫面哪邊，depth是退到走道的距離。
 const END=Object.create(null)
 LINKS.push([GATE.from,GATE.to,null,GATE])
-END.cprDoor={q:byId.cpr,p:worldPt([GATE.x,GATE.y]),out:normal.s,side:-1,depth:2.85,gate:true}
+END.cprDoor={q:byId.cpr,p:worldPt([GATE.x,GATE.y]),out:normal.s,side:-1,depth:3.38,gate:true}
 for(const d of DOORS)if(d.node){
-  const [side,depth]={in:[1,3.8],wash:[-1,2.54],xrExit:[1,3.65],pharmacy:[-1,3.65],ct:[1,3.45],plaster:[1,2.35],wc1:[1,2.25],wc2:[-1,2.25],wc3:[-1,1.35],wc4:[-1,2.55],dirtd:[-1,2.28]}[d.node]
+  const [side,depth]={in:[1,3.8],wash:[-1,2.69],xrExit:[1,4.06],pharmacy:[-1,3.65],ct:[1,3.45],plaster:[1,2.57],wc1:[1,2.44],wc2:[-1,2.44],wc3:[-1,2.49],wc4:[-1,2.8],dirtd:[-1,2.45]}[d.node]
   END[d.node]={q:d.q,p:worldPt(d.p),out:d.out,side,depth,door:d}
 }
 const [waterX,waterTop,,waterBottom]=byId.water.box
-END.water={q:byId.water,p:worldPt([waterX,(waterTop+waterBottom)/2]),out:[-1,0],side:-1,depth:1.54,machine:true}
-END.nurse={q:byId.nurse,p:worldPt([522,329]),out:normal.s,side:-1,depth:2.5}
+END.water={q:byId.water,p:worldPt([waterX,(waterTop+waterBottom)/2]),out:[-1,0],side:-1,depth:2.72,machine:true}
+END.nurse={q:byId.nurse,p:worldPt([522,329]),out:normal.s,side:-1,depth:2.39}
 END.pay={q:byId.pay,p:worldPt([881,329]),out:normal.s,side:1,depth:2.94,counter:true}
-END.tri={q:byId.tri,p:worldPt([805,373]),out:[0,-1],side:1,depth:2.55}
+END.tri={q:byId.tri,p:worldPt([805,373]),out:[0,-1],side:1,depth:2.67}
 for(const z of ZONES){
   let last=z.k==='U'?'c2':'c1'
   for(const [i,x] of BEDX.entries()){
@@ -684,7 +690,7 @@ for(const d of CLINICS){
   const neighbor=CLINICS.find(o=>o!==d&&o.face===face&&inside([(o.box[0]+o.box[2])/2,(o.box[1]+o.box[3])/2],q.box))
   const side=neighbor?Math.sign(dot([mid[0]-(neighbor.box[0]+neighbor.box[2])/2,mid[1]-(neighbor.box[1]+neighbor.box[3])/2],axis))||1:1
   Object.assign(d,{q,p,out,axis,side,stop,c:CLINIC_COLORS[no],name:no+'診'})
-  END[id]={q,p:worldPt(d.clnSeat),out,side,depth:1.68,clinic:d}
+  END[id]={q,p:worldPt(d.clnSeat),out,side,depth:2.12,clinic:d}
 }
 N.warmWest=[EXIT_X,212.5,'留觀區走道']
 // 走廊淨寬17像素，標線北側7像素。色帶寬6.36，置於溫箱床尾與標線之間。
@@ -697,7 +703,7 @@ for(const bed of extraCots){
   const {id,q,x,y,box:[l,t,r,b],out,side}=bed
   N[id]=id==='pc'?[568,MED_Y]:id==='bell'?[563,MED_Y]:id==='warm'?[495,y]:[x,q.id==='surg'?SURG_Y:MED_Y]
   const foot=add([x,y],out,(bed.horizontal?r-l:b-t)/2)
-  END[id]={q,bed,p:worldPt(foot),out,side,depth:bed.horizontal?1.81:1.58}
+  END[id]={q,bed,p:worldPt(foot),out,side,depth:bed.horizontal?1.81:1.91}
 }
 // 問診椅的垂直支線與主走道共用限行規則。候診則接到公共橫廊。
 function clnJoin(id,stop,rowY,room){
@@ -712,7 +718,7 @@ for(const d of CLINICS)d.join=clnJoin(d.id,d.stop,d.q.id==='med'?MED_Y:SURG_Y,d.
 {
   const {id,seats,aisle}=WAIT_FOR_CLINIC,out=normal[aisle]
   const center=[0,1].map(i=>seats.reduce((sum,p)=>sum+p[i],0)/seats.length)
-  END[id]={q:byId[id],p:worldPt(center),out,side:1,depth:2.48,clnWait:true}
+  END[id]={q:byId[id],p:worldPt(center),out,side:1,depth:2.49,clnWait:true}
   const via=clnJoin(id,add(center,out,11),N.h4[1])
   const i=LINKS.findIndex(([a,b])=>N[a][1]===N[via][1]&&N[b][1]===N[via][1]&&(N[a][0]-center[0])*(N[b][0]-center[0])<0)
   if(i<0)throw Error('候診椅前方沒有可銜接的公共走道')
@@ -754,7 +760,7 @@ const GOALS = {
   xray:{n:'照X光',to:['xrExit'],c:C.orange,who:'xray',say:'從這個門出去',title:'從這個門出去',end:EXIT_NOTE,tip:EXAM_TIP,at:'往X光室'},
   ct:{n:'做CT',to:['ct'],c:'#a94616',who:'xray',say:'急診CT室在這裡',end:'請在門口等叫名，先不要開門',tip:GATE.note,at:'急診CT室'},
   plaster:{n:'外科處理室',to:['plaster'],c:C.teal,who:'nurse',say:'外科處理室在這裡',at:'外科處理室',end:''},
-  wc: {n: '上廁所', to: ['wc1', 'wc2', 'wc3', 'wc4'], c: C.slate, who: 'guide', say: '廁所在這裡', end: '用完可以按「帶我回去」', tip: '病人頭暈或沒力氣，不要自己下床，請先叫護理人員。', at: '廁所'},
+  wc: {n: '上廁所', to: ['wc1', 'wc2', 'wc3', 'wc4'], c: C.slate, who: 'guide', say: '廁所在這裡', end: '', tip: '病人頭暈或沒力氣，不要自己下床，請先叫護理人員。', at: '廁所'},
   pan: {n: '拿便盆', to: ['dirtd'], c: C.brown, who: 'nurse', say: '要拿便盆，請先問護理人員', title:'要拿便盆，請先問護理人員', end: '用完放哪裡、要不要留檢體，也請先問護理人員', tip: '要不要留檢體或記尿量，請先問護理人員。', at: '污物室'}}
 for(const {n} of EMERGENCY)GOALS[n]={n:'找'+n,at:'急救室門外',to:['cprDoor'],c:C.plum,who:'nurse',
   say:'請先問護理人員',tip:GATE.emergency,end:GATE.emergency}
@@ -852,9 +858,10 @@ function find(from,tos,along=false){
     }
     done.add(u)
     for(const {v,room,gate,service} of near[u]){
+      if(v==="fpv"&&!tos.includes(v))continue
       if(service&&!along||along&&v==='warmWest'&&!service)continue
       if(gate&&(!tos.includes(gate.goal)||gate.inside.includes(END[from].q.id)))continue
-      if(room&&(byId[room].lock||!(from===GATE.goal||END[from].q.id===room||tos.some(k=>allowed(k)&&END[k].q.id===room))))continue
+      if(room&&(byId[room].lock||!(from===GATE.goal||END[from].q.id==="ct"||END.fpv?.q.id==="ct"&&tos.includes("fpv")||END[from].q.id===room||tos.some(k=>allowed(k)&&END[k].q.id===room))))continue
       const d=D[u]+dist(N[u],N[v])
       if(!(v in D)||d<D[v]){D[v]=d;P[v]=u}
     }
@@ -865,7 +872,7 @@ const dirName={left:'左',right:'右'}
 function plot(from,tos,goal){
   let ids=find(from,tos)
   if(!ids)return null
-  const to=ids.at(-1),dest=END[to],atName=goal?.at||placeName(to)
+  const to=ids.at(-1),dest=to==='wc3'&&N[ids.at(-3)]?.[1]<N.w2[1]?{...END[to],north:true}:END[to],atName=goal?.at||placeName(to)
   const xray=to==='xrExit'&&(!goal||goal===GOALS.xray)
   if(xray&&ids.some(k=>k==='h4'||k==='medWest'||k==='surgWest')){
     const via=find(from,[to],true)
@@ -893,7 +900,7 @@ function plot(from,tos,goal){
     const limit=nw&&dist(p,worldPt(N.medWest))<.01 ? .245 : nw&&dist(p,worldPt(N.c2))<.01 ? .64 : .90
     // 端點只有一側彎道，可用較多長度，避免短接線內緣反折。
     const before=dist(p,line[i-1]),after=dist(p,line[i+1])
-    const r=Math.min(limit,Math.max(.245,.46*Math.min(before,after)))
+    const r=Math.min(limit,from==="fpv"&&i===1?.89*before:to==="fpv"&&i===seg-1?.89*after:1,Math.max(.245,.46*Math.min(before,after)))
     if(r>before*(i===1 ? .9 : .46)||r>after*(i===seg-1 ? .9 : .46))throw Error('轉彎淨空不足 '+ids)
     push(add(p,a,-r))
     const arc={p,a,b,r,start:L.at(-1)}
@@ -939,7 +946,7 @@ function plot(from,tos,goal){
     const entering=fin&&to==='wash'&&dirs[i][1]>0
     const mark=to==='wash'&&dist(line[i+1],worldPt(N.ctJ))<.01?'救護車入口前方':marks[i+1]||'轉角'
     const meters=Math.max(1,Math.round(dist(line[i],line[i+1])))
-    const lead=from==='nurse'||from==='clinicNurse'?'背對'+placeName(from)+'，':from==='pay'?'背對批價掛號櫃台，':from==='in'?'進門後':END[from].bed?'背對'+END[from].bed.n+'，':END[from].machine?'背對飲水機，':'背對門口，'
+    const lead=from==="fpv"?"":from==='nurse'||from==='clinicNurse'?'背對'+placeName(from)+'，':from==='pay'?'背對批價掛號櫃台，':from==='in'?'進門後':END[from].bed?'背對'+END[from].bed.n+'，':END[from].machine?'背對飲水機，':'背對門口，'
     let head=tn?((i===first?lead:'')+dirName[tn]+'轉'):'直走',icon=tn||'up'
     let approach=''
     // 播放、小抄都以離開櫃台的方向為準，與短接線轉入走廊相同。
@@ -999,6 +1006,7 @@ function turnActor(t){
 }
 function arrival(e,clnTurn=1){
   const dir=e.out.map(n=>-n),axis=right(dir),bed=!!e.bed
+  if(e.fpv)return {eye:e.p,dir,pos:add(e.p,dir,1.2),axis,yaw:yawOf(e.out),arm:1}
   if(e.clinic){
     const d=e.clinic,pos=worldPt(d.clnChair),eye=add(add(e.p,e.out,e.depth),axis,-d.side*.34)
     const clnDir=unit([0,0],add(dir,axis,-d.side*.334))
@@ -1007,29 +1015,41 @@ function arrival(e,clnTurn=1){
     return {eye,dir:clnDir,pos,axis:right(clnDir),yaw:Math.atan2(clnLook[0]-pos[0],clnLook[1]-pos[1]),arm:d.side}
   }
   if(e.q.id==='nurse'&&e===END.nurse){
-    const eye=worldPt([514,362]),pos=worldPt([502,337])
+    const eye=worldPt([522,364.9]),pos=worldPt([512,332.6])
     return {eye,dir,pos,axis,yaw:Math.atan2(eye[0]-pos[0],eye[1]-pos[1]),arm:-1}
+  }
+  if(e===END.clinicNurse){
+    const eye=add(add(e.p,e.out,e.depth),axis,2.14*e.side)
+    const pos=add(add(e.p,axis,-e.side*.72),e.out,.42),dir=unit(eye,e.p)
+    return {eye,dir,pos,axis:right(dir),yaw:yawOf(unit(pos,eye)),arm:e.side}
+  }
+  if(e.door?.node==='wc3'){
+    const eye=worldPt(e.north?[257,258]:[266,335]),pos=worldPt(e.north?[252,315]:[252,283])
+    const dir=unit(eye,e.p)
+    return {eye,dir,pos,axis:right(dir),yaw:yawOf(unit(pos,eye)),arm:e.side}
   }
   if(e.counter)return {eye:add(e.p,e.out,e.depth),dir,pos:worldPt([881,313]),axis,yaw:0,arm:1}
   if(e.clnWait){
-    const eye=add(add(e.p,e.out,e.depth),axis,-.23),pos=add(add(e.p,axis,-1.25),e.out,.62)
+    const eye=add(add(e.p,e.out,e.depth),axis,-.58),pos=add(add(e.p,axis,-1.04),e.out,.62)
     return {eye,dir,pos,axis,yaw:Math.atan2(eye[0]-pos[0],eye[1]-pos[1]),arm:-1}
   }
+  // 正後方有牆或床的窄走道，從側邊空地斜看門牌和迎接者。
   if(e.machine){
-    const eye=add(add(e.p,e.out,e.depth),axis,-.47),pos=add(add(e.p,axis,-1.16),e.out,-.28)
-    return {eye,dir,pos,axis,yaw:Math.atan2(eye[0]-pos[0],eye[1]-pos[1]),arm:-1}
+    const eye=worldPt([432,348]),pos=worldPt([459,372])
+    const dir=unit(eye,add(e.p,add(pos,e.p,-1),.34))
+    return {eye,dir,pos,axis:right(dir),yaw:yawOf(unit(pos,eye)),arm:-1}
   }
   if(e.bed?.extra){
     const {id}=e.bed
-    const eye=id==='bell'?worldPt([575,262]):id==='pc'?worldPt([575,297]):add(add(e.p,axis,e.side*.32),e.out,e.depth)
+    const eye=id==='bell'?worldPt([575,259]):id==='pc'?worldPt([575,300]):add(add(e.p,axis,e.side*.32),e.out,e.depth)
     const custom={bell:[582,290],obs3b:[710,286],obs7b:[709,190.65],pc:[584,267],warm:[499,225]}
     const pos=custom[id]?worldPt(custom[id]):add(add(e.p,axis,e.side*.88),e.out,.05)
     return {eye,dir,pos,axis,yaw:Math.atan2(eye[0]-pos[0],eye[1]-pos[1]),arm:e.side}
   }
-  const offset=bed ? .88 : e.q.id==='tri' ? 2.04 : e.q.id==='in' ? 1.55 : ['exit','pharmacy'].includes(e.q.id) ? .88 : e.q.id==='ct' ? 1.02 : 1.29
-  const center=add(e.p,axis,e.side*(bed ? .39 : e.q.id==='tri' ? .45 : .6))
+  const offset=bed ? .88 : e.q.id==='tri' ? .94 : e.q.id==='in' ? 1.55 : ['exit','pharmacy'].includes(e.q.id) ? .88 : e.q.id==='ct' ? 1.02 : 1.29
+  const center=add(e.p,axis,e.side*(bed ? .39 : e.q.id==='tri' ? .24 : ['wc1','wc2','plaster'].includes(e.door?.node)?.7:.6))
   const eye=add(center,e.out,e.depth)
-  const pos=add(add(e.p,axis,offset*e.side),e.out,bed ? .05 : ['exit','pharmacy','ct'].includes(e.q.id) ? .68 : ['plaster','pan','wash','cpr'].includes(e.q.id) ? .45 : .36)
+  const pos=add(add(e.p,axis,e===END.dirtd?-.98:offset*e.side),e.out,bed ? .05 : ['exit','pharmacy','ct'].includes(e.q.id) ? .68 : e===END.dirtd?.45:['plaster','pan','wash','cpr'].includes(e.q.id) ? .45 : .36)
   return {eye,dir,pos,axis,yaw:Math.atan2(eye[0]-pos[0],eye[1]-pos[1]),arm:['exit','pharmacy','ct','wash','cpr'].includes(e.q.id)?-e.side:e.side}
 }
 function endView(e,frame){
@@ -1044,10 +1064,10 @@ function endView(e,frame){
     const h=clamp(2.45-(.244*(frame.vh||frame.h)-(frame.t||0)-6)*e.depth/scale,1.5,2.08)
     return {...a,h,scale}
   }
-  if(e===END.nurse)return {...a,h:1.86,scale:Math.min((frame.w-16)*.452,(frame.h-14)*.355)}
+  if(e===END.nurse)return {...a,h:1.76,scale:Math.min((frame.w-16)*.452,(frame.h-14)*.355)}
   if(e.clnWait)return {...a,h:1.24,scale:Math.min((frame.w-16)/2.38,(frame.h-14)/1.74)}
-  if(e.machine)return {...a,h:mix(1.48,1.99,crowded),scale:Math.min((frame.w-15)*(e.depth-.56)/2.94,(frame.h-16)*(e.depth-.56)/2.51)}
-  const h=bed?mix(1.40,1.63,crowded):mix(1.32,e.counter?1.59:e.q.id==='pan'?1.52:1.32,crowded)
+  if(e.machine)return {...a,h:mix(1.48,1.72,crowded),scale:Math.min((frame.w-15)*.58,(frame.h-16)*.36)}
+  const h=bed?mix(1.40,1.63,crowded):mix(1.32,e.counter?1.59:e.q.id==='pan'?1.18:1.32,crowded)
   const width=e.q.id==='tri'?2.39:e.q.id==='in'?1.78:bed?1.28:1.53
   const front=e.depth-(e.bed?.extra ? .56 : bed ? .39 : ['exit','pharmacy','ct'].includes(e.q.id) ? 1.02 : .70)
   const scale=Math.min((frame.w-18)*front/(2*width),(frame.h-14)*front/(2*(h+.07)))
@@ -1062,12 +1082,13 @@ function clinicApproach(r){
   return Math.min(1.55,(r.len-r.stops.at(-2))*.5)
 }
 function trackEye(r,s,end){
+  if(r.dest.fpv)return r.at(s)
   const last=r.stops.at(-2),q=s<last?s:mix(last,r.travel,(s-last)/(r.len-last))
   const eye=r.at(q),k=smooth((s-Math.max(last,r.len-3.4))/Math.min(3.4,r.len-last))
   if(r.gate){
     // 工作人員先走。病人在南側看完整個開門過程，通過後再回到路線中心。
     const d=s-r.gateAt,weight=smooth(1+d/3.2)*(1-smooth(d/4.7))
-    eye[1]+=weight*1.98
+    eye[1]+=weight*1.98*(r.ids[0]==="fpv"?smooth(s/r.gateAt):1)
   }
   // 床在轉角內側時，先向側方看，通過床尾才退到迎接位置。
   if(r.dest.bed?.extra&&r.turns.length){
@@ -1077,34 +1098,56 @@ function trackEye(r,s,end){
       return end.map((v,i)=>mix(eye[i],v,t))
     }
   }
+  if(r.to==='dirtd'&&r.dirs.at(-2)?.[0]<0||r.to==='pc'&&r.ids[0]!=='bell'&&r.ids[0]!=='fpv')return [mix(eye[0],end[0],k),mix(eye[1],end[1],smooth(k*k))]
   const turnOut=['pc','bell'].includes(r.to)&&['pc','bell'].includes(r.ids[0])
   // 診間最後半步留在迎接之後，從圓椅前方緩慢靠近。依舊以實際鏡頭弧長計速。
   if(r.dest.clinic){
     const left=r.len-s,greet=clinicApproach(r)
     const ready=r.len-greet
     // 通過東側門框才往桌前靠，避免從走道斜切門角。
-    const span=Math.min(1.55,ready-last)
+    const span=Math.min(r.to==='clinic5'?.87:1.55,ready-last)
     const blend=smooth(1-(ready-s)/span)
-    const stop=add(end,r.dest.out,Math.min(.46,greet*.8)*smooth(left/greet))
+    const stop=add(end,r.dest.out,Math.min(.08,greet*.8)*smooth(left/greet))
     return stop.map((v,i)=>mix(eye[i],v,blend))
   }
   // 兩張相鄰床的停點只差一小段，以走道上的斜視角同時收入兩端。
-  if(turnOut)return end.map((v,i)=>mix(i?eye[i]:wx(575),v,k))
+  if(r.ids[0]==="fpv"&&["pc","bell"].includes(r.to)&&N.fpv[1]===N.pc[1]&&!r.turns.length)return end.map((v,i)=>mix(eye[i],v,smooth(2*k-i)))
+  if(turnOut)return end.map((v,i)=>mix(i?eye[i]+r.dest.out[i]*.9:wx(575),v,k))
   return end.map((v,i)=>mix(eye[i],v,k))
 }
-// 直線用平滑加減速的梯形速度曲線，積分後求位移。
-function cruise(t,d,ramp){
-  const f=x=>ramp*((x/ramp)**3-.5*(x/ramp)**4)
-  return (t<ramp?f(t):d-t<ramp?d-ramp-f(d-t):t-ramp/2)/(d-ramp)
+// 以同一個接點速度銜接相鄰路段。積分平滑速度曲線，短段只走必要的加減速。
+function felPace(phases){
+  for(const p of phases){
+    const d=p.b-p.m
+    // 幾公分的短接線依距離縮短緩速段，避免比走完整條走道還慢。
+    const h=p.ramp=phases.at(-1).b<1.8?Math.min(.8,Math.sqrt(d*1.2)):.8
+    p.cap=d?Math.min(p.kind==='walk'?1.4:p.kind==='turn'||p.kind==='seat'?.57:d/p.duration,
+      d/(p.da?turnSeconds(p.da):h)):0
+  }
+  let time=0
+  for(const [i,p] of phases.entries()){
+    const d=p.b-p.m
+    p.start=time
+    if(d){
+      const a=Math.min(p.cap,phases[i-1]?.cap||0),b=Math.min(p.cap,phases[i+1]?.cap||0)
+      const h=p.ramp,peak=Math.min(p.cap,Math.max(a,b,d/h-(a+b)/2))
+      const up=a<peak?h:0,down=b<peak?h:0
+      const duration=p.duration=(d+((peak-a)*up+(peak-b)*down)/2)/peak
+      const ease=x=>x<=0?0:x>=h?x-h/2:x*(x/h)**2*(1-x/(2*h))
+      p.travel=t=>clamp((peak*t+(a-peak)*(t-ease(t))+(b-peak)*ease(t-duration+down))/d)
+    }
+    time+=p.duration
+  }
+  return time
 }
 const turnLabel=t=>'現在'+dirName[t.k]+'轉'
 function timeline(r){
   const end=arrival(r.dest),phases=[],marks=[],path=[]
-  let time=0,metres=0,yaw=yawOf(r.dirs[0]),s=0,leg=0
+  let metres=0,yaw=yawOf(r.dirs[0]),s=0,leg=0
   // 以弧長而非時間內插位置。最後退鏡、斜看診桌和短床都適用相同速限。
   const cuts=[0,...r.turns.map(t=>t.stop),r.len]
   for(let i=1;i<cuts.length;i++){
-    const n=Math.ceil((cuts[i]-cuts[i-1])/.04)
+    const n=Math.max(r.ids[0]==="fpv"?20:0,Math.ceil((cuts[i]-cuts[i-1])/.04))
     for(let j=i===1?0:1;j<=n;j++){
       const at=mix(cuts[i-1],cuts[i],j/n),eye=trackEye(r,at,end.eye)
       if(path.length)metres+=dist(path.at(-1).eye,eye)
@@ -1120,13 +1163,15 @@ function timeline(r){
   let m=0
   function phase(kind,duration,to=s,da=0,extra={}){
     const b=locate(to,'s').m
-    phases.push({kind,start:time,duration,leg,s,to,m,b,yaw,da,...extra})
-    s=to;m=b;yaw+=da;time+=duration
+    phases.push({kind,duration,leg,s,to,m,b,yaw,da,...extra})
+    s=to;m=b;yaw+=da
   }
   function advance(to,turn){
     if(to<=s)return
-    const d=locate(to,'s').m-m,ramp=Math.min(.43,Math.sqrt(d/4.5))
-    phase('walk',Math.max(.12,d/1.99+ramp,2*ramp),to,0,{ramp,turn})
+    const prev=phases.at(-1)
+    if(!turn&&!prev?.turn&&prev?.kind==='walk'&&!prev.da&&r.len<2.5){
+      prev.to=s=to;prev.b=m=locate(s,'s').m
+    }else phase('walk',0,to,0,{turn})
   }
   // 進到最後一段時，把轉出方向限制在目的地旁，避免先轉過頭才回看。
   const landmark=r.dest.bed?add(r.dest.p,r.dest.out,-1.48):r.dest.p
@@ -1153,7 +1198,7 @@ function timeline(r){
   }
   function pause(t,marked){
     const text=turnLabel(t)
-    if(marked)marks.push(time+.05)
+    if(marked)marks.push(phases.length)
     phase('pause',.6+.06*(text.length+(t.landmark||'').length),s,0,{turn:t,text})
   }
   // 進診間時，腳按原地面路徑取樣，眼睛沿醫師的位置轉。最後的轉角和看醫師共用一次轉身。
@@ -1176,10 +1221,10 @@ function timeline(r){
     if(t===doorTurn)continue
     rotate(t.b,t.s,r.turns[i+1]?.stop??r.len,t)
     if(t.black){
-      // 從東向西，離字牌近端約1.3公尺時先停穩，讓三個字同時留在畫面。
+      // 從東向西，在字牌近端前減速通過，讓三個字同時留在畫面。
       const read=t.s+(N.blackEast[0]-BLACK_TAG[2])/PX-1.45
-      advance(Math.max(s,read))
-      phase('read',1.65)
+      advance(Math.max(s,read-.07))
+      phase('read',1.65,Math.max(s,read+.07))
     }
   }
   if(r.gate){
@@ -1187,10 +1232,10 @@ function timeline(r){
     phase('gate',3.4)
   }
   if(r.xray&&!r.radiology){
-    advance(r.blackAt)
-    phase('black',1.25)
+    advance(r.blackAt-.24)
+    phase('black',1.25,Math.min(r.len,Math.max(s+.24,r.blackAt+.24)))
   }
-  let focusAt,readyAt
+  let focus,ready
   if(clinic){
     const stand=add(end.pos,r.dest.out,.242)
     const aim=x=>yawOf(unit(locate(x,'s').eye,stand))
@@ -1200,7 +1245,7 @@ function timeline(r){
     const entrance=doorTurn?Math.min(greeting,doorTurn.s+(early?-.32:.86)):0
     if(doorTurn)advance(Math.max(s,doorTurn.s-(early?2.5:1.08)),doorTurn)
     else yaw=aim(0)
-    focusAt=doorTurn?time:time-3
+    focus=doorTurn?phases.length:-1
     function follow(to,target,entering=false){
       const da=angleGap(yaw,target),distance=locate(to,'s').m-m
       if(distance<.0001&&Math.abs(da)<.0001)return
@@ -1218,8 +1263,7 @@ function timeline(r){
       // 長直道先看向前方同一位醫師，靠近後才需要明顯轉身。
       const to=locate(start+span-3.7,'m').s
       const da=angleGap(yaw,aim(to))
-      const ramp=.42
-      phase('walk',Math.max(.86,(span-3.7)/1.28+ramp,Math.abs(da)*3.6+ramp),to,da,{gaze:true,ramp})
+      phase('walk',0,to,da,{gaze:true})
     }
     const base=m,remaining=start+span-base,n=Math.max(1,Math.ceil(remaining/1.45))
     for(let i=1;i<=n;i++){
@@ -1227,7 +1271,7 @@ function timeline(r){
       const step=clamp(sign*angleGap(yaw,aim(to)),0,Math.abs(limit-yaw))
       follow(to,i===n?limit:yaw+sign*step)
     }
-    readyAt=time
+    ready=phases.length
     phase('doctor',1.5,s,0,{gaze:true})
     phase('seat',Math.max(1.05,(metres-m)*1.5/.57),r.len,0,{gaze:true})
   }else{
@@ -1242,12 +1286,11 @@ function timeline(r){
       const target=toward(r.dirs[r.dirs.length-(exit?2:1)],late,{s:late})
       const angle=angleGap(yaw,yawOf(target))
       if(Math.abs(angle)>.04&&Math.abs(angle)<1.3){
-        const ramp=.42,d=locate(late,'s').m-m
-        phase('walk',Math.max(.86,d/1.6+ramp,Math.abs(angle)/.76+ramp),late,angle,{ramp})
+        phase('walk',0,late,angle)
       }
     }
     advance(late)
-    focusAt=time
+    focus=phases.length
     if(reverse)phase('fade',.68,s,angleGap(yaw,finish))
     else{
       const start=s,remaining=r.len-start
@@ -1258,30 +1301,31 @@ function timeline(r){
       for(const f of [.47,.83]){
         const to=start+remaining*f,eye=locate(to,'s').eye
         const da=angleGap(yaw,finish)
-        const angle=angleGap(yaw,yawOf(unit(eye,target)))
+        const angle=r.dest.fpv?da:angleGap(yaw,yawOf(unit(eye,target)))
         const delta=f===.83?da:Math.sign(da)*clamp(Math.sign(da)*angle,0,Math.abs(da))
         const d=locate(to,'s').m-m
-        if(Math.abs(delta)<.001){advance(to);continue}
+        if(Math.abs(delta)<.001){advance(to,turn);continue}
         if(d>1.2&&Math.abs(delta)<.65){
-          const ramp=.42
-          phase('walk',Math.max(.86,d/1.45+ramp,Math.abs(delta)/.76+ramp),to,delta,{turn,ramp})
+          phase('walk',0,to,delta,{turn})
         }else phase('turn',Math.max(turnSeconds(delta),d*1.5/.57),to,delta,{turn})
       }
       if(Math.abs(angleGap(yaw,finish))>1e-7)rotate(end.dir,s,s)
     }
     advance(r.len)
     phase('arrive',.56)
-    readyAt=time
+    ready=phases.length
 
   }
+  const time=felPace(phases),focusAt=phases[focus]?.start??-3,readyAt=phases[ready]?.start??time
+  for(const [j,i] of marks.entries())marks[j]=phases[i].start+.05
   for(const [i,p] of phases.entries())p.more=!!p.turn&&p.turn===phases[i+1]?.turn
   function at(seconds){
     const t=clamp(seconds,0,time),p=phases.find(p=>t<p.start+p.duration)||phases.at(-1)
     const dt=clamp(t-p.start,0,p.duration),u=dt/p.duration
     const cut=p.kind==='fade'
-    const progress=p.kind==='walk'?cruise(dt,p.duration,p.ramp):cut?Number(u>=.5):smooth(u)
+    const progress=p.travel?.(dt)??0
     const pos=locate(mix(p.m,p.b,progress),'m')
-    const a=p.yaw+p.da*progress
+    const a=p.yaw+p.da*(cut?Number(u>=.5):smooth(u))
     return {u,s:p.m===p.b?p.s:pos.s,eye:pos.eye,dir:[Math.sin(a),Math.cos(a)],yaw:a,phase:p,
       veil:cut?smooth(1-Math.abs(2*u-1)):0,framed:t>=readyAt,
       focus:smooth((t-focusAt)/Math.max(.01,Math.min(readyAt-focusAt,clinic?2.1:readyAt-focusAt))),
@@ -1291,9 +1335,11 @@ function timeline(r){
   let lens=.78
   for(const t of r.turns){
     const rel=add(turnActor(t).pos,locate(t.stop,'s').eye,-1)
-    lens=Math.min(lens,.47*dot(rel,t.a)/(Math.abs(dot(rel,right(t.a)))+.36))
+    const z=dot(rel,t.a)
+    lens=Math.min(lens,.47*z/(Math.abs(dot(rel,right(t.a)))+.36),r.radiology||z<1.23?.78:.193*z)
   }
-  return {duration:time,marks,phases,at,lens}
+  const greet=path.findLast(p=>p.s>r.len-1.5&&dist(p.eye,end.pos)<1.23)?.s??0
+  return {duration:time,marks,phases,at,lens,greet,path}
 }
 function gateState(r,sample){
   if(!r?.gate||!sample)return {open:0,walk:0,touch:0,escort:false}
@@ -1306,7 +1352,11 @@ function gateState(r,sample){
 }
 const filmOfRoute=r=>r.film??=timeline(r)
 function walkView(r,s,frame,sample){
-  if(!sample&&s>=r.len-1e-6)return endView(r.dest,frame)
+  // 保持同一焦距到達終點。橫向小抄占去左側空間時只移動構圖中心。
+  const h=frame.vh||frame.h,w=frame.vw||frame.w+16
+  const scale=Math.max(h*.319,r.radiology?w>h?h*.555:Math.min(h*.4,210):
+    r.to==='pharmacy'&&w<h?Math.min(h*.43,(w-16)*Math.min(.72,filmOfRoute(r).lens)):0)
+  if(!sample&&s>=r.len-1e-6)return {...endView(r.dest,frame),scale}
   if(!sample){
     // 以距離檢查走道時也取同一時間曲線，路口以停留時的方向為準。
     const film=filmOfRoute(r)
@@ -1315,10 +1365,9 @@ function walkView(r,s,frame,sample){
     if(!hold)for(let i=0;i<15;i++){const mid=(l+h)/2;if(film.at(mid).s<s)l=mid;else h=mid}
     sample=film.at(hold?hold.start+.01:l)
   }
-  const scale=Math.min(frame.w*filmOfRoute(r).lens,(frame.vh||frame.h)*.58)
   const target=sample.focus&&!r.dest.clinic?endView(r.dest,frame):null
   return {eye:sample.eye,dir:sample.dir,h:target?mix(1.49,target.h,sample.focus):1.49,
-    scale:target?mix(scale,target.scale,sample.focus):scale}
+    scale}
 }
 const PRIORITY=['in','tri','nurse','pay','exit','U','L','wc3','wc4','wc1','wc2','ct','wash','cpr','ambulance','pharmacy']
 const zoneTint=q=>q.id==='cpr'||q.id==='k39'?'#f7e5e8':q.id==='ambulance'?'#c0e0dc':q.lock?'#e0edec':({U:'#d2b7f0',L:'#98d8b9',nurse:'#6acbc3',waiting:'#f8d48f',tri:'#80cfcc',pay:'#f3ce89',med:'#92d7d5',surg:'#91c9ec',xray:'#ffbf89',ct:'#ffc891',exit:'#fff2d9',pharmacy:'#d8f1e6',wash:'#a3ded7',in:'#8bdace',screen:'#f2d295',pan:'#eac79a'}[q.id]||'#b8dbe7')
@@ -1393,7 +1442,7 @@ function plan(r,big,col){
   const s=Math.max(dx,dy)+(r?144:38),w=big?Math.max(dx+38,s*.80):s,h=big?Math.max(dy+38,s*.65):s
   const u=s/100
   const rect=([l,t,r,b],fill,attr='')=>`<rect x="${l}" y="${t}" width="${r-l}" height="${b-t}" fill="${fill}" ${attr}/>`
-  const text=(t,x,y,size,fill='#20364a')=>`<text x="${x}" y="${y+size*.35}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${fill}">${t}</text>`
+  const text=(t,x,y,size,fill='#20364a',attr='')=>`<text ${attr}x="${x}" y="${y+size*.35}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${fill}">${t}</text>`
   let svg=`<svg viewBox="${x+(dx-w)/2} ${y+(dy-h)/2} ${w} ${h}" role="img" aria-label="急診室平面圖" style="background:#eff5f6">`
   for(const b of FLOORS)svg+=rect(b,'#fff')
   for(const q of ROOMS){
@@ -1430,7 +1479,7 @@ function plan(r,big,col){
       if(big){
         const [i,j]=pts.at(-1),l=x+(dx-w)/2,b=y+(dy+h)/2
         const cx=clamp(i,l+15*u,l+w-15*u),cy=Math.min(j+7*u,b-3*u)
-        svg+=rect([cx-14*u,cy-3*u,cx+14*u,cy+3*u],col,'rx="'+u+'"')+text('先在這裡等',cx,cy,4.3*u,'white')
+        svg+=rect([cx-14*u,cy-3*u,cx+14*u,cy+3*u],col,'rx="'+u+'"')+text('先在這裡等',cx,cy,4.3*u,'white','class="robWait" ')
       }
     }
     svg+=dot(pts.at(-1),u*(big?2.1:6),col,'dest')+dot(pts[0],u*(big?2.5:8),'#1b2342','me')
@@ -1459,7 +1508,7 @@ const bedOptions=sel=>[...ZONES].sort((a,b)=>a.n.localeCompare(b.n)).map(z=>byId
     const keys=extraCots.filter(b=>b.group===group&&allowed(b.id)).map(b=>b.id)
     return keys.length?'<optgroup label="'+group+'">'+opts(keys,sel,true)+'</optgroup>':''
   }).join('')
-$('from').innerHTML=opts(starts().filter(k=>!END[k].bed),'tri')+bedOptions()
+const arrStart=$('from'),arrBase=arrStart.innerHTML=opts(starts().filter(k=>!END[k].bed),'tri')+bedOptions()
 // 首頁分組：[標題, 一排幾格, 目的地代號]。要搬動或新增項目只改這裡
 const MENU=[
   ['看診、檢查',4,['clinic1','clinic2','clinic3','clinic5','xray','ct']],
@@ -1474,9 +1523,31 @@ const menuButton=k=>{
 }
 const group=(title,n,body,id='')=>`<section class="grp" ${id&&`id="${id}"`} aria-label="${title}"><h3>${title}</h3><div style="--n:${n}">${body}</div></section>`
 $('go').innerHTML=MENU.map(([t,n,keys])=>group(t,n,keys.map(menuButton).join(''))).join('')+
-  group('家人在哪一床',2,`<select id="bed" aria-label="家人的床位">${bedOptions(BEDS.find(b=>b.n==='B8')?.id)+emergencyOptions()}</select><button id="kin" style="--c:#6a3fb5">找家人</button>`,'kinbox')+
-  '<button id="tour" style="--c:#087e78">第一次來？看急診室導覽</button>'
-$('kinbox').hidden=!allBeds.some(b=>allowed(b.id))
+  group('家人在哪一床',1,'<button id="kin" aria-haspopup="dialog" style="--c:#6a3fb5">選床號找家人</button>','kinbox')
+const arrBeds=$('arrBeds'),arrGroups=$('arrGroups'),arrNumbers=$('arrNumbers')
+const arrZones=[...ZONES.map(z=>['留觀'+z.n,bedsFor(z)]).sort(),
+  ['急救室',allowed('cprDoor')?EMERGENCY.map(b=>b.n):[]],
+  ['其他',extraCots.map(b=>b.id).filter(allowed)]].filter(([,ids])=>ids.length)
+$('kinbox').hidden=!arrZones.length
+let arrList
+function arrPick(i){
+  arrList=arrZones[i]?.[1]||[]
+  arrGroups.innerHTML=arrZones.map(([name],j)=>'<button data-zone="'+j+'" aria-pressed="'+(i===j)+'">'+name+'</button>').join('')
+  arrNumbers.innerHTML=arrList.map(k=>'<button data-bed="'+k+'">'+(END[k]?.bed.n||k)+'</button>').join('')
+}
+$('arrCancel').onclick=()=>arrBeds.close()
+arrGroups.onclick=e=>{
+  if(e.target.dataset.zone==null)return
+  arrPick(+e.target.dataset.zone)
+  arrGroups.querySelector('[aria-pressed=true]')?.focus()
+}
+arrNumbers.onclick=e=>{
+  const k=e.target.dataset.bed
+  if(!arrBeds.open||!arrList.includes(k))return
+  arrBeds.close()
+  const g=GOALS[k]||kin(k)
+  begin($('from').value,g.to||[k],g)
+}
 const wcDialog=$('restrooms')
 $('wcList').innerHTML=wcTypes.filter(k=>GOALS[k].to.some(allowed)).map(k=>{
   const g=GOALS[k]
@@ -1489,24 +1560,30 @@ $('wcList').onclick=e=>{
   wcDialog.close()
   const g=GOALS[k];begin($('from').value,g.to,g)
 }
-// 看診只記本分頁的起點與診別。抵達才記下，按下叫到我了、結束或改選目的地就清掉。
+// 回首頁與預覽保留候診。叫到或改選目的地才清掉。
 const clnKey='guide3d.clinic.wait.v1',clnNotice='手機不會通知，請留意廣播'
 const clnWaiting=()=>!!R?.clnNext&&step>R.steps.length
 const clnButton=()=>'叫到我了，帶我去'+placeName(R.clnNext.to)
 const clnMeters=r=>Math.round(r.len)+'公尺'
 const clnSummary=r=>(r.len?'先走約'+clnMeters(r):'已在候診區')+'，醫師廣播名字後再走約'+clnMeters(r.clnNext)
+const arrSeat='候診區，先坐這裡等'
+let arrWaiting
 function clnSave(){
   if(rehearsal)return
+  arrWaiting=clnWaiting()?[starts().includes(start)?start:R.to,R.clnNext.to]:arrived()&&followUp()?[start,R.to]:null
+  $('arrResume').hidden=!arrWaiting
   try{
-    if(clnWaiting())window.sessionStorage.setItem(clnKey,JSON.stringify([start,R.clnNext.to]))
+    if(arrWaiting)window.sessionStorage.setItem(clnKey,JSON.stringify(arrWaiting))
     else window.sessionStorage.removeItem(clnKey)
   }catch{} // 瀏覽器停用儲存時，仍可使用本頁帶路。
 }
 function clnRestore(){
   let pair
-  try{pair=JSON.parse(window.sessionStorage.getItem(clnKey))}catch{return}
+  try{pair=arrWaiting||JSON.parse(window.sessionStorage.getItem(clnKey))}catch{return}
   if(!Array.isArray(pair))return
   const [from,id]=pair
+  if(id===WAIT_FOR_CLINIC.id&&allowed(id)&&allowed(from)&&END[from].clinic)
+    return begin(from,[id],arrWaitGoal(id),'resume')
   if(!starts().includes(from)||!allowed(WAIT_FOR_CLINIC.id)||!CLINICS.some(d=>d.id===id&&allowed(id)))return clnSave()
   $('from').value=from
   begin(from,[id],GOALS[id],'resume')
@@ -1524,7 +1601,7 @@ const payFirstText='先帶我去繳費',collectText='接著帶我去領藥'
 const atPayment=()=>goal===GOALS.pay&&step>R.steps.length&&allowed('pharmacy')
 const offerPayment=()=>goal===GOALS.pharmacy&&!step&&allowed('pay')
 function clnVoice(t,s){
-  return t+'。'+s+(!step&&goal?.tip&&goal.tip!==s?'。'+goal.tip:'')+(clnWaiting()?'。'+clnNotice:'')+
+  return t+'。'+s+(!step&&R?.tip&&R.tip!==s?'。'+R.tip:'')+(clnWaiting()?'。'+clnNotice:'')+
     (atPayment()?'。繳費後，按「'+collectText+'」':'')
 }
 function heading(t,s,i){
@@ -1532,7 +1609,7 @@ function heading(t,s,i){
   $('icon').innerHTML=`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg>`
   speak(clnVoice(t,s))
 }
-const routeName=k=>exitSign(k)?'「'+exitSign(k)+'」出口':placeName(k)
+const routeName=k=>k==='pharmacy'&&k===start?arrName(k):exitSign(k)?'「'+exitSign(k)+'」出口':placeName(k)
 let player=null,rehearsal=null,voice=null
 const arrived=()=>!!R&&step>R.steps.length
 const afterClinic=()=>!!R?.dest.clinic&&!goal.back
@@ -1564,15 +1641,59 @@ function directions(r){
   while(lines.length>5)lines.splice(0,2,lines[0]+'，再'+lines[1])
   return lines
 }
+// 自己走的走道起點回首頁就會移除，沿路網找最近的固定起點。
+const arrName=k=>k==='pharmacy'?'急診藥局出口':k==='xrExit'?'往X光室出口':placeName(k)
+let arrTemp
+arrStart.onchange=()=>arrFrom(arrStart.value)
+function arrFrom(k){
+  if(!allowed(k))return
+  const keys=starts()
+  let best=Infinity,at=k
+  if(END[k].fpv)for(const id of keys){
+    const path=find(k,[id])
+    const d=path?.slice(1).reduce((s,v,i)=>s+dist(N[path[i]],N[v]),0)
+    if(d<best){best=d;at=id}
+  }
+  const extra=!keys.includes(at)&&!END[at].fpv?at:null
+  if(arrTemp!==extra){
+    arrTemp=extra
+    arrStart.innerHTML=arrBase+(extra?'<option value="'+at+'">'+arrName(at)+'</option>':'')
+  }
+  arrStart.value=at
+  $('home').scrollTop=0
+}
+const arrPanel=$('arrPanel'),arrBack=(id=start)=>'帶我回'+(id==='fpv'?'出發點':arrName(id).replaceAll(' ',''))
+function arrControls(done){
+  if(done&&R.to==='cprDoor')ftr.prepend($('sub'))
+  else if(ftr.dataset.arr)$('arrHeading').append($('sub'))
+  $('arrMore').hidden=!done
+  $('arrHome').hidden=!done||!!goal.back
+  if(done){
+    ftr.dataset.arr=goal.back?'one':goal.who==='kin'||R.to==='cprDoor'?'kin':'two'
+    $('arrExtra').append($('back'),$('flat'),$('askOpen'))
+    arrPanel.append($('cheat'))
+  }else if(ftr.dataset.arr){
+    delete ftr.dataset.arr
+    ftr.prepend($('cheat'))
+    ftr.append($('back'),$('flat'))
+    $('askBox').append($('askOpen'))
+  }
+}
+$('arrMore').onclick=()=>rob.open(arrPanel,$('arrMore'))
+arrPanel.addEventListener('click',e=>{if(e.target.closest('button'))arrPanel.close()},true)
+$('arrResume').onclick=clnRestore
+$('arrHome').onclick=home
 function show(){
   const wait=clnWaiting(),done=arrived(),follow=done&&followUp(),clinic=done&&afterClinic(),paid=atPayment(),offer=offerPayment()
   ftr.dataset.stage=player?'play':wait?'wait':follow?'follow':done?'end':'over'
   ftr.dataset.paid=String(paid)
   $('payReturn').hidden=!paid&&!clinic
-  $('payReturn').textContent=clinic?'帶我回候診區':'帶我回去'
+  $('payReturn').textContent=clinic?'帶我回候診區':arrBack()
   $('previewClinic').hidden=!wait;$('worse').hidden=!wait&&!follow
   $('again').hidden=!done||!R.len||wait||follow
-  $('back').hidden=!!player
+  $('back').hidden=false
+  if(done)arrFrom(R.to)
+  if(world)arrControls(done)
   $('flat').hidden=wait
   $('flat').textContent=player?'會暈？看路線小抄':'看路線小抄'
   $('track').hidden=$('seek').hidden=!player
@@ -1580,7 +1701,7 @@ function show(){
   $('tip').dataset.pay=String(offer)
   $('payFirst').hidden=!offer
   $('payFirst').textContent=offer?payFirstText:''
-  $('tip').hidden=!!step||!goal.tip;$('tipLine').textContent=goal.tip||''
+  $('tip').hidden=!!step||!R.tip;$('tipLine').textContent=R.tip
   $('cheat').hidden=!!player||!done&&!calm
   if(!$('cheat').hidden){
     $('cheat').scrollTop=0
@@ -1593,9 +1714,9 @@ function show(){
     $('ticks').innerHTML=player.film.marks.map(t=>'<i style="left:'+100*t/player.film.duration+'%"></i>').join('')
     return updatePlay(true)
   }
-  if(done)heading(wait?'先坐這裡等':goal.title||'到了，'+goal.at,goal.end,'ok')
+  if(done)heading(wait?arrSeat:goal.title||'到了，'+goal.at,goal.end,'ok')
   else heading(goal===GOALS.food?FOOD_NOTE:goal.back||goal.n,R.clnNext?clnSummary(R):'從'+routeName(start)+'出發，'+(exitSign(R.to)?'到出口':'')+'約'+Math.max(1,Math.round(R.len))+'公尺','pin')
-  $('next').textContent=!done?(calm?'播放路線':'出發'):wait?clnButton():paid?collectText:clinic?'看完診，接下來呢？':goal.back?'回首頁':'帶我回去'
+  $('next').textContent=!done?(calm?'播放路線':'出發'):wait?clnButton():paid?collectText:clinic?'看完診，接下來呢？':goal.back?'接下來要去哪？':arrBack()
 }
 const doctorCue=d=>'看到揮手的'+d.name+'醫師，往他旁邊的椅子走'
 // 每一幀只採用一個提示。朝向終點的取景動作不算額外轉彎。
@@ -1676,7 +1797,7 @@ function finishPlay(){
     return begin(from,[id],GOALS[id],'resume')
   }
   step=R.steps.length+1;show();clnSave()
-  if(world){world.go(step);$('next').focus({preventScroll:true})}
+  if(world){world.go(step);$(ftr.dataset.arr==='kin'?'arrHome':'next').focus({preventScroll:true})}
   else sheet()
 }
 function movePlay(time,drag=false){
@@ -1691,50 +1812,57 @@ function advancePlay(dt){
   const p=player
   if(!p||p.paused)return
   const end=p.phase.start+p.phase.duration
-  // 語音比這段長時，在已減速的段末等它結束。
-  movePlay(voice?Math.min(p.time+dt,end-.00001):p.time+dt)
+  // 只在原定停留處等語音，行進時依畫面換句。
+  movePlay(voice&&p.phase.m===p.phase.b?Math.min(p.time+dt,end-.00001):p.time+dt)
 }
-$('seek').onpointerdown=pauseRoute
 $('seek').oninput=()=>{
   if(!player)return
   pauseRoute()
   movePlay(clamp(+$('seek').value,0,player.film.duration),true)
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseRoute()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseRoute();world?.npc.cancel()}else arrAge()})
 function home(){
+  rob.hide()
   player=rehearsal=null;$('shade').hidden=$('veil').hidden=true
-  R=goal=null;step=0;clnSave()
+  if(world)arrControls(false)
+  R=goal=null;step=0
   hdr.hidden=ftr.hidden=$('mini').hidden=$('tip').hidden=$('sheet').hidden=$('leave').hidden=$('say').hidden=true
   $('home').hidden=false;$('home').scrollTop=0
   if(!world)$('fallback').hidden=false
   $('toast').hidden=true
   if(sound)stopVoice()
-  world?.home();$('from').focus({preventScroll:true})
+  world?.home();rob.focusHome()
 }
-function sheet(){
+function sheet(e){
   pauseRoute()
+  if(!world)robFlat()
+  $('robKey').innerHTML=R?[start,R.to,R.clnNext?.to].filter(Boolean).map((id,i)=>
+    '<span style="--dot:'+['#1b2342',goal.c,R.clnNext?.dest.clinic.c][i]+'">'+routeName(id)+'</span>').join(' → '):''
   $('sheetNotice').textContent=R?$('notice').textContent:''
   $('sheetFlow').hidden=!!world||!afterClinic();$('sheetWorse').hidden=!clnWaiting()&&!followUp()
   $('sheet').hidden=false;$('sheet').scrollTop=0
+  $('bigmap').dataset.route=String(!!R)
+  $('bigmap').dataset.exit=String(!!R?.xray)
   // 平面版從清單直接接續下一趟，不依賴攝影機狀態。
   const paid=atPayment()||!world&&goal===GOALS.pay&&allowed('pharmacy')
   $('sheet').dataset.paid=String(paid)
   $('sheetPay').hidden=!paid&&!offerPayment()
   $('sheetPay').textContent=paid?collectText:payFirstText
   $('return').hidden=!R||!!goal.back||!!world&&!arrived()
-  $('return').textContent=clnWaiting()?clnButton():R?.clnNext?'看候診提醒':'帶我回去'
+  $('return').textContent=clnWaiting()?clnButton():R?.clnNext?'看候診提醒':arrBack()
   if(R?.clnNext){
-    $('stitle').textContent=clnWaiting()?'先坐這裡等':goal.n
-    const clnList=clnWaiting()?[...directions(R),goal.end,clnNotice]:[goal.tip,...R.steps.map(s=>s.t+'，'+s.s),goal.end]
+    $('stitle').textContent=clnWaiting()?arrSeat:goal.n
+    const clnList=clnWaiting()?[...directions(R),goal.end,clnNotice]:[R.tip,...R.steps.map(s=>s.t+'，'+s.s),goal.end]
     $('list').innerHTML=[clnSummary(R),...clnList].map(t=>'<li>'+t+'</li>').join('')
   }
   $('sheetHome').hidden=!world||!R
   if(world&&R){
     $('list').innerHTML=directions(R).map(line=>'<li>'+line+'</li>').join('')
-    $('sheetTip').textContent=goal.tip||''
+    $('sheetTip').textContent=R.tip
     $('sheetEnd').textContent=[goal.title,goal.end,clnWaiting()?clnNotice:''].filter(Boolean).join('。')
   }
   $('close').textContent=world&&R?'回到3D帶路':'回首頁'
+  rob.open($('sheet'),e?.currentTarget)
   $('close').focus({preventScroll:true})
 }
 function begin(from,tos,g,clnPhase){
@@ -1755,18 +1883,20 @@ function begin(from,tos,g,clnPhase){
   if(!r)return tell()
   player=null
   if(clnPhase!=='preview')rehearsal=null
-  if(g.back&&from===GATE.goal)g={...g,tip:GATE.back}
+  if(g.back&&r.to==='cprDoor')g={...g,end:GATE.emergency}
+  if(!g.back&&GOALS.wc.to.includes(r.to))g={...g,end:'用完可以按「'+arrBack(from)+'」'}
   if(g.back&&r.to===GATE.goal)g={...g,tip:GATE.note,who:GOALS.ct.who}
+  r.tip=from===GATE.goal?[GATE.back,!g.back&&g.tip].filter(Boolean).join('。'):g.tip||''
   start=from;goal=g;R=r
-  step=clnFirst&&(!r.len||clnPhase==='resume')?r.steps.length+1:0
+  step=(clnFirst&&!r.len||clnPhase==='resume')?r.steps.length+1:0
   clnSave()
   document.documentElement.style.setProperty('--go',g.c)
   $('mini').innerHTML=plan(R,false,g.c);$('bigmap').innerHTML=plan(R,true,g.c)
   me=$('mini').querySelector('.me')
   $('stitle').textContent=routeName(from)+'到'+(exitSign(R.to)?routeName(R.to)+'，到出口約'+Math.round(R.len)+'公尺':g.at)
-  $('list').innerHTML=(g.tip?'<li>'+g.tip+'</li>':'')+R.steps.map(s=>`<li>${s.t}，${s.s}</li>`).join('')+(!g.end||g.tip===g.end?'':'<li>'+(g.title?g.title+'。':'')+g.end+'</li>')
-  if(R.xray&&!world)$('list').innerHTML=[g.tip,...directions(R),[g.title,g.end].filter(Boolean).join('。')].filter(Boolean).map(t=>'<li>'+t+'</li>').join('')
-  $('sheet').hidden=$('home').hidden=true;hdr.hidden=ftr.hidden=false;show()
+  $('list').innerHTML=(R.tip?'<li>'+R.tip+'</li>':'')+R.steps.map(s=>`<li>${s.t}，${s.s}</li>`).join('')+(!g.end||g.tip===g.end?'':'<li>'+(g.title?g.title+'。':'')+g.end+'</li>')
+  if(R.xray&&!world)$('list').innerHTML=[R.tip,...directions(R),[g.title,g.end].filter(Boolean).join('。')].filter(Boolean).map(t=>'<li>'+t+'</li>').join('')
+  rob.hide();$('home').hidden=true;hdr.hidden=ftr.hidden=false;show()
   if(world){world.route();if(step)world.go(step,true);$('next').focus()}else sheet()
 }
 function reverse(){
@@ -1786,21 +1916,17 @@ $('go').onclick=e=>{
   const b=e.target.closest('button')
   if(!b||b.disabled)return
   const from=$('from').value,g=GOALS[b.dataset.g]
-  if(b.dataset.g==='wc')wcDialog.showModal()
+  if(b.dataset.g==='wc')rob.open(wcDialog)
   else if(g)begin(from,g.to,g)
-  else if(b.id==='kin'){
-    const k=$('bed').value
-    if(EMERGENCY.some(b=>b.n===k))begin(from,GOALS[k].to,GOALS[k])
-    else begin(from,[k],kin(k))
-  }
-  else if(b.id==='tour'){
+  else if(b.id==='kin'){arrPick();rob.open(arrBeds,b)}
+}
+$('tour').onclick=()=>{
     if(world)world.tour()
     else{
       $('bigmap').innerHTML=plan(null,true);$('stitle').textContent='急診室導覽'
       $('list').innerHTML=[...new Set([...ROOMS.filter(q=>q.id!=='xray').map(q=>q.id==='cpr'?q.name:titleOf(q)).filter(Boolean),...CLINICS.filter(d=>allowed(d.id)).map(d=>d.name)])].map(n=>'<li>'+n+'</li>').join('')
       sheet()
     }
-  }
 }
 $('next').onclick=()=>player?togglePlay():!step?playRoute():clnWaiting()?clnCalled():atPayment()?paymentLeg():afterClinic()?openFlow(true):goal.back?home():reverse()
 $('back').onclick=home
@@ -1831,18 +1957,26 @@ function busyRead(data,time){
   const h=data?.hospitals?.find(h=>h.id===BUSY_ID),at=Date.parse(String(data?.sysdate).replace(' ','T')+':00+08:00')
   const n=[h?.wait_see,h?.wait_admit,h?.wait_icu]
   if(!h||typeof h.full!=='boolean'||n.some(v=>!Number.isInteger(v)||v<0)||!(time-at<BUSY_OLD&&at-time<6e5))return null
-  return {full:h.full,see:n[0],admit:n[1],icu:n[2],at:data.sysdate.slice(11,16),level:h.full||n[1]>=BUSY_AT[1]?2:n[1]>=BUSY_AT[0]?1:0}
+  return {time:at,full:h.full,see:n[0],admit:n[1],icu:n[2],at:data.sysdate.slice(11,16),level:h.full||n[1]>=BUSY_AT[1]?2:n[1]>=BUSY_AT[0]?1:0}
 }
-let busyAt=0
+let busyAt=0,arrBusy
+function arrAge(){
+  if(!arrBusy||arrBusy.sample)return
+  const m=Math.floor((Date.now()-arrBusy.time)/60000)
+  if(m*60000>=BUSY_OLD)return busyShow(null)
+  $('busyTime').textContent=arrBusy.at+'，'+(m<1?'剛剛':'約'+(m<60?m+'分鐘':Math.round(m/60)+'小時')+'前')
+}
 function busyShow(b){
+  arrBusy=b
   const [word,ink]=b?BUSY_WORDS[b.level]:['目前沒有最新資料','']
   $('busy').style.setProperty('--busy',ink||'#8b93a5')
   $('busyWord').textContent=word
-  $('busyTime').textContent=b?(b.sample?'示意數字':b.at+'的資料'):''
+  $('busyTime').textContent=b?.sample?'示意數字':''
   document.querySelectorAll?.('.busyBars i').forEach((e,i)=>e.classList.toggle('on',!!b&&i<=b.level))
-  $('busyLead').textContent=b?word+'。'+(b.sample?'以下是示意數字。':'這是'+b.at+'的資料，大約每小時更新一次。'):'目前沒有最新資料，請看現場狀況或詢問工作人員。'
+  $('busyLead').textContent='看診順序依病情輕重，不是先來先看。'+(b?word+'。'+(b.sample?'以下是示意數字。':'這是'+b.at+'的資料，更新時間不固定。'):'目前沒有最新資料，請看現場狀況或詢問工作人員。')
   $('busyList').innerHTML=b?[['通報急診滿床',b.full?'有':'沒有'],['等看診',b.see+'人'],['等住院病床',b.admit+'人'],['等加護病房',b.icu+'人']].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join(''):''
-  $('busyNote').textContent='看診順序依病情輕重，不是先來先看。'+(b&&!b.sample?'忙碌程度是和這裡平常比較，數字來自健保署公開資料。':'')
+  $('busyNote').textContent=b&&!b.sample?'忙碌程度是和這裡平常比較，數字來自健保署公開資料。':''
+  arrAge()
 }
 async function busyLoad(){
   if(!BUSY_URL)return busyShow({full:false,see:2,admit:7,icu:1,level:1,sample:true})
@@ -1855,31 +1989,36 @@ async function busyLoad(){
   }
   busyShow(b)
 }
-$('busy').onclick=()=>$('busyPanel').showModal()
+$('busy').onclick=()=>rob.open($('busyPanel'))
 $('busyClose').onclick=()=>$('busyPanel').close()
-busyLoad();window.setInterval?.(()=>{if(!document.hidden&&Date.now()-busyAt>6e5)busyLoad()},6e4)
+busyLoad();window.setInterval?.(()=>{arrAge();if(!document.hidden&&Date.now()-busyAt>6e5)busyLoad()},6e4)
 /* busy 結束 */
 const flowPanel=$('flowPanel'),urgentPanel=$('urgentPanel')
 function openFlow(after){
   const lines=after?FLOW.slice(2,4):FLOW
   $('flowTitle').textContent=after?'看完診，接下來呢？':'看診流程'
-  $('flowText').start=after?3:1
+  $('flowText').start=1
   $('flowText').innerHTML=lines.map(line=>'<li>'+(line===WORSE_TEXT?'<strong>症狀加重時</strong><br>':'')+line+'</li>').join('')
-  $('flowWait').hidden=$('flowBack').hidden=!after
+  $('flowWait').hidden=$('arrRef').hidden=!after
+  $('arrTo').innerHTML=after?['xray','ct','pay','pharmacy','admit'].map(menuButton).join(''):''
   $('flowRead').onclick=()=>speak(lines.map(line=>line===WORSE_TEXT?'症狀加重時，'+line:line).join('')+clnNotice,true)
-  flowPanel.showModal()
+  rob.open(flowPanel)
 }
+const arrWaitGoal=id=>({...backTo(id),end:clnNotice,say:clnNotice})
 function returnWait(){
   if(flowPanel.open)flowPanel.close()
   const id=WAIT_FOR_CLINIC.id
-  begin(R.to,[id],{...backTo(id),end:clnNotice,say:clnNotice})
+  begin(R.to,[id],arrWaitGoal(id))
 }
 $('flowHome').onclick=()=>openFlow(false)
 $('sheetFlow').onclick=()=>openFlow(true)
 $('flowClose').onclick=()=>flowPanel.close()
 flowPanel.onclose=stopVoice
 $('flowWait').onclick=returnWait
-$('flowBack').onclick=()=>{flowPanel.close();reverse()}
+$('arrTo').onclick=e=>{
+  const g=GOALS[e.target.dataset.g]
+  if(g&&flowPanel.open&&afterClinic()){flowPanel.close();begin(R.to,g.to,g)}
+}
 const originalClinic=()=>R?.clnNext?.to||(R?.dest.clinic?R.to:END[start]?.clinic&&R?start:'')
 function urgentRoute(from,to){
   if(!allowed(from)||!allowed(to)||from===to||(!END[to].clinic&&to!=='clinicNurse')||!find(from,[to]))return
@@ -1908,7 +2047,7 @@ function urgent(){
   from.onchange=choice.onchange=refresh;refresh()
   $('toNurse').onclick=()=>urgentRoute(from.value,'clinicNurse')
   $('toClinic').onclick=()=>urgentRoute(from.value,choice.value)
-  urgentPanel.showModal()
+  rob.open(urgentPanel)
   if(sound)speak(WORSE_TEXT,true)
 }
 $('urgentRead').onclick=()=>speak(WORSE_TEXT,true)
@@ -1916,22 +2055,17 @@ urgentPanel.oncancel=stopVoice
 $('worse').onclick=$('flowWorse').onclick=$('sheetWorse').onclick=urgent
 $('urgentClose').onclick=()=>{stopVoice();urgentPanel.close()}
 $('sheetHome').onclick=$('leave').onclick=home
-$('close').onclick=()=>{if(!world||!R)return home();$('sheet').hidden=true;$('mini').hidden?$('flat').focus():$('mini').focus()}
+$('close').onclick=()=>world&&R?rob.hide():home()
 $('bigmap').onclick=e=>{if(e.target.closest('[data-shut]'))tell()}
 $('sound').onclick=()=>{
   sound=!sound;$('sound').setAttribute('aria-pressed',String(sound))
   if(sound)speak(clnVoice($('title').textContent,$('sub').textContent),true);else stopVoice()
 }
+/*rob*/const rob=(()=>{const d=$("home"),r=$("sheet"),l=$("track"),s=$("seek"),f=$("robLib");let p=!1,m,c,y,h=!1;document.body?.prepend?.(d);for(const e of["pointerdown","keydown","click","change"])document.addEventListener(e,t=>{p=!0,e==="click"&&(c=t.target.closest?.("button"),!world&&!r.open&&!c?.closest?.("dialog")&&(m=c),setTimeout(()=>c=null,0))},!0);function x(e,t=c){e.open||(e===r&&r.append?.($("toast")),t?.closest?.("#arrPanel")&&(t=$("arrMore")),t?.focus?.({preventScroll:!0}),e.showModal(),e.scrollTop=0)}function E(){r.open&&(r.close(),document.body?.append?.($("toast")),$("toast").hidden=!0),r.hidden=!0}r.oncancel=e=>{e.preventDefault(),$("close").click()};function M(){const e=!world&&m||$("from");m=null,e.focus({preventScroll:!0}),d.scrollTop=0}const k=()=>[arrBeds,arrPanel,r,wcDialog,$("busyPanel"),flowPanel,$("fp2Map"),$("askDialog"),urgentPanel].filter(e=>e?.open);let w=!1,P=!1;function g(e=!1){if(!(P||w))try{const t=window.history;let o=t.state?.rob??0;if(!Number.isInteger(o)||o<0||o>4)return;const a=k();let n=a.length+Number(!!world&&d.hidden);if(e)for(;n>o;){const u=a.pop();u?u===r?$("close").click():u===urgentPanel?$("urgentClose").click():u.id==="askDialog"?$("askClose").click():u.close():home(),n--}for(n<o&&(w=!0,t.go(n-o));n>o;)t.pushState({rob:++o},"")}catch{P=!0}}window.addEventListener?.("popstate",()=>{const e=!w;w=!1,g(e)});let b=0,T=!1,i;if(window.MutationObserver){let e;const t=new window.MutationObserver(o=>{const a=[d.hidden,ftr.dataset.stage,...k().map(n=>n.id)].join();a!==e&&(e=a,b=performance.now()+600,i=null,o.some(n=>n.attributeName==="data-stage")&&(ftr.scrollTop=0),g())});t.observe(document.body,{attributes:!0,attributeFilter:["open"],subtree:!0}),t.observe(d,{attributes:!0,attributeFilter:["hidden"]}),t.observe(ftr,{attributes:!0,attributeFilter:["data-stage"]})}function D(e){if(!e.target.closest("dialog,.askHint")){if(e.type==="pointerdown")T=performance.now()<b;else if(!e.detail)return;(T||performance.now()<b)&&(e.preventDefault(),e.stopImmediatePropagation())}}for(const e of["pointerdown","click"])ftr.addEventListener?.(e,D,!0);l.onpointerdown=e=>{if(!player||!e.isPrimary||e.button!==0||performance.now()<b)return;const{left:t,width:o}=l.getBoundingClientRect(),a=o-44,n=t+22+a*s.value/s.max;a<=0||Math.abs(e.clientX-n)>22||(l.setPointerCapture(e.pointerId),s.focus({preventScroll:!0}),i={id:e.pointerId,x:e.clientX,span:a,time:player.time})},l.onpointermove=e=>{if(!player||i?.id!==e.pointerId)return;const t=e.clientX-i.x;!i.moved&&Math.abs(t)<4||(i.moved=!0,s.value=clamp(i.time+t*s.max/i.span,0,+s.max),s.oninput())},l.onlostpointercapture=l.onpointercancel=l.onpointerup=e=>{i?.id===e.pointerId&&(i=null)};function v(){if(clearTimeout(y),!(world||h&&p)){if($("load").hidden=!0,window.THREE&&!p&&!R&&!r.open){$("view").hidden=$("labels").hidden=!1;try{world=build(),window.__w=world}catch(e){console.warn("3D無法使用，改用平面圖",e)}}world?$("fallback").hidden=!0:robFlat(),!h&&!p&&clnRestore(),h=!0,g()}}function I(){window.THREE||!f.async||f.dataset.failed?v():(f.onload=f.onerror=v,y=setTimeout(v,4e3))}return{open:x,hide:E,focusHome:M,boot:I}})();/*/rob*/
 document.addEventListener('keydown',e=>{
-  if(wcDialog.open||$('flowPanel').open||$('urgentPanel').open||$('busyPanel').open)return
-  if(!$('sheet').hidden){
-    if(e.key==='Escape')$('close').click()
-    if(e.key==='Tab'){
-      e.preventDefault()
-      const buttons=[$('sheetPay'),$('return'),$('sheetFlow'),$('sheetWorse'),$('close'),$('sheetHome')].filter(b=>!b.hidden)
-      buttons[(buttons.indexOf(document.activeElement)+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()
-    }
-  }else if(e.key==='Escape'&&!$('mapCard').hidden)$('hideCard').click()
+  if($('fp2Map')?.open||arrPanel.open||arrBeds.open||wcDialog.open||$('flowPanel').open||$('urgentPanel').open||$('busyPanel').open)return
+  if(!$('sheet').hidden)return
+  if(e.key==='Escape'&&!$('mapCard').hidden)$('hideCard').click()
   else if(e.key==='Escape'&&(R||!$('leave').hidden))home()
 })
 
@@ -3063,7 +3197,7 @@ function build(){
     s(-.239,1.235,.266,.01,.251,.423,'#43808a')
   }
   function pubTrolley(mini,wet){
-    const x=wet?831:736.4,z=433,p=pubAt(mini,x,z),y=wet?.092:mini?.03:.006
+    const x=wet?831:944,z=wet?433:385,p=pubAt(mini,x,z),y=wet?.092:mini?.03:.006
     const rail=wet?pubSea:'#da893b'
     pubShadow(mini,x,z,1.375,2.59,y+.004)
     p(0,y+.243,0,.61,.069,1.6,pubSteel,rounded)
@@ -3088,7 +3222,7 @@ function build(){
     pubTrolley(mini,false)
     const p=pubAt(mini,757,450),y=mini?.046:.015
     for(let j=-4;j<=4;j++)p(0,y+.009,j*.082,1.568,.006,.021,'#99c5bd')
-    for(const z of [416,450])pubAt(mini,736.4,z)(0,y,0,.831,.007,.057,'#eda632')
+    for(const z of [368,402])pubAt(mini,944,z)(0,y,0,.831,.007,.057,'#eda632')
   }
   function pubWash(mini){
     const p=pubAt(mini,818,432)
@@ -4460,7 +4594,7 @@ function build(){
     instance('edge',plane,surfaces,x,.011,z,w,d,1,c,-Math.PI/2,angle)
   }
   // 開放區旁的推床、矮櫃和盆栽。
-  for(const [x,y] of [[702,360],[859,383]]){
+  for(const [x,y] of [[875,414.5],[859,397.5]]){
     const X=wx(x),Z=wz(y)
     shade(X,Z,2.6,1.4)
     soft(1.98,.12,.74,X,.79,Z,'#88babd',0,cushion);soft(1.98,.1,.77,X,.68,Z,'#ebf4f4')
@@ -4530,7 +4664,7 @@ function build(){
     const caption="看看四周",hint="拖曳畫面，可以看看四周"
     const rad=Math.PI/180,back=document.createElement('button'),title=$('title')
     let yaw=0,pitch=0,drag,motion,skip=false,hinted=false
-    const active=()=>mode==='walk'&&!askState&&$('sheet').hidden&&!$('flowPanel').open&&!$('urgentPanel').open
+    const active=()=>(fpv||mode==='walk')&&!askState&&$('sheet').hidden&&!$('flowPanel').open&&!$('urgentPanel').open
     const time=e=>e.timeStamp??performance.now()
     const angle=()=>Math.hypot(yaw,pitch)
     function view(){
@@ -4568,6 +4702,7 @@ function build(){
     }
     // 正角分別朝右、朝上。距離上下限最後8度改用指數減速。
     function turn(dx,dy){
+      if(fpv)return fpvUI.turn(dx,dy)
       yaw=angleGap(0,(yaw+dx)*rad)/rad
       if(Math.abs(yaw)<1e-9)yaw=0
       if(dy){
@@ -4645,14 +4780,15 @@ function build(){
       if(!drag||drag.id!==e.pointerId)return
       if(k==='pointerup'){
         move(e)
-        if(skip&&!calm&&time(e)-drag.t<75)
+        if(!fpv&&skip&&!calm&&time(e)-drag.t<75)
           motion={t:performance.now(),d:.27,x:drag.vx,y:drag.vy,left:1}
       }else skip=true
       drag=null
+      if(fpv)fpvUI.fp2Level()
     }
     function blocked(){const b=skip;skip=false;return b}
     function key(e){
-      if(!active()||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||
+      if(fpv||!active()||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||
         e.target?.closest?.('input,textarea,select,[contenteditable],dialog'))return
       const n=e.key==='ArrowLeft'?-15:e.key==='ArrowRight'?15:0
       if(n){e.preventDefault();stop();pause();turn(n,0)}
@@ -4663,13 +4799,14 @@ function build(){
     back.onclick=()=>center(false);hdr.append(back)
     const next=$('next').onclick
     $('next').onclick=()=>player?toggle():next()
-    $('seek').onpointerdown=()=>{
-      pauseRoute()
+    const seek=$('seek').oninput
+    $('seek').oninput=()=>{
       if(angle()||motion){clear();render(0)}
+      seek()
     }
-    $('flat').onclick=$('mini').onclick=$('cheatMap').onclick=()=>{
+    $('flat').onclick=$('mini').onclick=$('cheatMap').onclick=e=>{
       if(mode==='walk'){clear();render(0)}
-      sheet()
+      sheet(e)
     }
     for(const a of askStaff){
       const b=a.askHint,click=b.onclick
@@ -5066,11 +5203,9 @@ function build(){
     if(x>=248&&x<=448&&z>=174&&z<=407)return 'nurse'
     return 'volunteer'
   }
-  const walkers=WALKS.map(([a,b],i)=>{
-    const p=worldPt(a),q=worldPt(b)
-    const actor=person(['guest','kin','parent','mint','guest','kin'][i],true,false,({4:'short',5:'bun'})[i])
-    return {actor,p,q,len:dist(p,q),t:1.46+i*2.67,v:.57+i*.048}
-  })
+  /* npc 開始 */
+  const npc=(()=>{const D=t=>t[Math.floor(Math.random()*t.length)],J={};function H(t,n,o){const s=[t,n];return s.to=[],s.stop=o==="tri"||o==="nurse"||o==="dirt"||END[o]?.bed||/^[UL]a/.test(o),s}const rt=BLOCKS.map(t=>expand(t,5.9));function Q(t){let[n,o]=N[t];return n===575&&o<350&&(n+=3),n===256&&(n+=2),(t==="c2"||t==="c1")&&(n-=3),t==="pay"&&(o+=2),END[t]?.clinic&&(o+=o>240?2:-2),o===350&&n>=629&&n<=757&&(o-=3),o===223.5&&(o+=2.5),[n,o]}for(let[t,n,,o]of LINKS){if(o||!near[t].some(l=>l.v===n)||t==="medWest"&&n==="surgWest")continue;const s=Q(t),e=Q(n),i=Math.ceil(dist(s,e)),r=rt.filter(([l,a,f,p])=>Math.min(s[0],e[0])<=f&&Math.max(s[0],e[0])>=l&&Math.min(s[1],e[1])<=p&&Math.max(s[1],e[1])>=a);let c;for(let l=0;l<=i;l++){const a=add(s,add(e,s,-1),l/i),f=l===0?t:l===i?n:null;if(r.some(x=>inside(a,x))){c=null;continue}const p=f?J[f]??=H(...a,f):H(...a);c&&(c.to.push(p),p.to.push(c)),c=p}}const z="nurse volunteer doctor nurse nurse xray kin parent nurse kin xray volunteer".split(" ").map((t,n)=>{const o=person(t,!0),s=J["dirt tri obs3 Ua2 clnViawaiting warmWest s1 pharmacyPair La2 surgWest cprJ h1".split(" ")[n]];return{actor:o,p:s,q:D(s.to),step:0,v:12+n%5,wait:0}}),F=new Set(z.map(t=>t.p));for(const t of F)for(const n of t.to)F.add(n);let k,Z,u,q,j,P,v,_;const tt=(t,n)=>n<mt()||t===u||t===j||t.land,K=(t,n)=>z.every((o,s)=>o===t||!tt(o,s)||dist(o.p,n)>=29);function lt(t,n){if(t.wait-=n,!(t.land>.82)&&!(t.wait>0||!n))for(t.travel=(t.travel||0)+n*t.v;t.travel>=dist(t.p,t.q);){const{p:o,q:s}=t;if(!K(t,s)){t.q=D(o.to.filter(i=>K(t,i)))||t.prev||D(o.to),t.travel=0;return}const e=dist(o,s);if(t.travel-=e,t.step+=e/11,t.prev=o,t.p=s,t.q=s.to.length===1?o:D(s.to.filter(i=>i!==o)),!t.land&&s.stop&&Math.random()<.5){t.wait=2+Math.random()*2,t.travel=0;break}}}function A(t,n=.91){const{position:o,scale:s}=t.actor.root;return projected([o.x,o.z],o.y+n*s.y)}function ct(t){const n=(cam.right-cam.left)/W,o=Math.max(.966,13*n);for(const s of actors)s.show=pplWaiting.includes(s);for(const[s,e]of z.entries()){const{actor:i}=e,r=i.root;if(!tt(e,s))continue;const c=u===e&&q;!calm&&e!==u&&e!==k&&lt(e,t);const l=j===e&&e.wait>0;j===e&&!l&&!calm&&B(),i.show=!0;const a=o*(c||l?1.6:1);r.scale.setScalar(a);const f=!c&&e!==u&&e.wait<=0&&e.travel,[p,x]=c||worldPt(f?add(e.p,unit(e.p,e.q),e.travel):e.p),m=calm?0:now;r.position.set(p,c?a*(.62+.06*Math.sin(m*6)):0,x),e.land&&!calm&&(r.position.y+=a*.52*smooth((e.land-.82)/.18),e.land=Math.max(.01,e.land-t),e.step>=1.25&&(e.land=e.travel=0,e.wait=.2)),r.children[0].position.y=.023-r.position.y/a;const y=l?Math.atan2(cam.position.x,cam.position.z):Math.atan2(...add(e.q,e.p,-1));r.rotation.y+=angleGap(r.rotation.y,y)*(calm||!t?1:clamp(t*10));const h=calm?0:c?.58:u===e||e.wait>0?0:1,M=c?m*.73:e.step+(f||0)/11;for(const d of[0,1])stride(i,d,M,.74,h,.086*h);const L=i.arms[1];if(L.rotation.z=l?1.91+.28*Math.sin(m*7):.11,L.userData.elbow.rotation.z=l?.97:0,l){const[d,g]=A(e,1.88);P.style.transform="translate("+clamp(d,120,W-120)+"px,"+Math.max(34,g)+"px) translate(-50%,-100%)"}}if(q){ot();const[s,e]=worldPt(u.p);v.position.set(s,.09,e),v.scale.setScalar(.78*o)}drawActors()}function nt(t){const n=t.clientX,o=t.clientY;if(spots.some(i=>n>=i.l&&n<=i.r&&o>=i.t&&o<=i.u))return;let s=t.pointerType==="touch"?18:10,e;for(const i of z)if(i.actor.show){const[r,c]=A(i),l=Math.max(0,c-A(i,1.56)[1]-7),a=Math.hypot(n-r,Math.max(0,Math.abs(o-c)-l));a<=s&&(s=a,e=i)}if(e&&!pplWaiting.some(i=>i.show&&dist(A({actor:i},.69),[n,o])<Math.min(5,s)))return e}function B(){clearTimeout(_),j=null,P.hidden=!0}function pt(t){spinPan||(k=nt(t)),Z=performance.now()}function O(t){if(k&&t-Z>=250){u=k,k=null;const{x:n,z:o}=u.actor.root.position;q=[n,o],v.visible=!0,framed=null,B(),spinDismiss(),u.land=u.wait=0,cv.style.cursor="grabbing"}}function ft(t){if(O(performance.now()),k=null,!u)return!1;ray.setFromCamera(new T.Vector2(t.clientX/W*2-1,1-t.clientY/V*2),cam);const n=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),pr);return q=[n.x,n.z],v.visible=!0,!0}function ot(){const t=pxOf(q);let n=1/0;for(const o of F){const s=dist(o,t);s<n&&K(u,o)&&(n=s,u.p=o)}}function dt(t){t&&O(performance.now());const n=u||t&&k;k=null,n&&(u||(B(),spinDismiss(),n.land=0),suppress=!0,q?(ot(),n.prev=null,n.q=D(n.p.to.filter(o=>K(n,o)))||D(n.p.to),n.travel=0,n.step=.25,n.land=calm?0:1):t&&(j=n,n.wait=2.5,P.textContent={nurse:"需要幫忙，請來留觀區護理站",doctor:"你好，很高興見到你",volunteer:"我可以告訴你怎麼走",xray:"你好，我是放射師"}[n.actor.kind]||"你好，我也在這裡等家人",P.hidden=!1,calm&&(_=setTimeout(()=>{j===n&&(B(),framed=null)},2500))),v.visible=!1,u=q=null,cv.style.cursor="")}function ut(){P=tag("","goal"),P.id="npcTip",P.className="npcTip",P.style.cssText="z-index:-1;font:bold 16px/22px system-ui;background:#182842;color:white;border-radius:12px;padding:4px 9px;box-shadow:0 2px 6px #1235",$("labels").style.isolation="isolate",v=ring.clone(),v.material=ring.material.clone(),v.material.color.set("#009883"),v.material.depthTest=!1,v.rotation.x=-Math.PI/2,v.visible=!1,scene.add(v),window.addEventListener("pagehide",et)}function et(){(pointers.size||felButton)&&(spinStop(),framed=null)}function mt(){return slowMode?4:qualityLevel?10-qualityLevel*2:z.length}const ht=[[745,202,696,202,"gate",6.84,.46],[749,279,703,279,"gate",3.38,.695],[916,296,916,196,"end",-19.1,.75],[916,184,916,158,"end",-10,.805],[746,337,687,337,"gate",-.1,.36],[769,337,826,337,"gate",-3.3,.44],[893,361,928,397,"end",-26.3,.61],[949,333,949,359,"end",-22.8,.33]],wt=[[665,340,783,340],[586,211,586,307],[768,168,768,299],[921,136,921,310],[619,362,679,362],[462,340,541,340],[604,212,659,212],[626,267,719,267],[744,159,744,301],[804,340,900,340],[944,185,944,305],[942,54,942,99],[586,384,586,514],[566,389,566,443],[443,50,443,116],[884,368,922,368],[480,230,545,230],[590,195,724,195],...WALKS.slice(1,4).map(t=>t.flat()),WALKS[5].flat(),[948,333,948,354],[920,55,920,97],[460,53,460,116],[566,468,566,514],[565,153,565,194],[587,156,587,184],[906,381,928,381],[943,277,980,277],...ht],st={26:1.2,27:1.4,28:0,29:0,0:.6,1:2.7,2:2.4,3:0,7:.8,8:5.6,17:6.6,9:5,11:1.9,12:6,14:3,15:.15,22:1.96,23:2,24:3,25:1},X=wt.map(([t,n,o,s,e,i,r],c)=>{const l=worldPt([t,n]),a=worldPt([o,s]),f=dist(l,a);return{actor:person(["guest","kin","parent","mint"][c%4],!0),p:l,q:a,len:f,anchor:e,delay:i,v:r||.64+c%5*.055,t:st[c]??1.46+c*2.67}});function vt(t,n,o,s){const e=t.userData.npc??=[];e[n]!==s&&(t.setColorAt(n,s),e[n]=s,t.instanceColor.needsUpdate=!0)}let Y,b;function xt(t){Y=t;const n=[],o=[],s=R&&arrival(R.dest);if(R){for(const{eye:i}of R.film.path)(!n.length||dist(i,n.at(-1))>.21)&&n.push(i);n.push(s.eye),o.push(...R.turns.map(i=>turnActor(i).pos),s.pos)}else for(const[i,r,,c]of LINKS){if(c)continue;const l=worldPt(N[i]),a=worldPt(N[r]),f=Math.ceil(dist(l,a)*4);for(let p=0;p<=f;p++)n.push(add(l,add(a,l,-1),p/f))}b=[];for(const[i,{p:r,q:c,len:l,anchor:a,delay:f}]of X.entries()){if(a){const d=a==="gate",g=d?R?.gate:R?.to==="pharmacy"&&W<V&&R.film.lens>.69;if(!calm&&g&&R.ids.includes("tri")){const w=d?R.film.phases.find(I=>I.kind==="gate").start:R.film.duration;b.push({p:r,q:c,len:l,start:w+f,side:!d&&r[0]===c[0]&&r[0]<wx(933)})}else b.push(null);continue}if(!R&&i===29||R?.gate&&[0,7,9,17].includes(i)||R?.to==="pharmacy"&&[22,28].includes(i)){b.push(null);continue}const p=unit(r,c),x=Math.ceil(l*8),m=l/x,y=n.filter(d=>dist(r,d)<l+2.3);let h=0,M=0,L;for(let d=0;d<=x;d++){const g=add(r,p,d*m);if(y.some(w=>dist(g,w)<(R?2.14:.66))||o.some(w=>dist(g,w)<1.04)||R&&(onLine(g,.56)||dist(g,R.end)<3.12||dist(g,R.dest.p)<3.12)){h=d+1;continue}d-h>M&&(M=d-h,L=h)}b.push(M*m<.7?null:{p:add(r,p,L*m),q:add(r,p,(L+M)*m),len:M*m})}if(R){let c=function(a){return add(a.p,add(a.q,a.p,-1),.5)};var e=c;const i=[];for(let a=0;a<R.film.duration;a+=.6)i.push(R.film.at(a));const r=a=>a.start!=null?-1:Math.min(...i.map(({eye:f,dir:p})=>{const x=add(c(a),f,-1),m=dot(x,p);return m>0?m+3*Math.abs(dot(x,right(p))):100})),l=b.filter(Boolean).map(a=>[a,r(a)]).sort((a,f)=>a[1]-f[1]).slice(0,slowMode?4:10).map(a=>a[0]);b=b.map(a=>l.includes(a)?a:null)}}function Mt(t,n){for(const e of z)e.actor.show=!1;const o=n&&(mode==="fpv"?!0:tw||mode==="walk"&&R===Y?R:null),s=tw?.time??R?.film?.duration;o&&o!==Y&&xt(o);for(const[e,i]of X.entries()){const{actor:r,v:c}=i,l=o?b[e]:i;if(n&&(!o||!l)){r.show=!1;continue}const{p:a,q:f,len:p}=l,x=r.root.position,m=o===!0?smooth((Math.hypot(x.x-n[0],x.z-n[1])-2.2)/.85):1;calm||(i.t+=t*c*m);const y=.34*c,h=p+2*y,M=h+c*.84,d=(l.start!=null?clamp((s-l.start)*c,0,h):!calm&&o&&R?(st[e]??1.46+e*2.67)+s*c:i.t)%(2*M),g=d<M,w=d%M,I=w<2*y?w*w/(4*y):w>h-2*y?p-Math.max(0,h-w)**2/(4*y):w-y,G=smooth((w-h)/(M-h)),at=g?I/p:1-I/p,S=[mix(a[0],f[0],at),mix(a[1],f[1],at)];r.show=!0,l.side&&n[1]-S[1]<.65&&(bounds.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)),r.show=bounds.intersectsBox(new T.Box3(new T.Vector3(S[0]-.34,0,S[1]-.34),new T.Vector3(S[0]+.34,1.9,S[1]+.34)))),r.root.position.set(S[0],0,S[1]),r.root.rotation.y=Math.atan2(f[0]-a[0],f[1]-a[1])+Math.PI*((g?0:1)+G);const it=Math.max(1,Math.round(p/(.745*r.root.scale.x))),C=calm?0:m*smooth(Math.min(I,p-I)/.256),E=.25+I/p*it+G,U=calm?0:Math.sin(Math.PI*G),gt=Math.sin(E*2*Math.PI);r.hips.position.x=-.025*gt*(C+U),r.hips.position.y=-C*(.029+.012*Math.cos(E*4*Math.PI))-.008*U,r.spine.rotation.y=-.086*C*Math.cos(E*2*Math.PI)+.21*U;for(const yt of[0,1])stride(r,yt,E,p/(it*r.root.scale.x),C,.092*C+.051*U)}}return{map:ct,walk:Mt,walkers:X,crowd:z,cancel:et,init:ut,down:pt,press:O,dragTo:ft,drop:dt,pick:nt,hush:B,tint:vt,screen:A,get held(){return u},get air(){return q}}})(),walkers=npc.walkers;
+  /* npc 結束 */
   // 同一份座位表提供給候診流程，外部可依kind或座標取用實例。
   const pplWaiting=[]
   for(const [x,y,k] of [[613,377,'guest'],[646,392,'grey'],[668,407,'mint'],[657,377,'parent'],[668,377,'child'],
@@ -5145,7 +5280,7 @@ function build(){
       arm.rotation.set(mix(mix(-.22,-1.54,sit),0,u),0,k*mix(mix(.089,.34,sit),2.40,u),'YXZ')
       const raised=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),k*(Math.PI-2.40-(V<=550?.19:0)*(1-sit)-.44*sit)+.15*beat)
       if(point&&sit){
-        const dir=arm.worldToLocal(new T.Vector3(R.dest.p[0],.50,R.dest.p[1])).sub(elbow.position).normalize()
+        const dir=arm.worldToLocal(new T.Vector3(END[d.id].p[0],.50,END[d.id].p[1])).sub(elbow.position).normalize()
         elbow.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),dir).slerp(raised,u)
       }else{
         elbow.rotation.set(-1.49,-k*.34,0,'YXZ')
@@ -5159,7 +5294,7 @@ function build(){
     }
   }
   function docVisit(d,eye,final){
-    const a=cast.physician,{pos,yaw}=arrival(R.dest,0)
+    const a=cast.physician,{pos,yaw}=arrival(END[d.id],0)
     if(!final&&!tw?.sample.phase.gaze&&!tw?.sample.phase.entering)return
     for(const entry of docDesks)entry.a.show=entry.d!==d&&entry.d.q===d.q
     const enter=1
@@ -5167,7 +5302,7 @@ function build(){
     const up=enter*(1-sit),stand=add(pos,d.out,.242*up)
     const face=Math.atan2(eye[0]-stand[0],eye[1]-stand[1])
     const turn=(from,to,f)=>from+angleGap(from,to)*f
-    const end=arrival(R.dest).yaw
+    const end=arrival(END[d.id]).yaw
     // 先排好迎接姿勢，鏡頭移進診間、手和臉能完整入鏡時一起顯示。
     const ready=final||tw.sample.phase.gaze||tw.sample.focus>.98&&Math.abs(projected(stand,1.46)[0]-W/2)<W*.21&&eye[0]<wx(736)
     a.show=ready;a.pplWave=enter===1&&!sit;a.side=d.side
@@ -5185,7 +5320,7 @@ function build(){
   }
   function docSigns(){
     for(const {d,face,hanger} of desks){
-      const active=mode==='walk'&&R?.dest.clinic===d&&featured===cast.physician
+      const active=fpv?fpvDoc===d:mode==='walk'&&R?.dest.clinic===d&&featured===cast.physician
       face.opacity=hanger.opacity=active?1-featured.docFade:1
     }
   }
@@ -5198,9 +5333,9 @@ function build(){
   // 同一個頭頂錨點定位牌和箭頭，整組浮動。箭身覆蓋牌底的白邊，中央沒有斷縫。
   let docLabel,docArrow
   function docMarkers(){
-    const a=cast.physician,d=R?.dest.clinic
+    const a=cast.physician,d=fpvDoc||R?.dest.clinic
     const hide=()=>{if(docLabel)docLabel.hidden=docArrow.hidden=true}
-    if(!d||mode!=='walk'||featured!==a||!a.docActive||askState)return hide()
+    if(!d||!fpv&&mode!=='walk'||featured!==a||!a.docActive||askState)return hide()
     const p=a.head.getWorldPosition(new T.Vector3()),ndc=p.clone().project(cam)
     const x=(1+ndc.x)*W/2,y=(1-ndc.y)*V/2
     const r=y-projected([p.x,p.z],p.y+.26)[1]
@@ -5209,10 +5344,10 @@ function build(){
     const lift=far*9+(calm?0:mix(Math.min(4,r*.12),.55,far)*(1+Math.sin(Math.PI*now)))
     const top=hdr.getBoundingClientRect().bottom+3
     // 斜看第二診時，靠近鏡頭的手指會貼到箭尖。遠景留出指尖間距，轉正前平滑收回。
-    const margin=d.no===2&&W<V&&tw?.sample.phase.entering?2.5*smooth((1-tw.sample.u)/.2):0
-    const t=y-r-4-lift-height-margin
+    const margin=tw&&V>550?2+(d.no===2?2*smooth((R.len-s-2.4)/.7):0):0
+    const t=y-r-Math.min(14.2,4+lift+margin)-height
     if(Math.abs(ndc.z)>=1||x<bw/2+2||x>W-bw/2-2||t<top||!askVisible(a,p))return hide()
-    if(look.turned&&(y>=ftr.getBoundingClientRect().top||W>V&&V<=550&&!$('cheat').hidden&&x-bw/2<W*.33+6))return hide()
+    if((look.turned||fpv)&&(y>=ftr.getBoundingClientRect().top||W>V&&V<=550&&!arrived()&&!$('cheat').hidden&&x-bw/2<W*.33+6))return hide()
     if(tw&&!tw.sample.framed){
       // 鄰桌門牌在斜視時可能擋住醫師。只有與這組標記相交才暫時收起。
       for(const {mesh,node} of signs)if(mesh.visible&&END[node]?.clinic?.q===d.q){
@@ -5296,7 +5431,7 @@ function build(){
     return function gateUpdate(){
       const a=cast.escort
       a.show=false
-      if(mode!=='walk'&&mode!=='door'&&mode!=='station')return
+      if(!fpv&&mode!=='walk'&&mode!=='door'&&mode!=='station')return
       const {open,walk,touch,escort}=gateState(R,tw?.sample)
       led.rgb.set(touch>.84||open>0?'#38ffab':'#ffb747')
       if(last!==open){
@@ -5318,13 +5453,15 @@ function build(){
       a.show=true
       const aside=smooth((open-.28)/.72),phase=.25+walk+aside
       const step=smooth(4*Math.min(walk,1-walk)),turn=Math.sin(Math.PI*aside)
-      a.root.position.set(wx(r-2.6+3.6*aside),0,wz(y+24-15.0*walk))
+      // 起點就在門邊時，縮短陪同者走向感應器的第一步。手掌最後位置相同。
+      const strideLength=R.ids[0]==='cprDoor'?10:15
+      a.root.position.set(wx(r-2.6+9.1*aside),0,wz(y+9+strideLength*(1-walk)))
       a.root.rotation.y=Math.PI+aside*.89
       a.hips.position.x=-.023*step*Math.sin(phase*2*Math.PI)
       a.hips.position.y=-step*(.029+.012*Math.cos(phase*4*Math.PI))-.008*turn
       a.spine.rotation.y=-.086*step*Math.cos(phase*2*Math.PI)+.12*turn
       a.head.rotation.x=.14*touch
-      for(const j of [0,1])stride(a,j,phase,15.0/PX,step,.09*step+.046*turn)
+      for(const j of [0,1])stride(a,j,phase,strideLength/PX,step,.09*step+.046*turn)
       // 伸右手，掌心停在感應器前。收回後才往右讓開。
       const arm=a.arms[0],elbow=arm.userData.elbow,bend=.54*Math.sin(Math.PI*touch)
       arm.rotation.set(mix(arm.rotation.x,-1.27,touch)+bend,-.46*touch,-.145*(1-touch),'YXZ')
@@ -5344,7 +5481,8 @@ function build(){
     bounds.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
     const visible=[]
     for(const a of actors)if(a.show){
-      pplBounds.center.copy(a.root.position).setY(.91)
+      pplBounds.radius=1.26*Math.max(1,a.root.scale.y)
+      pplBounds.center.copy(a.root.position).y+=.91*a.root.scale.y
       if(a!==featured&&!bounds.intersectsSphere(pplBounds))a.show=false
       else{
         a.root.updateMatrixWorld(true)
@@ -5353,7 +5491,7 @@ function build(){
       }
     }
     // 先保留所有在場人物的遠景，再按距離把近處的輪廓換成細模。預算包含接觸陰影。
-    let left=44500-visible.reduce((n,a)=>n+a.pplCost[1],0)
+    let left=(typeof look!=='undefined'&&look.turned?22000:44500)-visible.reduce((n,a)=>n+a.pplCost[1],0)
     for(const a of visible.sort((a,b)=>a.distance-b.distance)){
       const delta=a.pplCost[0]-a.pplCost[1]
       a.level=a.distance<7.6&&delta<=left?1:2
@@ -5362,9 +5500,10 @@ function build(){
     for(const {items,im} of Object.values(pieces)){
       let i=0
       for(const {actor,o,c,level} of items)if(actor.show&&(!level||level===actor.level)){
-        im.setMatrixAt(i,o.matrixWorld);im.setColorAt(i++,c)
+        npc.tint(im,i,actor,c)
+        im.setMatrixAt(i++,o.matrixWorld)
       }
-      im.count=i;im.visible=i>0;im.instanceMatrix.needsUpdate=im.instanceColor.needsUpdate=true
+      im.count=i;im.visible=i>0;im.instanceMatrix.needsUpdate=true
     }
   }
   // 俯瞰模型沿用牆段、家具錨點與門洞。只做縮尺要看得清楚的形體，走路才顯示室內細件。
@@ -5593,36 +5732,7 @@ function build(){
   }
   function walkPeople(dt,eye){
     if(!featured)greeting=null
-    for(const walker of walkers){
-      const {actor:a,p,q,len}=walker
-      if(slowMode){a.show=false;continue}
-      if(!calm)walker.t+=dt*walker.v
-      // 起步和收步各用一段拋物線，速度從零連續接上巡航速度。停穩後分兩小步回身。
-      const ramp=.34*walker.v,end=len+2*ramp,span=end+walker.v*.84
-      const t=walker.t%(2*span),forward=t<span,s=t%span
-      const d=s<2*ramp?s*s/(4*ramp):s>end-2*ramp?len-Math.max(0,end-s)**2/(4*ramp):s-ramp
-      const turn=smooth((s-end)/(span-end)),u=forward?d/len:1-d/len
-      const pos=[mix(p[0],q[0],u),mix(p[1],q[1],u)]
-      a.root.position.set(pos[0],0,pos[1])
-      a.root.rotation.y=Math.atan2(q[0]-p[0],q[1]-p[1])+Math.PI*((forward?0:1)+turn)
-      const n=Math.max(1,Math.round(len/(.745*a.root.scale.x)))
-      const weight=calm?0:smooth(Math.min(d,len-d)/.256)
-      const phase=.25+d/len*n+turn,rock=calm?0:Math.sin(Math.PI*turn)
-      const sway=Math.sin(phase*2*Math.PI)
-      a.hips.position.x=-.025*sway*(weight+rock)
-      a.hips.position.y=-weight*(.029+.012*Math.cos(phase*4*Math.PI))-.008*rock
-      a.spine.rotation.y=-.086*weight*Math.cos(phase*2*Math.PI)+.21*rock
-      for(const j of [0,1])stride(a,j,phase,len/(n*a.root.scale.x),weight,.092*weight+.051*rock)
-      const distance=eye?dist(eye,pos):Infinity
-      if(cast.escort.show&&a.root.position.distanceTo(cast.escort.root.position)<1.55){a.show=false;continue}
-      const heroGap=featured?featured.root.position.distanceTo(a.root.position):Infinity
-      a.show=distance>(featured?5.2:2.45)&&heroGap>1.6&&safe(pxOf(pos))&&!onLine(pos,.85)
-      if(a.show&&R&&eye){
-        // 目的物與視點之間留出一條淨空帶，遠景路人也不能擋住床牌或終點圈。
-        const v=add(R.dest.p,eye,-1),u=clamp(dot(add(pos,eye,-1),v)/(dot(v,v)||1))
-        if(dist(pos,add(eye,v,u))<1.24||dist(pos,R.end)<1.45)a.show=false
-      }
-    }
+    npc.walk(dt,eye)
     for(const a of actors)if(a.show){
       const phase=a.phase+now*1.86
       const still=calm||a===cast.physician
@@ -5649,6 +5759,25 @@ function build(){
   let ribbon=null,count=0,reveal=0
   const ink=basic({side:T.DoubleSide})
   const halfWidth=.212
+  const felInk=basic({side:T.DoubleSide,vertexColors:true,transparent:true,depthWrite:false})
+  // 只更新步行帶面的頂點，俯瞰、中心線與黑線缺口沿用原幾何。
+  function felBand(over){
+    const {x,z}=cam.position,g=ribbon.geometry,b=g.userData
+    if(over===b.over&&(over||x===b.x&&z===b.z))return
+    Object.assign(b,{over,x,z})
+    const {position,color}=g.attributes,v=b.v
+    for(let i=0;i<=count;i++){
+      const j=i*6,u=(v[j]+v[j+3])/2,w=(v[j+2]+v[j+5])/2
+      const d=Math.sqrt((u-x)**2+(w-z)**2)
+      const k=over?1:.5+.5*b.bend[i]*smooth((d-2.2)/2.2)
+      const alpha=over?1:smooth((d-.65)/1.55)
+      for(let n=0;n<2;n++){
+        position.setXYZ(2*i+n,mix(u,v[j+3*n],k),.029,mix(w,v[j+3*n+2],k))
+        color.setW(2*i+n,alpha)
+      }
+    }
+    position.needsUpdate=color.needsUpdate=true
+  }
   const caps=new T.InstancedMesh(new T.CircleGeometry(halfWidth,64),ink,2)
   const glow=basic({transparent:true,depthWrite:false,map:paint(128,128,g=>{
     const grad=g.createRadialGradient(64,64,0,64,64,64)
@@ -5764,7 +5893,12 @@ function build(){
     pins[1].paint.color.set(goal.c)
     const mesh=new T.BufferGeometry()
     mesh.setAttribute('position',new T.Float32BufferAttribute(v,3));mesh.setIndex(ix)
-    ribbon=new T.Mesh(mesh,ink);ribbon.frustumCulled=false;ribbon.renderOrder=4;scene.add(ribbon)
+    mesh.setAttribute('color',new T.Float32BufferAttribute(new Float32Array((count+1)*8).fill(1),4))
+    const turns=[R.entry,...R.turns,R.exitTurn].filter(Boolean)
+    mesh.userData={v,bend:Float32Array.from({length:count+1},(_,i)=>
+      smooth(Math.min(...turns.map(t=>Math.abs(R.len*i/count-t.s)))-.85))}
+    felInk.color.copy(ink.color)
+    ribbon=new T.Mesh(mesh,felInk);ribbon.frustumCulled=false;ribbon.renderOrder=4;scene.add(ribbon)
   }
   function animateArrows(){
     const over=mode==='over',show=!!(R&&ribbon&&(over||mode==='walk'))
@@ -5795,11 +5929,17 @@ function build(){
       halo.position.set(x,.525,z);ring.position.copy(halo.position)
       halo.scale.setScalar(1.1);ring.scale.setScalar(.275)
     }
+    if(show){felInk.depthTest=!over;felBand(over)}
+    const width=(s,x,z)=>{
+      if(over)return 1
+      const d=Math.hypot(x-cam.position.x,z-cam.position.z)
+      return (.5+.5*ribbon.geometry.userData.bend[Math.round(count*s/R.len)]*smooth((d-2.2)/2.2))*smooth((d-.65)/1.55)
+    }
     link.visible=!!(show&&!over&&(R.dest.bed?.extra||R.to==='tri'))
     if(link.visible){
       const [x,z]=footMark(R),[u,v]=R.end
       link.position.set((x+u)/2,.029,(z+v)/2)
-      link.scale.set(2*halfWidth,Math.hypot(u-x,v-z),1)
+      link.scale.set(2*halfWidth*width(R.len,x,z),Math.hypot(u-x,v-z),1)
       link.rotation.set(-Math.PI/2,Math.atan2(x-u,z-v),0,'YXZ')
     }
     if(!show)return
@@ -5808,7 +5948,7 @@ function build(){
     ribbon.geometry.setDrawRange(0,n*6);aura.geometry.setDrawRange(0,n*6)
     for(let j=0;j<2;j++){
       const [x,z]=R.at(j?d:0)
-      tmp.position.set(x,.029,z);tmp.scale.setScalar(clearInk(x,z,halfWidth)?1:0);tmp.rotation.set(-Math.PI/2,0,0);tmp.updateMatrix()
+      tmp.position.set(x,.029,z);tmp.scale.setScalar(clearInk(x,z,halfWidth)?width(j?d:0,x,z):0);tmp.rotation.set(-Math.PI/2,0,0);tmp.updateMatrix()
       caps.setMatrixAt(j,tmp.matrix)
     }
     caps.instanceMatrix.needsUpdate=true
@@ -5816,7 +5956,7 @@ function build(){
     for(let s=.13+(calm?.36:now*.73%1.06);s<d-.11&&i<100;s+=1.06){
       const [x,z,a]=R.at(s)
       if(!clearInk(x,z,.204))continue
-      tmp.position.set(x,.039,z);tmp.scale.setScalar(Math.min(1,(d-s)/.31));tmp.rotation.set(0,a,0);tmp.updateMatrix()
+      tmp.position.set(x,.039,z);tmp.scale.setScalar(Math.min(1,(d-s)/.31)*width(s,x,z));tmp.rotation.set(0,a,0);tmp.updateMatrix()
       arrows.setMatrixAt(i++,tmp.matrix)
     }
     arrows.count=i;arrows.instanceMatrix.needsUpdate=true
@@ -5860,7 +6000,7 @@ function build(){
       if(walk)b-=V<=550?35:V<=740?55:65
       if(W>V&&V<=550&&!$('cheat').hidden)l=W*.33+10
     }
-    return {l,r,t,b,vh:V,x:(l+r)/2,y:(t+b)/2,w:Math.max(90,r-l),h:Math.max(66,b-t)}
+    return {l,r,t,b,vw:W,vh:V,x:(l+r)/2,y:(t+b)/2,w:Math.max(90,r-l),h:Math.max(66,b-t)}
   }
   let occupied=[]
   const pr=new T.Vector3()
@@ -5985,8 +6125,9 @@ function build(){
       }
       return
     }
+    if(home)fpvUI.fp2Pin(pin)
     if(mode==='over'){
-      pin(thereBadge,R.end,pinHeight,R.clnNext?'先在這裡等':goal.at,goal.c,true)
+      pin(thereBadge,R.end,pinHeight,R.clnNext?'候診區':goal.at,goal.c,true)
       pin(hereBadge,R.pts[0],pinHeight,'出發點','#1b2342',true)
       if(R.clnNext){
         const next=R.clnNext
@@ -6009,9 +6150,10 @@ function build(){
     }
   }
   function closeCard(){
-    card.hidden=true;selected=stopCircle=null;framed=null
+    if(!card.hidden)$('home').scrollTop=0
+    felFrame=null;card.hidden=true;selected=stopCircle=null;framed=null
   }
-  function showCard(q,key){
+  function showCard(q,key,focusLabel=false){
     closeCard()
     if(!q){render(0);return}
     if(q.id==='xray')q=byId.exit
@@ -6025,6 +6167,7 @@ function build(){
     const pick=$('pickEnd')
     const title=mapName(q)
     $('spotName').textContent=options.length>1?'':key&&END[key]?.bed?placeName(key):title
+    $('arrWait').hidden=q.id!==WAIT_FOR_CLINIC.id
     pick.hidden=options.length<2;pick.innerHTML=service?options.map(k=>'<option value="'+k+'">'+GOALS[k].n+'</option>').join(''):opts(options,key||options[0])
     pick.value=key||options[0]||''
     $('take').hidden=!options.length
@@ -6040,6 +6183,12 @@ function build(){
     }
     card.hidden=false
     const focus=()=>{selected=END[pick.value]?.q||q;stopCircle=END[pick.value]?.bed?.box||END[pick.value]?.clinic?.box||focusBox(q);framed=null;render(0)}
+    if(focusLabel){
+      const [x,y]=projected(spinPoint(q),.7),a=spinFrame
+      felFrame={...view,spinScale,spinFree}
+      spinScale=pose.scale
+      zoom(1.65,x,y,a.x-x,a.y-y-Math.min(card.offsetHeight,a.h*.45)/2)
+    }
     pick.onchange=focus;focus()
     ;(pick.hidden?options.length?$('take'):$('hideCard'):pick).focus({preventScroll:true})
   }
@@ -6056,18 +6205,29 @@ function build(){
   function scaleMap(k){zoom(k,spinFrame.x,spinFrame.y);render(0)}
   $('zoomIn').onclick=()=>scaleMap(1.4);$('zoomOut').onclick=()=>scaleMap(1/1.4)
   $('fitMap').onclick=resetMap
-  $('hideCard').onclick=()=>{closeCard();render(0);cv.focus()}
+  let felFrame,felButton
+  $('hideCard').onclick=()=>{
+    if(felFrame){
+      const {zoom,dx,dy}=felFrame
+      Object.assign(view,{zoom,dx,dy})
+      spinFree=felFrame.spinFree;spinScale=felFrame.spinScale
+    }
+    closeCard();render(0);cv.focus({preventScroll:true})
+  }
   function touches(){
     const [a,b=a]=pointers.values()
     return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y),angle:Math.atan2(b.y-a.y,b.x-a.x)}
   }
   cv.addEventListener('pointerdown',e=>{
-    if(mode==='walk')return look.down(e)
+    if(mode==='walk'||mode==='fpv')return look.down(e)
+    if(mode==='tour'&&!tourPaused&&!flight&&e.button===0&&npc.pick(e))$('pauseTour').onclick()
     if(!interactable()||pointers.size>=2||e.button!==0&&e.button!==2)return
     if(!pointers.size){
       suppress=false;spinPan=e.button===2||e.shiftKey
       cv.focus({preventScroll:true});cv.classList.add('grabbing')
     }else suppress=true
+    felButton=null
+    if(!pointers.size)npc.down(e);else npc.drop()
     if(spinCoast)framed=null
     spinMotion=spinCoast=spinSpeed=null;spinTwist=0
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -6075,13 +6235,15 @@ function build(){
     drag=touches();spinTime=performance.now();spinRatio=drag.d?view.zoom/drag.d:0
   })
   function spinDrag(e){
-    if(mode==='walk')return look.move(e)
+    if(mode==='walk'||mode==='fpv')return look.move(e)
+    if(!pointers.size&&interactable()&&e.pointerType!=='touch')cv.style.cursor=npc.pick(e)?'grab':''
     const prior=pointers.get(e.pointerId)
     if(!prior||!drag||!interactable()||prior.x===e.clientX&&prior.y===e.clientY)return
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
     const t=touches(),dx=t.x-drag.x,dy=t.y-drag.y
     if(!suppress&&Math.hypot(dx,dy)<6)return
     suppress=true;spinDismiss()
+    if(npc.dragTo(e)){if(calm)framed=null;return}
     const time=performance.now(),dt=Math.max(12,time-spinTime)
     if(pointers.size===2){
       if(!spinRatio&&t.d)spinRatio=view.zoom/t.d
@@ -6095,10 +6257,11 @@ function build(){
   }
   cv.addEventListener('pointermove',spinDrag)
   for(const k of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{
-    if(mode==='walk')return look.up(e,k)
+    if(mode==='walk'||mode==='fpv')return look.up(e,k)
     if(!pointers.has(e.pointerId))return
     if(k==='pointerup')spinDrag(e)
     else suppress=true
+    npc.drop(k==='pointerup')
     pointers.delete(e.pointerId)
     drag=pointers.size?touches():null;spinTwist=0
     const time=performance.now(),v=spinSpeed
@@ -6129,13 +6292,13 @@ function build(){
   })
   $('labels').addEventListener('keydown',e=>{
     if((e.key==='Enter'||e.key===' ')&&e.target.dataset.area&&(mode==='home'||mode==='full')){
-      e.preventDefault();showCard(places.find(b=>b.el===e.target)?.q)
+      e.preventDefault();showCard(places.find(b=>b.el===e.target)?.q,null,true)
     }
   })
   function pickPlace(event){
     const x=event.clientX,y=event.clientY
     const label=spots.find(v=>x>=v.l&&x<=v.r&&y>=v.t&&y<=v.u)
-    if(label)return showCard(label.q)
+    if(label)return label.b?.fp2Resume?label.b.fp2Resume():showCard(label.q,null,true)
     const v=ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.33),pr)
     if(!v)return
     const pt=pxOf([v.x,v.z]),bed=allBeds.find(b=>inside(pt,b.mark||b.box))
@@ -6152,6 +6315,7 @@ function build(){
   let spinAngle=0,spinTilt=null,spinMotion=null,spinCoast=null,spinPan=false,spinTwist=0
   let spinTemp,spinPlaces,spinFrame,spinScale,spinSpeed,spinTime,spinRatio,spinHint,spinDefault,spinHeld,spinFree
   function spinStop(){
+    felButton=null;npc.drop();npc.hush();cv.style.cursor=''
     spinMotion=spinCoast=spinSpeed=drag=null
     for(const id of pointers.keys())if(cv.hasPointerCapture?.(id))cv.releasePointerCapture(id)
     spinPan=suppress=false;pointers.clear();cv.classList.remove('grabbing')
@@ -6165,6 +6329,7 @@ function build(){
     spinHint=false
   }
   function spinInit(){
+    npc.init()
     spinTemp=new T.Matrix4()
     spinPlaces=places.slice().sort((a,b)=>Number(b.q.id==='pharmacy')-Number(a.q.id==='pharmacy'))
     for(const [id,name,key,dir] of [["spinLeft","向左轉","Q",-1],["spinRight","向右轉","E",1]]){
@@ -6172,7 +6337,21 @@ function build(){
       b.id=id;b.type='button';b.textContent=name
       b.setAttribute('aria-label',name+"45度")
       b.setAttribute('aria-keyshortcuts',key)
-      b.onclick=()=>spinStep(dir)
+      b.style.touchAction='none'
+      b.oncontextmenu=e=>e.preventDefault()
+      let turned
+      b.onpointerdown=e=>{
+        if(e.button||pointers.size||!interactable())return
+        if(e.isTrusted)b.setPointerCapture(e.pointerId)
+        turned=false
+        felButton={b,id:e.pointerId,start:performance.now(),move(dt){
+          turned=true;spinMotion=spinCoast=null;spinBy(dir*dt*44*spinRad)
+        }}
+      }
+      b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
+        if(felButton?.b===b&&felButton.id===e.pointerId)felButton=null
+      }
+      b.onclick=e=>{if(!turned||!e?.detail)spinStep(dir);turned=false}
       mapTools.append(b)
     }
     mapTools.append($('fitMap'))
@@ -6185,17 +6364,17 @@ function build(){
       e.preventDefault()
       if(!e.repeat)spinStep(dir)
     })
-    window.addEventListener('blur',()=>{if(pointers.size||spinCoast){spinStop();framed=null}})
+    window.addEventListener('blur',()=>{if(pointers.size||spinCoast||felButton){spinStop();framed=null}})
     requestAnimationFrame(spinIntro)
   }
   function spinIntro(){
     if(mode!=='home'||!$('toast').hidden||spinHint!==undefined)return
     try{
-      const key='spin.hint.v1'
+      const key='spin.hint.v2'
       if(window.sessionStorage.getItem(key))return
       window.sessionStorage.setItem(key,'1')
     }catch{}
-    spinHint=W<600||matchMedia('(pointer:coarse)').matches?"用一根手指轉動地圖，兩根手指放大":"按住拖曳，可以轉動地圖"
+    spinHint="拖地圖可以轉動，按住工作人員可以抓起來"
     tell(spinHint)
   }
   function spinArea(a){
@@ -6215,6 +6394,8 @@ function build(){
     }else{
       a.t+=gap;a.y=(a.t+a.b)/2;a.h=Math.max(1,a.b-a.t)
     }
+    if(mode==='home')for(const [k,n] of Object.entries({x:a.x,y:a.y,w:a.w,h:a.h}))
+      $('toast').style.setProperty('--r'+k,n+'px')
     return a
   }
   function spinGesture(next){
@@ -6252,7 +6433,7 @@ function build(){
   }
   function spinSlide(dx,dy,pan){
     const a=spinFrame
-    if(!pan)return spinMove(a.x,a.y,0,0,-dx*Math.PI/270,dy*.34)
+    if(!pan)return spinMove(a.x,a.y,0,0,-dx*Math.PI/540,dy*.17)
     spinFree=true
     const limit=(d,w,step)=>clamp(d+step,Math.min(d,-w),Math.max(d,w))
     const k=.3+.53*(view.zoom-1)
@@ -6404,173 +6585,11 @@ function build(){
     labels(a)
   }
   function ground(v,area){
-    cam=persp
-    const breathe=0
-    cam.position.set(v.eye[0],v.h+breathe,v.eye[1])
     const endTilt=.024
-    const settling=mode!=='walk'?1:tw?tw.sample.focus:Number(s>=R.len-.001)
-    const visit=settling&&mode==='walk'&&R.dest.clinic
-    if(visit){
-      const sit=tw?tw.sample.sitting:1
-      // 預留抵達時小抄與按鈕的位置，最後半步就移到相同取景，避免切換介面時二次跳鏡。
-      const side=W>V&&V<=550,short=V<=740
-      const card=side?0:Math.ceil(V*(!short||W<=430&&V>=W?.24:.20))
-      const seatTop=side?70:103,seatBottom=V-card-(side?141:short?177:207)
-      const seatHeight=Math.min(area.h,seatBottom-seatTop)
-      const seatWidth=side?W*.67-18:W-16
-      if(side)area.x=mix(W/2,W*.665+1,sit)
-      area.t=mix(area.t,seatTop,sit)
-      const zoom=small=>clamp(Math.min(((small?seatWidth:area.w)-12)*(small?.60:.76),
-        ((small?seatHeight:area.h)-docSize(small).height-8)/(small?(side?1.55:1.38):1.15)),48,310)
-      const distance=dist(arrival(R.dest).pos,v.eye)
-      // 斜看第二張診桌時從鄰桌吊牌下方看過去。靠近後再抬高看圓椅。
-      v.h=mix(v.h,mix(1.93-.22*smooth((distance-2.92)/.83),1.54,sit),settling)
-      const approach=Math.max(zoom(false),Math.min(distance*(side?42:74),zoom(false)*2.2))
-      v.scale=mix(v.scale,mix(approach,zoom(true),sit),settling)
-      cam.position.y=v.h
-    }
-    // 閱讀地面字牌時保持東往西的字向，把透視縮短的遠端也留在可讀範圍。
-    const tilt=mode==='walk'?mix(.149,endTilt,settling):.019
-    const plate=mode==='walk'&&tw&&!R.dest.clinic&&typeof signs!=='undefined'&&signs.find(o=>o.node===R.to)
-    const front=plate&&(v.eye[0]-plate.mesh.position.x)*Math.sin(plate.mesh.rotation.y)+(v.eye[1]-plate.mesh.position.z)*Math.cos(plate.mesh.rotation.y)>0
-    const corners=[]
-    const gap=mode==='walk'&&tw?R.len-s:Infinity,base=v.scale
-    if(front){
-      const {mesh,w,h}=plate,c=Math.cos(mesh.rotation.y),sn=Math.sin(mesh.rotation.y)
-      for(const side of [-.5,.5]){
-        const rel=[mesh.position.x+c*w*side-v.eye[0],mesh.position.z-sn*w*side-v.eye[1]]
-        const d=dot(rel,v.dir),up=mesh.position.y+h/2-v.h,x=Math.abs(dot(rel,right(v.dir)))
-        if(d-tilt*up>.05)corners.push({d,up,x})
-      }
-    }
-    // 同時容納牌頂與地面的線尾。以兩者的透視斜率求焦距上限，接近終點時回到原本構圖。
-    if(tw&&mode==='walk'&&!R.dest.clinic&&gap<8){
-      const mark=R.dest.clnWait?R.dest.p:footMark(R)
-      const d=dot(add(mark,v.eye,-1),v.dir),down=v.h-(R.dest.clnWait?.525:.029)
-      const bottom=Math.max(0,(down-tilt*d)/Math.max(.1,d+tilt*down))
-      let high=0,wide=0
-      for(const c of corners){
-        const z=c.d-tilt*c.up
-        high=Math.max(high,(c.up+tilt*c.d)/z)
-        wide=Math.max(wide,c.x*Math.hypot(1,tilt)/z)
-      }
-      const fit=Math.min(base,(W/2-14)/Math.max(.01,wide),(area.b-area.t-10)/(high+bottom),
-        (area.b-V*.244-5)/(bottom+tilt))
-      const k=smooth((8-gap)/1.5)*(1-smooth((settling-.94)/.06))
-      v.scale=mix(base,Math.max(base*(W>V?.28:.51),fit),k)
-    }
-    // 橫向視窗較矮，直視短接線時容易只剩牆面。沿前方色帶取樣，
-    // 找出能容納下一段路及門牌的最大焦距，保留小幅邊界給線寬。
-    let pathTop=Infinity
-    const aisle=mode==='walk'&&tw&&(W>V||R.dest.clinic)
-    const release=aisle&&R.dest.clinic?(tw.sample.phase.gaze?1:tw.sample.phase.entering?smooth((tw.sample.u-.78)/.22):0):smooth((settling-.8)*5)
-    if(aisle&&release<1){
-      let fit=0,high=0
-      for(const c of corners){
-        const z=c.d-tilt*c.up
-        if(c.x*v.scale<W*.66*z)high=Math.max(high,(c.up+tilt*c.d)/z)
-      }
-      // 診間轉入期間，標記預留高度會把色帶往下推，先算進可用高度。
-      if(visit){
-        const depth=Math.max(1.95,dot(add(arrival(R.dest).pos,v.eye,-1),v.dir))
-        high=Math.max(high,(2.45-v.h)/(depth-.53)+tilt)
-      }
-      const floorTop=visit?mix(V*.244,area.t+docSize(false).height+24,settling):V*.244
-      const down=v.h-.029,axis=right(v.dir)
-      const include=pt=>{
-        const rel=add(pt,v.eye,-1),d=dot(rel,v.dir),z=d+tilt*down
-        if(z<=.03)return
-        const bottom=Math.max(0,(down-tilt*d)/z)
-        const size=Math.min((W/2-10)*z/Math.max(.01,Math.abs(dot(rel,axis))*Math.hypot(1,tilt)),
-          (area.b-area.t-8)/(high+bottom),(area.b-floorTop-4)/(bottom+tilt))
-        fit=Math.max(fit,size)
-        // 取可見線段內最深處的投影斜率，保留距操作列的淨空。
-        const edge=Math.abs(dot(rel,axis))*Math.hypot(1,tilt)/z
-        pathTop=Math.min(pathTop,bottom+Math.max(0,edge-(W/2-14)/v.scale)*3)
-      }
-      for(let i=0;i<=24;i++)include(R.at(s+Math.min(6,gap)*i/24))
-      if(gap<6)include(footMark(R))
-      v.scale=mix(Math.min(v.scale,Math.max(fit,base*.26)),v.scale,release)
-    }
-    cam.lookAt(v.eye[0]+v.dir[0],v.h+breathe-tilt,v.eye[1]+v.dir[1])
-    cam.aspect=W/V;cam.fov=Math.atan(V/(2*v.scale))*360/Math.PI;cam.updateProjectionMatrix()
-    // 行進時把地平線限制在畫面上方四分之一。抵達時以實際招牌與人物的上緣預留空間。
-    if(mode==='walk'){
-      const horizon=V*.244+tilt*v.scale
-      let center=horizon
-      if(settling){
-        const e=R.dest,d=e.depth
-        const margin=(y,z)=>(y-v.h+tilt*z)/(z-tilt*(y-v.h))
-        // 從急診藥局回到檢傷分類時，橫向短畫面依吊牌上緣取景，避免拍到太多天花板。
-        const sign=e===END.nurse?margin(2.47,2.14):R.ids?.[0]==='pharmacy'&&e.q===byId.tri?margin(2.51,d):e.clnWait?0:e.clinic?margin(2.45,d):e.bed?margin(2.31,d+1.9):e.counter?margin(2.56,d-.08):margin(2.68,d-(e.machine ? -.04 : .14))
-        const near=e.bed?.extra||e.machine ? .6 : e.bed ? .4 : ['exit','pharmacy','ct'].includes(e.q.id) ? 1.02 : .7
-        const person=margin(e.counter?1.55:1.87,e.clinic?d+.5:e.counter?d+.6:d-near)
-        center=mix(horizon,Math.max(horizon,area.t+6+v.scale*Math.max(sign,person)),settling)
-      }
-      area.y=mix(horizon,Math.min(area.y,center),settling)
-      if(settling&&R.dest.clinic){
-        // 對準頭頂留足文字、箭頭和浮動距離，鄰診門牌仍在原位。
-        const p=arrival(R.dest).pos,z=Math.max(1.95,dot(add(p,v.eye,-1),v.dir))
-        const sit=tw?tw.sample.sitting:1
-        const h=mix(1.685,1.61,sit)-v.h
-        const lift=mix(Math.min(8,v.scale*.065/z),10,(1-sit)*smooth((24-v.scale*.26/z)/7))
-        const height=mix(docSize(false).height,docSize(true).height,smooth((sit-.6)/.4))
-        area.y=mix(horizon,Math.max(area.t+2+v.scale*((2.45-v.h)/(z-.53)+tilt),
-          area.t+height+lift+1+v.scale*(h+tilt*z)/(z-tilt*h)),settling)
-      }
-    }
-    // 依門牌兩個上角避開標題。背向鏡頭的牌不參與構圖。
-    for(const {x,d,up} of corners){
-      const raise=area.t+4+(up+tilt*d)*v.scale/(d-tilt*up)-area.y
-      if(raise>0)area.y+=Math.min(raise,Math.max(0,area.b-area.y-12))*smooth((W*1.5-x*v.scale/d)/(.45*W))
-    }
-    if(Number.isFinite(pathTop)&&!visit){
-      const floor=area.b-3-v.scale*pathTop
-      area.y=mix(Math.max(V*.18,Math.min(area.y,floor)),area.y,release)
-    }
-    if(mode==='walk'&&tw&&R.radiology&&v.dir[0]<-.85){
-      // 橫向手機的操作列較靠上，沿黑線平滑下望，三字都在操作列上方。
-      const offset=v.eye[0]-wx(BLACK_TAG[2])
-      const reading=smooth((2.1-offset)/.78)*smooth((offset+.2)/1.35)*smooth((-v.dir[0]-.85)/.15)
-      area.y-=reading*V*clamp((W/V-.82)*.25,0,.24)
-    }
-    cam.projectionMatrix.elements[8]=1-2*area.x/W
-    cam.projectionMatrix.elements[9]=2*area.y/V-1
-    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
-    cam.updateMatrixWorld()
+    frameGround(v,area,endTilt)
   }
-  function showSigns(){
-    const used=[]
-    for(const item of signs)item.mesh.visible=false
-    if(cam===ortho)return
-    const ranked=[]
-    for(const item of signs){
-      const {mesh,q,node,w,h}=item
-      if(q.lock&&(q.id!=='cpr'||look.turned)||mesh.material.opacity===0)continue
-      const target=node&&R?.to===node,related=target||node&&R?.ids.includes(node)
-      const p=mesh.position,dx=cam.position.x-p.x,dz=cam.position.z-p.z
-      if(dx*Math.sin(mesh.rotation.y)+dz*Math.cos(mesh.rotation.y)<=0)continue
-      const d=Math.hypot(dx,dz)
-      const adjacent=END[node]?.clinic&&R?.dest.clinic&&END[node].q===R.dest.q
-      if(!target&&!adjacent&&(d>(q.id==='nurse'?11:related?9:5.6)||R&&s>=R.len-.5&&!look.turned))continue
-      pr.copy(p).project(cam)
-      if(pr.z<0||pr.z>=1||Math.abs(pr.x)>1.18||Math.abs(pr.y)>1.2)continue
-      // 極斜角時，離鏡頭最近的一端可能已在鏡頭後方。等整塊牌子進入提示列下方才顯示。
-      if(target&&mode==='walk'&&!R.dest.clinic){
-        const edge=1-2*hdr.getBoundingClientRect().bottom/V
-        if([-.5,.5].some(x=>{
-          const v=mesh.localToWorld(new T.Vector3(x,.5,0)).project(cam)
-          return Math.abs(v.z)>=1||v.y>edge
-        }))continue
-      }
-      const scale=V*cam.projectionMatrix.elements[5]/(2*Math.max(d,.1))
-      ranked.push({item,rank:target?-3:adjacent?-2:related?-1:q.id==='nurse'?0:d,x:pr.x*W*.5,y:pr.y*V*.5,w:w*scale*.52,h:h*scale*.56})
-    }
-    for(const a of ranked.sort((a,b)=>a.rank-b.rank)){
-      if(used.some(b=>Math.abs(a.x-b.x)<a.w+b.w+6&&Math.abs(a.y-b.y)<a.h+b.h+3))continue
-      a.item.mesh.visible=true;used.push(a)
-    }
-  }
+  /*camera*/function frameGround(t,e,r){cam=persp;const l=0;cam.position.set(t.eye[0],t.h+l,t.eye[1]);const a=mode!=="walk"?1:tw?tw.sample.focus:+(s>=R.len-.001),x=a&&mode==="walk"&&R.dest.clinic;if(x){const o=tw?tw.sample.sitting:1,m=W>V&&V<=550,i=m?V<380?64:68:W<350?99:103;m&&(e.x=mix(W/2,W*(V<380?.29:.665)+1,o)),e.t=mix(e.t,i,o);const n=dist(arrival(R.dest).pos,t.eye),c=tw?.sample.phase.kind==="seat"?smooth(tw.sample.u):o;t.h=mix(t.h,mix(1.93-.22*smooth((n-2.92)/.83),V<380?1.24:W<350?1.85:1.54,c),a),cam.position.y=t.h}const d=mode==="walk"?mix(.149,r,a):.019,f=mode==="walk"&&!R.dest.clinic&&typeof signs<"u"&&signs.find(o=>o.node===R.to),k=f&&(t.eye[0]-f.mesh.position.x)*Math.sin(f.mesh.rotation.y)+(t.eye[1]-f.mesh.position.z)*Math.cos(f.mesh.rotation.y)>0,M=[],u=mode==="walk"&&tw?R.len-s:1/0;if(k){const{mesh:o,w:m,h:i}=f,n=Math.cos(o.rotation.y),c=Math.sin(o.rotation.y);for(const h of[-.5,.5]){const p=[o.position.x+n*m*h-t.eye[0],o.position.z-c*m*h-t.eye[1]],y=dot(p,t.dir),g=o.position.y+i/2-t.h,j=dot(p,right(t.dir));y-d*g>.05&&M.push({d:y,up:g,x:j})}}let w=1/0;const z=mode==="walk"&&tw,b=z&&R.dest.clinic?tw.sample.phase.gaze?1:tw.sample.phase.entering?smooth((tw.sample.u-.78)/.22):0:smooth((a-.8)*5);if(z&&b<1){const o=t.h-.029,m=right(t.dir),i=n=>{const c=add(n,t.eye,-1),h=dot(c,t.dir),p=h+d*o;if(p<=.03)return;const y=Math.max(0,(o-d*h)/p),g=Math.abs(dot(c,m))*Math.hypot(1,d)/p;w=Math.min(w,y+Math.max(0,g-(W/2-14)/t.scale)*3)};for(let n=0;n<=24;n++)i(R.at(s+Math.min(6,u)*n/24));u<6&&i(footMark(R))}if(cam.lookAt(t.eye[0]+t.dir[0],t.h+l-d,t.eye[1]+t.dir[1]),cam.aspect=W/V,cam.fov=Math.atan(V/(2*t.scale))*360/Math.PI,cam.updateProjectionMatrix(),mode==="walk"){const o=V*.244+d*t.scale;let m=o;if(a){const i=R.dest,n=i===END.clinicNurse?dist(i.p,t.eye):i.depth,c=(g,j)=>(g-t.h+d*j)/(j-d*(g-t.h)),h=i===END.nurse?c(2.47,2.36):R.ids?.[0]==="pharmacy"&&i.q===byId.tri?c(2.51,n):i.clnWait?0:i.clinic?c(2.45,n):i.bed?c(2.31,n+1.9):i.counter?c(2.56,n-.08):c(2.68,n-(i.machine?-.04:.14)),p=i.bed?.extra||i.machine?.6:i.bed?.4:["exit","pharmacy","ct"].includes(i.q.id)?1.02:.7,y=c(i.counter?1.55:1.87,i.clinic?n+.5:i.counter?n+.6:n-p);m=mix(o,Math.max(o,e.t+6+t.scale*Math.max(h,y)),a)}if(e.y=mix(o,Math.min(e.y,m),a),a&&R.dest.clinic){const i=arrival(R.dest).pos,n=Math.max(1.95,dot(add(i,t.eye,-1),t.dir)),c=tw?tw.sample.sitting:1,h=mix(1.685,1.61,c)-t.h,p=mix(Math.min(8,t.scale*.065/n),10,(1-c)*smooth((24-t.scale*.26/n)/7)),y=mix(docSize(!1).height,docSize(!0).height,smooth((c-.6)/.4));e.y=mix(o,Math.max(e.t+2+t.scale*((2.45-t.h)/(n-.53)+d),e.t+y+p+1+t.scale*(h+d*n)/(n-d*h)),a)}}if(mode==="walk"&&!R.dest.clinic&&a){e.y-=a*(V<=550?20:V<600?16:0);const o=Math.max(0,V*.275-W/2+7)*a;R.dest.bed&&(e.x-=R.dest.side*o*(["bell","pc"].includes(R.to)?-.23:1)),R.to==="tri"&&(e.x+=o*.2)}if(M.length===2){const o=M.map(h=>h.x*t.scale*Math.hypot(1,d)/(h.d-d*h.up)),m=Math.min(...o),i=Math.max(...o),n=smooth((W*.94-Math.max(i,-m))/(W*.27));e.x+=n*(Math.max(0,12-e.x-m)-Math.max(0,e.x+i-W+12));const c=Math.max(...M.map(h=>t.scale*(h.up+d*h.d)/(h.d-d*h.up)));e.y+=Math.max(0,e.t+(V<=550||W<350?-5:3)+c-e.y)*smooth((W*.94-Math.max(i,-m))/(W*.36))}if(Number.isFinite(w)&&!x){const o=e.b+(R.to==="wc1"||R.to==="wc2"?56:R.to==="pc"&&!tw.sample.phase.turn?26+.24*V*smooth((2.6-u)/.6):26)-t.scale*w;e.y=mix(Math.max(V*.18,Math.min(e.y,o)),e.y,b)}if(mode==="walk"&&tw&&R.radiology&&t.dir[0]<-.85){const o=t.eye[0]-wx(BLACK_TAG[2]),m=smooth((2.1-o)/.78)*smooth((o+.2)/1.35)*smooth((-t.dir[0]-.85)/.15);e.y-=m*V*clamp((W/V-.82)*.25,0,.24)}cam.projectionMatrix.elements[8]=1-2*e.x/W,cam.projectionMatrix.elements[9]=2*e.y/V-1,cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(),cam.updateMatrixWorld()}
+  function showSigns(){const t=[];for(const r of signs)r.mesh.visible=!1;if(cam===ortho)return;const e=[];for(const r of signs){const{mesh:l,q:a,node:x,w:d,h:f}=r;if(a.lock&&(fpv||a.id!=="cpr"||look.turned)||l.material.opacity===0)continue;const k=x&&R?.to===x,M=k||x&&R?.ids.includes(x),u=l.position,w=cam.position.x-u.x,z=cam.position.z-u.z;if(w*Math.sin(l.rotation.y)+z*Math.cos(l.rotation.y)<=0)continue;const b=Math.hypot(w,z),o=END[x]?.clinic&&R?.dest.clinic&&END[x].q===R.dest.q;if(!k&&!o&&(b>(a.id==="nurse"?11:M?9:5.6)||R&&s>=R.len-.5&&!look.turned)||(pr.copy(u).project(cam),pr.z<0||pr.z>=1||Math.abs(pr.x)>1.18||Math.abs(pr.y)>1.2))continue;if(k&&mode==="walk"&&!R.dest.clinic){const i=1-2*hdr.getBoundingClientRect().bottom/V;if([-.5,.5].some(n=>{const c=l.localToWorld(new T.Vector3(n,.5,0)).project(cam);return Math.abs(c.z)>=1||c.y>i}))continue}const m=V*cam.projectionMatrix.elements[5]/(2*Math.max(b,.1));e.push({item:r,rank:k?-3:o?-2:M?-1:a.id==="nurse"?0:b,x:pr.x*W*.5,y:pr.y*V*.5,w:d*m*.52,h:f*m*.56})}for(const r of e.sort((l,a)=>l.rank-a.rank))t.some(l=>Math.abs(r.x-l.x)<r.w+l.w+6&&Math.abs(r.y-l.y)<r.h+l.h+3)||(r.item.mesh.visible=!0,t.push(r))}/*endCamera*/
   function fade(...items){
     if(!calm)for(const el of items)el.animate?.([{opacity:.55},{opacity:1}],{duration:175,easing:'ease-out'})
   }
@@ -6585,7 +6604,8 @@ function build(){
     ground(v,a)
     const cue=tw?.guidance
     const t=cue?cue.point:R.turns.find(t=>Math.abs(s-t.stop)<.001)
-    if(t&&!tw?.sample.phase.entering&&!tw?.sample.phase.gaze){
+    if(t&&!tw?.sample.phase.entering&&!tw?.sample.phase.gaze&&
+      (!cue||dot(add(turnActor(t).pos,v.eye,-1),v.dir)>=Math.max(1.23,5.08*v.scale/a.w))){
       const [x,z]=pxOf(t.p)
       const role=start==='tri'&&step===1&&s<2.25?'triage':pplRole(null,x,z)
       gesture(cast[role],turnActor(t),false)
@@ -6593,14 +6613,15 @@ function build(){
     }else if(R.dest.clinic){
       docVisit(R.dest.clinic,v.eye,final)
       if(!cue)say(final?goal.say:'')
-    }else if(final||s>Math.max(R.stops.at(-2),R.len-1.42)){
+    }else if(final||s>Math.max(R.stops.at(-2),R.len-1.42,R.film?.greet||0)&&dist(v.eye,arrival(R.dest).pos)>=1.2){
       gesture(R.dest.counter?cast.counter:cast[pplRole(R.dest.q.id,null,null,goal.who)],arrival(R.dest),true)
       if(!cue)say(goal.say)
     }else if(step===1&&s<2.25&&['in','tri'].includes(start)){
       const p=R.at(Math.min(3.5,R.len)),d=[Math.sin(p[2]),Math.cos(p[2])]
-      const pos=add(p,right(d),.93)
+      const side=R.to==='pharmacy'?-1:1
+      const pos=R.gate&&start==='tri'&&R.turns.length?turnActor(R.turns[0]).pos:add(p,right(d),.93*side)
       if(safe(pxOf(pos))&&dist(pos,v.eye)>1.65&&!cue?.point){
-        if(start==='tri')gesture(cast.triage,{pos,yaw:p[2]+Math.PI/2+.52,arm:-1,pplStart:true},true)
+        if(start==='tri')gesture(cast.triage,{pos,yaw:p[2]+side*(Math.PI/2+.52),arm:-side,pplStart:true},true)
         else gesture(cast.doctor,{pos,yaw:Math.atan2(v.eye[0]-pos[0],v.eye[1]-pos[1]),arm:1},true)
         if(!cue)say(goal.n+'往這邊走')
       }
@@ -6611,6 +6632,8 @@ function build(){
     return v.eye
   }
   function reset(next){
+    if(next!=='home')spinDismiss()
+    fpvUI.clear(next)
     look.clear()
     if(seekFade){seekFade.cancel();seekFade=null}
     mode=next;s=0;tw=preview=null;framed=null;reveal=now
@@ -6658,12 +6681,13 @@ function build(){
   }
   let seekFade=null
   function render(dt){
-    const walk=mode==='walk'||mode==='door'||mode==='station'
-    askBox.hidden=mode!=='walk'
+    fpvUI.ui()
+    const walk=fpv||mode==='walk'||mode==='door'||mode==='station'
+    askBox.hidden=!fpv&&mode!=='walk'
     ftr.classList.toggle('askMode',!askBox.hidden)
     const updateMap=!walk&&(!framed||mode==='tour'&&(!calm&&!tourPaused||flight||mapTools.hidden===interactable()))
     mapTools.hidden=!interactable();tourBar.hidden=mode!=='tour'
-    cv.classList.toggle('explore',interactable()||mode==='walk');cv.tabIndex=interactable()?0:-1
+    cv.classList.toggle('explore',fpv||interactable()||mode==='walk');cv.tabIndex=interactable()?0:-1
     sun.castShadow=walk&&renderer.shadowMap.enabled
     for(const a of Object.values(cast))a.show=false
     featured=null
@@ -6675,7 +6699,8 @@ function build(){
     if(walk){
       if(framed!=='ground')labels(null)
       framed='ground'
-      if(preview){
+      if(fpv)eye=fpvUI.draw(dt)
+      else if(preview){
         const a=available(true)
         const v=endView(preview,a)
         if(mode==='station'){v.h=1.68;a.y-=.072*a.h}
@@ -6694,12 +6719,8 @@ function build(){
     if(walk){
       for(const a of actors)if(!Object.values(cast).includes(a))a.show=true
       walkPeople(dt,eye)
-    }else if(updateMap){
-      // 候診區沿用同一批坐姿人物與原座位。只在鏡頭改變時更新遠景實例。
-      for(const a of actors)a.show=pplWaiting.includes(a)
-      drawActors()
-    }
-    animateArrows()
+    }else npc.map(dt)
+    animateArrows();fpvUI.mark()
     const bake=walk&&!baked&&renderer.shadowMap.enabled
     if(bake){renderer.shadowMap.needsUpdate=true;baked=true}
     if(walk||updateMap)cull(walk,bake)
@@ -6713,13 +6734,14 @@ function build(){
   }
   const ray=new T.Raycaster()
   cv.addEventListener('click',event=>{
-    if(mode==='walk'&&look.blocked())return
+    if((fpv||mode==='walk')&&look.blocked())return
     ray.setFromCamera(new T.Vector2(event.clientX/W*2-1,1-event.clientY/V*2),cam)
     if(suppress){suppress=false;return}
     if(mode==='home'||mode==='full')return pickPlace(event)
     if(mode==='over'||mode==='tour')return
-    const hit=ray.intersectObjects(mode==='walk'?pickables.filter(m=>m.visible&&m.parent?.visible):pickables,false)[0]
-    if(mode==='walk'&&askPick(event,hit))return
+    const hit=ray.intersectObjects(fpv||mode==='walk'?pickables.filter(m=>m.visible&&m.parent?.visible):pickables,false)[0]
+    if((fpv||mode==='walk')&&askPick(event,hit))return
+    if(fpv)return fpvUI.tap(hit)
     if(player)look.toggle()
     if(hit?.object.userData.owners[hit.instanceId]?.lock){tell();return}
   })
@@ -6744,163 +6766,19 @@ function build(){
       if(!tw)return
       s=tw.sample.s
     }
+    if(interactable()){
+      npc.press(ms)
+      if(felButton&&ms-felButton.start>=250)felButton.move(dt)
+    }
     if(spinCoast&&interactable())spinDrift(ms)
     if(spinMotion&&interactable())spinTick(ms,dt)
     if(mode==='tour'&&(!tourPaused||flight)&&(tourTime+=dt)>4&&!flight&&!voice&&!tourPaused){if(tourAt+1>=tourList.length)home();else visit(tourAt+1)}
-    if(tw||!calm||!framed||mode==='tour'&&!tourPaused)render(dt)
+    if(fpv||tw||!calm||!framed||mode==='tour'&&!tourPaused)render(dt)
   }
   const observer=new ResizeObserver(()=>{framed=null})
   for(const e of [hdr,ftr,$('home'),$('tip')])observer.observe(e)
-  // 供外部截圖測試直接量當下的投影，包含實際DOM占用高度與揮手姿勢。
-  // 只在驗收時等距取樣視野。把牆頂投影到畫面，保守計入被招牌或標題蓋住的天花。
-  function ceilingFraction(){
-    const limits=WALLS.concat(DOORS.map(({p:[x,z],v,w})=>v?[x,z-w/2,x,z+w/2]:[x-w/2,z,x+w/2,z]))
-    const [x,z]=pxOf([cam.position.x,cam.position.z])
-    const samples=61
-    let sum=0
-    for(let i=0;i<samples;i++){
-      const ray=pr.set((2*i+1)/samples-1,0,.5).unproject(cam).sub(cam.position)
-      const dx=ray.x,dz=ray.z
-      let nearest=Infinity
-      for(const [l,t,r,b] of limits){
-        const u=l===r?(l-x)/dx:(t-z)/dz
-        if(u>0&&u<nearest&&(l===r?z+dz*u>=t&&z+dz*u<=b:x+dx*u>=l&&x+dx*u<=r))nearest=u
-      }
-      // 若視線通到開口之外，以遠處地平線為界。
-      const d=Number.isFinite(nearest)?nearest/PX:1e6
-      pr.set(cam.position.x+dx*d,H,cam.position.z+dz*d).project(cam)
-      sum+=clamp((1-pr.y)/2)
-    }
-    return sum/samples
-  }
-  function inspectFrame(){
-    const errors=new Set()
-    if(mode==='tour'){
-      if(flight)return []
-      const area=available(),q=tourList[tourAt],[l,t,r,b]=tourBox(q)
-      const X=[],Y=[]
-      for(const i of [l,r])for(const j of [t,b])for(const h of [0,miniHeight(q)]){
-        pr.set(wx(i),h,wz(j)).project(cam)
-        X.push((1+pr.x)*W/2);Y.push((1-pr.y)*V/2)
-      }
-      const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y)
-      if(Math.abs((x0+x1)/2-area.x)>1||Math.abs((y0+y1)/2-area.y)>1)errors.add(q.id+'導覽偏離中心')
-      if(x0<area.l||x1>area.r||y0<area.t||y1>area.b||Math.max((x1-x0)/area.w,(y1-y0)/area.h)<.55)errors.add(q.id+'導覽大小錯誤')
-      return [...errors]
-    }
-    if(mode==='station'){
-      if(!staff.some(a=>a.show&&a.seated)||!staff.some(a=>a.show&&!a.seated))errors.add('留觀區護理站缺少人員')
-      const boards=signs.filter(u=>u.q===byId.nurse)
-      if(boards.length!==4||!boards.some(u=>u.mesh.visible))errors.add('留觀區護理站缺少招牌')
-      for(const a of staff){
-        const head=a.head.getWorldPosition(new T.Vector3()),dir=head.clone().sub(cam.position)
-        const ray=new T.Raycaster(cam.position,dir.clone().normalize(),.035,dir.length()-.20)
-        if(ray.intersectObjects(pickables,false).length||Math.abs(head.project(cam).x)>.94||Math.abs(head.y)>.94)errors.add('護理師被擋或未入鏡')
-      }
-      return [...errors]
-    }
-    if(mode!=='walk'||!R)return []
-    if(look.turned){
-      const eye=tw?.sample.eye||arrival(R.dest).eye
-      if(dist([cam.position.x,cam.position.z],eye)>.0001)errors.add('轉頭時偏離停點')
-      for(const a of askStaff)if(!a.askHint.hidden||a===cast.physician&&docLabel&&!docLabel.hidden){
-        const v=a.head.getWorldPosition(pr).project(cam)
-        if(!a.show||Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))>1)errors.add('人物離開畫面後仍有標籤')
-      }
-      return [...errors]
-    }
-    if(ceilingFraction()>.25)errors.add('天花板超過畫面四分之一')
-    const greeting=tw?.sample.phase.kind==='doctor'
-    if(!greeting&&(s<R.len-.001||tw&&(!tw.sample.framed||R.dest.clinic)))return [...errors]
-    const top=hdr.getBoundingClientRect().bottom,bottom=(greeting?ftr:$('say')).getBoundingClientRect().top
-    function checkPoint(p,part){
-      p.project(cam)
-      const y=(1-p.y)*V/2
-      if(Math.abs(p.x)>=1||y<=top||y>=bottom||Math.abs(p.z)>=1)errors.add(part+'超出安全區')
-    }
-    if(greeting){
-      const a=cast.physician,crown=a.head.localToWorld(new T.Vector3(0,.242,0))
-      if(featured!==a||a.seated||!a.pplWave||tw.sample.veil||+$('veil').style.opacity)errors.add('迎接未就緒')
-      if(!docLabel||docLabel.hidden||docArrow.hidden||docLabel.textContent!==R.dest.clinic.name+'醫師')errors.add('缺少迎接醫師牌')
-      for(const hand of a.hands){
-        const palm=hand.localToWorld(new T.Vector3(0,-.065,0))
-        if(palm.y<=crown.y)errors.add('手掌低於頭頂')
-        checkPoint(palm,'手掌')
-        for(const f of hand.userData.fingers)checkPoint(f.localToWorld(new T.Vector3(0,-.065,0)),'指尖')
-      }
-      for(const {d,board,face,hanger} of desks)if(d.q===R.dest.clinic.q){
-        if(d===R.dest.clinic){
-          if(board.visible||hanger.opacity||face.opacity)errors.add('迎接時目的診吊牌未淡出')
-        }else if(!board.visible||board.material!==letters(d.name,clinicStyle(d,R.to).sign))errors.add('迎接時鄰診門牌錯誤')
-      }
-      return [...errors]
-    }
-    checkPoint(pr.copy(halo.position),'終點光環')
-    const plate=signs.find(u=>u.node===R.to)?.mesh
-    if(R.dest.clnWait){
-      if(!clnLights.visible||clnLights.count!==WAIT_FOR_CLINIC.seats.length)errors.add('候診椅未亮起')
-      for(const [x,z] of WAIT_FOR_CLINIC.seats)checkPoint(new T.Vector3(wx(x),.518,wz(z)),'候診椅')
-    }else if(R.dest.clinic){
-      if(plate?.visible||!docLabel||docLabel.hidden||docArrow.hidden||docLabel.textContent!==R.dest.clinic.name+'醫師')errors.add('目的診未換成醫師牌')
-    }else if(R.dest.gate){
-      if(plate||gateState(R,tw?.sample).open)errors.add('急救室門外須為無字關門')
-      for(const x of [GATE.l,GATE.r])checkPoint(new T.Vector3(wx(x),1.6,wz(GATE.y)),'感應門')
-    }else if(!plate?.visible)errors.add('缺少目的地門牌或床號')
-    else for(const x of [-.5,.5])for(const y of [-.5,.5])checkPoint(plate.localToWorld(new T.Vector3(x,y,0)),'門牌或床號')
-    const e=R.dest,a=arrival(e),rad=e.bed ? .5 : e.gate ? (GATE.r-GATE.l)/PX/2+.08 : e.door ? e.door.w/PX/2+.08 : 1.62
-    if(e.bed){
-      const expected=letters(e.bed.n,e.q.c)
-      if(plate?.material!==expected||bedPrints.get(R.to)?.material!==expected)errors.add('床號牌與床面不一致')
-    }
-    if(e.clinic){
-      if(!clnLights.visible||dist([halo.position.x,halo.position.z],e.p)>.001||!glow.color.equals(color.set(e.clinic.c)))errors.add('問診椅光圈錯誤')
-      for(const [part,[u,v,y,w,d,h]] of Object.entries(clinicParts(e.clinic))){
-        for(const du of [-w/2,w/2])for(const dv of [-d/2,d/2])for(const dh of [-h/2,h/2]){
-          const [x,z]=atDesk(e.clinic,u+du,v+dv)
-          checkPoint(new T.Vector3(x,y+dh,z),'診桌物件'+part)
-        }
-      }
-      if(featured!==cast.physician||!featured.seated)errors.add('桌後未顯示坐姿醫師')
-      for(const {d,board,accent,face,hanger} of desks){
-        const style=clinicStyle(d,R.to)
-        if(!accent.color.equals(color.set(style.color))||board.material!==(style.active?face:letters(d.name,style.sign)))errors.add('診號或桌色錯誤')
-        if(style.active){
-          if(hanger.opacity||face.opacity)errors.add('目的診吊牌未淡出')
-        }else if(d.q===e.q){
-          if(!board.visible)errors.add('缺少'+d.name+'吊牌')
-          for(const x of [-.5,.5])for(const y of [-.5,.5])checkPoint(board.localToWorld(new T.Vector3(x,y,0)),'相鄰診號')
-        }
-      }
-    }else if(e.clnWait){
-      if(clnWaiting()&&$('say').textContent!==clnNotice)errors.add('缺少候診提醒')
-    }else if(e.machine){
-      if(plate){
-        const parts=scene.children.filter(m=>m.isInstancedMesh&&m.visible&&m.material===solid)
-        for(const x of [-.48,0,.48])for(const y of [-.48,0,.48]){
-          const p=plate.localToWorld(new T.Vector3(x,y,0)).sub(cam.position)
-          const sight=new T.Raycaster(cam.position,p.clone().normalize(),.035,p.length()-.004)
-          if(sight.intersectObjects(parts,false).length)errors.add('飲水機招牌被遮住')
-        }
-      }
-      if(featured!==cast.guide||$('say').textContent!==GOALS.water.say)errors.add('飲水機引導者錯誤')
-      for(const x of [-.47,.47])for(const z of [0,.78])for(const y of [0,2.04]){
-        const [X,Z]=add(add(e.p,a.axis,x),a.dir,z)
-        checkPoint(new T.Vector3(X,y,Z),'飲水機')
-      }
-    }else for(const x of [-rad,rad])for(const z of (e.bed?[0,2.12]:[-.12,0]))for(const y of [0,e.bed?1.04:2.18]){
-      const [X,Z]=add(add(e.p,a.axis,x),a.dir,z)
-      checkPoint(new T.Vector3(X,y,Z),'門框或床')
-    }
-    if(!featured)errors.add('缺少迎接者')
-    for(const {geo,items,mat} of Object.values(pieces)){
-      if(mat===shadow)continue
-      for(const {actor,o} of items)if(actor===featured){
-        const attr=geo.attributes.position
-        for(let i=0;i<attr.count;i++)checkPoint(pr.fromBufferAttribute(attr,i).applyMatrix4(o.matrixWorld),'迎接者')
-      }
-    }
-    return [...errors]
-  }
+  /*camera*/function ceilingFraction(){const i=WALLS.concat(DOORS.map(({p:[d,a],v:h,w:p})=>h?[d,a-p/2,d,a+p/2]:[d-p/2,a,d+p/2,a])),[m,u]=pxOf([cam.position.x,cam.position.z]),y=61;let l=0;for(let d=0;d<y;d++){const a=pr.set((2*d+1)/y-1,0,.5).unproject(cam).sub(cam.position),h=a.x,p=a.z;let t=1/0;for(const[e,n,c,f]of i){const r=e===c?(e-m)/h:(n-u)/p;r>0&&r<t&&(e===c?u+p*r>=n&&u+p*r<=f:m+h*r>=e&&m+h*r<=c)&&(t=r)}const o=Number.isFinite(t)?t/PX:1e6;pr.set(cam.position.x+h*o,H,cam.position.z+p*o).project(cam),l+=clamp((1-pr.y)/2)}return l/y}
+  function inspectFrame(){const i=new Set;if(mode==="tour"){if(flight)return[];const t=available(),o=tourList[tourAt],[e,n,c,f]=tourBox(o),r=[],b=[];for(const L of[e,c])for(const M of[n,f])for(const z of[0,miniHeight(o)])pr.set(wx(L),z,wz(M)).project(cam),r.push((1+pr.x)*W/2),b.push((1-pr.y)*V/2);const g=Math.min(...r),w=Math.max(...r),x=Math.min(...b),v=Math.max(...b);return(Math.abs((g+w)/2-t.x)>1||Math.abs((x+v)/2-t.y)>1)&&i.add(o.id+"導覽偏離中心"),(g<t.l||w>t.r||x<t.t||v>t.b||Math.max((w-g)/t.w,(v-x)/t.h)<.55)&&i.add(o.id+"導覽大小錯誤"),[...i]}if(mode==="station"){(!staff.some(o=>o.show&&o.seated)||!staff.some(o=>o.show&&!o.seated))&&i.add("留觀區護理站缺少人員");const t=signs.filter(o=>o.q===byId.nurse);(t.length!==4||!t.some(o=>o.mesh.visible))&&i.add("留觀區護理站缺少招牌");for(const o of staff){const e=o.head.getWorldPosition(new T.Vector3),n=e.clone().sub(cam.position);(new T.Raycaster(cam.position,n.clone().normalize(),.035,n.length()-.2).intersectObjects(pickables,!1).length||Math.abs(e.project(cam).x)>.94||Math.abs(e.y)>.94)&&i.add("護理師被擋或未入鏡")}return[...i]}if(mode!=="walk"||!R)return[];if(look.turned){const t=tw?.sample.eye||arrival(R.dest).eye;dist([cam.position.x,cam.position.z],t)>1e-4&&i.add("轉頭時偏離停點");for(const o of askStaff)if(!o.askHint.hidden||o===cast.physician&&docLabel&&!docLabel.hidden){const e=o.head.getWorldPosition(pr).project(cam);(!o.show||Math.max(Math.abs(e.x),Math.abs(e.y),Math.abs(e.z))>1)&&i.add("人物離開畫面後仍有標籤")}return[...i]}ceilingFraction()>.265&&i.add("天花板超過畫面26.5%");const m=tw?.sample.phase.kind==="doctor";if(!m&&(s<R.len-.001||tw&&(!tw.sample.framed||R.dest.clinic)))return[...i];const u=hdr.getBoundingClientRect().bottom,y=(m?ftr:$("say")).getBoundingClientRect().top;function l(t,o){t.project(cam);const e=(1-t.y)*V/2;(Math.abs(t.x)>=1||e<=u||e>=y||Math.abs(t.z)>=1)&&i.add(o+"超出安全區")}if(m){const t=cast.physician,o=t.head.localToWorld(new T.Vector3(0,.242,0));(featured!==t||t.seated||!t.pplWave||tw.sample.veil||+$("veil").style.opacity)&&i.add("迎接未就緒"),(!docLabel||docLabel.hidden||docArrow.hidden||docLabel.textContent!==R.dest.clinic.name+"醫師")&&i.add("缺少迎接醫師牌");for(const e of t.hands){const n=e.localToWorld(new T.Vector3(0,-.065,0));n.y<=o.y&&i.add("手掌低於頭頂"),l(n,"手掌");for(const c of e.userData.fingers)l(c.localToWorld(new T.Vector3(0,-.065,0)),"指尖")}for(const{d:e,board:n,face:c,hanger:f}of desks)e.q===R.dest.clinic.q&&(e===R.dest.clinic?(n.visible||f.opacity||c.opacity)&&i.add("迎接時目的診吊牌未淡出"):(!n.visible||n.material!==letters(e.name,clinicStyle(e,R.to).sign))&&i.add("迎接時鄰診門牌錯誤"));return[...i]}l(pr.copy(halo.position),"終點光環");const d=signs.find(t=>t.node===R.to)?.mesh;if(R.dest.clnWait){(!clnLights.visible||clnLights.count!==WAIT_FOR_CLINIC.seats.length)&&i.add("候診椅未亮起");for(const[t,o]of WAIT_FOR_CLINIC.seats)l(new T.Vector3(wx(t),.518,wz(o)),"候診椅")}else if(R.dest.clinic)(d?.visible||!docLabel||docLabel.hidden||docArrow.hidden||docLabel.textContent!==R.dest.clinic.name+"醫師")&&i.add("目的診未換成醫師牌");else if(R.dest.gate){(d||gateState(R,tw?.sample).open)&&i.add("急救室門外須為無字關門");for(const t of[GATE.l,GATE.r])l(new T.Vector3(wx(t),1.6,wz(GATE.y)),"感應門")}else if(!d?.visible)i.add("缺少目的地門牌或床號");else for(const t of[-.5,.5])for(const o of[-.5,.5])l(d.localToWorld(new T.Vector3(t,o,0)),"門牌或床號");const a=R.dest,h=arrival(a),p=a.bed?.5:a.gate?(GATE.r-GATE.l)/PX/2+.08:a.door?a.door.w/PX/2+.08:1.62;if(a.bed){const t=letters(a.bed.n,a.q.c);(d?.material!==t||bedPrints.get(R.to)?.material!==t)&&i.add("床號牌與床面不一致")}if(a.clinic){(!clnLights.visible||dist([halo.position.x,halo.position.z],a.p)>.001||!glow.color.equals(color.set(a.clinic.c)))&&i.add("問診椅光圈錯誤");for(const[t,[o,e,n,c,f,r]]of Object.entries(clinicParts(a.clinic)))for(const b of[-c/2,c/2])for(const g of[-f/2,f/2])for(const w of[-r/2,r/2]){const[x,v]=atDesk(a.clinic,o+b,e+g);l(new T.Vector3(x,n+w,v),"診桌物件"+t)}(featured!==cast.physician||!featured.seated)&&i.add("桌後未顯示坐姿醫師");for(const{d:t,board:o,accent:e,face:n,hanger:c}of desks){const f=clinicStyle(t,R.to);if((!e.color.equals(color.set(f.color))||o.material!==(f.active?n:letters(t.name,f.sign)))&&i.add("診號或桌色錯誤"),f.active)(c.opacity||n.opacity)&&i.add("目的診吊牌未淡出");else if(t.q===a.q){o.visible||i.add("缺少"+t.name+"吊牌");for(const r of[-.5,.5])for(const b of[-.5,.5])l(o.localToWorld(new T.Vector3(r,b,0)),"相鄰診號")}}}else if(a.clnWait)clnWaiting()&&$("say").textContent!==clnNotice&&i.add("缺少候診提醒");else if(a.machine){if(d){const t=scene.children.filter(o=>o.isInstancedMesh&&o.visible&&o.material===solid);for(const o of[-.48,0,.48])for(const e of[-.48,0,.48]){const n=d.localToWorld(new T.Vector3(o,e,0)).sub(cam.position);new T.Raycaster(cam.position,n.clone().normalize(),.035,n.length()-.004).intersectObjects(t,!1).length&&i.add("飲水機招牌被遮住")}}(featured!==cast.guide||$("say").textContent!==GOALS.water.say)&&i.add("飲水機引導者錯誤");for(const t of[-.47,.47])for(const o of[0,.78])for(const e of[0,2.04]){const[n,c]=add(add(a.p,h.axis,t),h.dir,o);l(new T.Vector3(n,e,c),"飲水機")}}else for(const t of[-p,p])for(const o of a.bed?[0,2.12]:[-.12,0])for(const e of[0,a.bed?1.04:2.18]){const[n,c]=add(add(a.p,h.axis,t),h.dir,o);l(new T.Vector3(n,e,c),"門框或床")}featured||i.add("缺少迎接者");for(const{geo:t,items:o,mat:e}of Object.values(pieces))if(e!==shadow){for(const{actor:n,o:c}of o)if(n===featured){const f=t.attributes.position;for(let r=0;r<f.count;r++)l(pr.fromBufferAttribute(f,r).applyMatrix4(c.matrixWorld),"迎接者")}}return[...i]}/*endCamera*/
   /* 工作人員的左胸、背字與問答共用同一份身分對應。橘背心的兩種造型都是志工。 */
   const ORG_LABEL='陽交大附醫'
   const askNames={doctor:'醫師',triage:'檢傷分類護理師',nurse:'護理師',xray:'放射師',clerk:'櫃檯人員',volunteer:'志工'}
@@ -6994,7 +6872,7 @@ function build(){
   ]
   const askBox=document.createElement('div')
   askBox.id='askBox'
-  askBox.innerHTML=`<button id="askOpen" aria-haspopup="dialog" aria-controls="askDialog">問工作人員</button>
+  askBox.innerHTML=`<button id="askOpen" aria-haspopup="dialog" aria-controls="askDialog">常見問題</button>
     <dialog id="askDialog" aria-labelledby="askTitle" aria-describedby="askNote">
       <div class="askBar"><h2 id="askTitle"></h2><button id="askClose">關閉</button></div>
       <div id="askBody"></div>
@@ -7035,8 +6913,8 @@ function build(){
   }
   function askAction(q){
     // 抵達、候診從目前位置走。行進中只有既有起點能重新規劃，明示並讓使用者確認。
-    const arrived=s>=R.len-.001
-    const origin=arrived?R.to:start
+    const arrived=fpv||s>=R.len-.001
+    const origin=fpv?fpvUI.origin():arrived?R.to:start
     let choice,from
     if(q.goal==='wc'){
       const ids=wcTypes.filter(k=>GOALS[k]?.to.some(allowed))
@@ -7092,6 +6970,11 @@ function build(){
     if(q.id==='worse'){
       const id=originalClinic(),at=arrived()?R.to:start
       const route=to=>{
+        if(fpv){
+          urgent()
+          const b=$('urgentStart')
+          b.innerHTML=opts([fpvUI.origin()]);b.onchange();return
+        }
         if(!to||to===at||!arrived())return urgent()
         askClose(false);urgentRoute(at,to)
       }
@@ -7138,7 +7021,7 @@ function build(){
     askTargets.length=0
     const top=Math.ceil(hdr.getBoundingClientRect().bottom),bottom=Math.floor(ftr.getBoundingClientRect().top)
     const avoid=[],pad=5
-    for(const el of [$('say'),$('cheat')])if(el&&!el.hidden){
+    for(const el of [$('say'),$('cheat'),fpv&&$('toast')])if(el&&!el.hidden){
       const {left,top,right,bottom}=el.getBoundingClientRect()
       avoid.push([left,top,right,bottom])
     }
@@ -7154,7 +7037,7 @@ function build(){
     for(const {mesh} of signs)if(mesh.visible)reserve(mesh,.5)
     if(ring.visible)reserve(ring,1)
     // 投影出完整物件的範圍。出水口、椅面、床牌以外也保留床側和門口。
-    const e=R.dest
+    const e=R?.dest||{}
     if(e.clnWait||e.machine||e.bed||e.door||e.counter){
       const span=e.clnWait?.69:e.machine?.49:e.bed?.53:e.counter?1.7:e.door.w/(2*PX)
       const height=e.clnWait?1:e.machine?2.08:e.bed?1.22:e.counter?1.12:2.16
@@ -7216,7 +7099,7 @@ function build(){
     }
     // 主角先排，讓背景的工作人員避開主角的問號和放大胸牌。
     askTargets.sort((u,v)=>Number(v.a===featured)-Number(u.a===featured)||u.d-v.d)
-    if(featured===cast.physician&&R?.dest.clinic&&(!look.turned||askTargets.some(t=>t.a===featured))){
+    if(featured===cast.physician&&(fpvDoc||R?.dest.clinic)&&(!fpv&&!look.turned||askTargets.some(t=>t.a===featured))){
       for(const a of askStaff)a.askHint.hidden=a.askBadge.hidden=true
       return
     }
@@ -7224,7 +7107,7 @@ function build(){
       const b=a.askHint,label=a.askBadge
       const anchor=place(x,y-r-22-pad,44,44,x,r+110)
       b.hidden=!anchor
-      label.hidden=!anchor||a!==featured||s<R.len-.001
+      label.hidden=fpv||!anchor||a!==featured||s<R.len-.001
       if(!anchor)continue
       const [cx,cy]=anchor
       b.style.transform='translate('+(cx-22)+'px,'+(cy-22)+'px)'
@@ -7233,7 +7116,7 @@ function build(){
       const {width,height}=label.getBoundingClientRect()
       const chest=(1-a.askChest.getWorldPosition(pr).project(cam).y)*V/2
       const gap=(x<W/2?-1:1)*(r*1.35+width/2+pad+1)
-      const badge=place(x+gap,chest,width,height,x-gap)
+      const badge=place(x+gap,chest,width,height,x-gap)||place(x,chest+r*2,width,height)
       if(!badge){label.hidden=true;continue}
       label.style.left=badge[0]-cx+22+'px'
       label.style.top=badge[1]-cy+22+'px'
@@ -7277,7 +7160,8 @@ function build(){
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
   }
   function askOpen(a,trigger=$('askOpen')){
-    if(askState||mode!=='walk'||!R||!$('sheet').hidden)return
+    if(askState||!fpv&&(mode!=='walk'||!R)||!$('sheet').hidden)return
+    if(fpv)fpvUI.stop()
     look.stop()
     pauseRoute()
     const role=a?askRole(a):'volunteer'
@@ -7287,7 +7171,7 @@ function build(){
     askDialog.classList.toggle('askAtLeft',left)
     window.speechSynthesis?.cancel()
     $('askTitle').textContent=askNames[role]
-    askDialog.showModal()
+    rob.open(askDialog)
     askQuestions()
     render(0)
   }
@@ -7301,7 +7185,11 @@ function build(){
     window.speechSynthesis?.cancel()
     if(askDialog.open)askDialog.close()
     askBody.innerHTML=''
-    if(resume){render(0);(trigger.hidden?$('askOpen'):trigger).focus({preventScroll:true})}
+    if(resume){
+      render(0)
+      const b=trigger.hidden?$('askOpen'):trigger
+      ;(arrived()&&b===$('askOpen')?$('arrMore'):b).focus({preventScroll:true})
+    }
   }
   $('askOpen').onclick=()=>askOpen(featured===cast.physician&&!look.turned?featured:askTargets.find(t=>t.a===featured)?.a||askTargets[0]?.a)
   $('askClose').onclick=()=>askClose()
@@ -7310,7 +7198,7 @@ function build(){
   askDialog.onclose=()=>{if(!askDialog.open)askClose()}
 
   const look=lookInit()
-  const api={
+  const api={npc,
     closeAsk:()=>askClose(false),inspectFrame,ceilingFraction,
     home(){reset('home');path();render(0)},
     route(){reset('over');path();render(0);fade(hdr,ftr)},
@@ -7364,6 +7252,7 @@ function build(){
     }
   }
   spinInit()
+  /*fpv*/let fpv=!1,fpvDoc;const fpvUI=(()=>{const w=(t,e,n,i,r="fpv")=>{const s=document.createElement("button");return s.id=r+e,s.textContent=n,s.onclick=i,t.append(s),s};let o,b,y,P,Q,p,O,k,gt=!0,tt,wt,B,j,L,G;const et=()=>{p=[],B=j=null},v=()=>{et(),O={},k=0,G=!1},J=$("from");J.addEventListener("change",()=>{b&&(b=null,framed=null,render(0))});const nt=()=>home(),bt=()=>rt(J.value,null,b&&wt===J.value),ot=w(mapTools,"Top","從上面看",()=>fpv&&nt()),it=w(mapTools,"Walk","自己走",()=>!fpv&&bt()),m=document.createElement("dialog"),st=document.createElement("div");m.id="fp2Map",m.setAttribute("aria-label","附近地圖"),document.body.append(m),m.append(st),w(m,"Close","關閉",()=>m.close(),"fp2"),w(m,"Above","從上面看",nt,"fp2");const S=w(hdr,"Map","",()=>{v(),st.innerHTML=$("title").textContent+S.innerHTML,xt(st,410,356),rob.open(m,S)});S.setAttribute("aria-label","放大附近地圖");const z=document.createElement("nav");z.id="fp2Ways",z.setAttribute("aria-label","可以走的方向"),ftr.append(z);const yt=["左轉","直走","右轉","回頭"].map((t,e)=>w(z,e,t,()=>zt(yt[e].fp2Way),"fp2Turn")),F=w(ftr,"Hold","往前走"),kt=w(ftr,"Go","帶我去…",()=>{askOpen(null,kt),$("askTitle").textContent="帶我去…",askBody.innerHTML="";const t=Object.keys(GOALS).filter(n=>GOALS[n].to.some(allowed)&&n!=="wc"),e=askSelect("目的地",t.map(n=>'<option value="'+n+'">'+GOALS[n].n+"</option>").join("")+opts(["tri","in",WAIT_FOR_CLINIC.id].filter(allowed))+bedOptions(),t[0]);askButton("帶我去",()=>{const n=e.value,i=GOALS[n]||(END[n].bed?kin(n):{...backTo(n),back:null,n:placeName(n),end:""});askClose(!1),begin(lt(),i.to||[n],i)},"","askGo")}),Xt=w($("arrExtra"),"Here","從這裡自己走",()=>rt(R.to));w(card,"At","站到這裡看",()=>rt($("pickEnd").value,selected));function Rt(){Xt.hidden=mode!=="walk"||!arrived(),S.hidden=F.hidden=kt.hidden=z.hidden=!fpv,it.hidden=ot.hidden=!fpv&&mode!=="home"&&mode!=="full"}const Nt="aria-pressed";function at(t){fpv=t,ot.setAttribute(Nt,!t),it.setAttribute(Nt,t),(t?hdr:mapTools).append(ot,it),document.body.classList.toggle("fpv",t)}at(!1);function Bt(t){if(fpvDoc=null,hereBadge.fp2Resume=null,fpv){t==="home"&&(arrFrom(Ot()||lt()),b=o,wt=J.value),m.open&&m.close(),at(!1),v(),persp.near=.035,persp.rotation.set(0,0,0,"XYZ"),$("toast").hidden=!0;for(const e of askStaff)e.askHint.hidden=!0;askClose(!1)}t==="home"&&Et(),(t==="over"||t==="fpv")&&(b=null)}let K;const vt=tourList.filter(t=>!t.lock&&tourIds.includes(t.id)).map(t=>[t,centerOf(t.box)]),Mt=(t,e,n)=>{const i=unit(t,e);return add(t,i,clamp(dot(add(n,t,-1),i),0,dist(t,e)))},Pt=(t,e,n)=>dist(Mt(t,e,n),n)<1e-5,d={},q=new Map;function Wt(){K=LINKS.filter(([t,e,,n,i])=>{if(n||i)return!1;for(let r=0;r<=dist(N[t],N[e]);r++)if(!safe(add(N[t],unit(N[t],N[e]),r)))return!1;return!0});for(const[t,e]of K)for(const n of[t,e])d[n]=N[n];d.pc&&(d.pc=add(N.medWest,[-1,0]));for(const t in d){const e=[];if(U(N[t],l=>{t!==l&&e.push(l)}),e.length!==1)continue;const n=END[t],i=N[t],r=N[e[0]],s=n.door?PX-dist(i,n.door.p):n.clinic?dist(i,r)-(n.clinic.no<3?4:2):{cprDoor:4,pay:6,nurse:5,waiting:6,water:22,bell:10,warm:31}[t]??7,c=d[t]=add(i,unit(i,r),s);q.set(c,t)}}function rt(t,e,n){K||Wt();const[i,r,s,c]=e?.box||[],l=GOALS[t]?.to[0]||t;o=n?b:d[l]||Ct(N[l]||[(i+s)/2,(r+c)/2],N.tri).at(-1),home(),reset("fpv"),at(!0),v(),hdr.hidden=ftr.hidden=askBox.hidden=!1,$("home").hidden=!0,ftr.dataset.stage="fpv",Q=calm||n?1:0,P=At,L=tt=null,n||(y=pt(END[l]?.clinic)??yawOf(Dt()));let f="";for(const[x,[Z,M]]of vt)f+='<g transform="translate('+Z+" "+M+')"><circle r="17" fill="'+tone(x)+'" stroke="white" stroke-width="2"/><path transform="translate(-12 -12)" d="'+symbol(x)+'" fill="none" stroke="white" stroke-width="2"/></g>';S.innerHTML=plan(null,!1).replace("</svg>",f+'<path fill="#102460" stroke="white" stroke-width="3" d="M0 24L-14 -13L0 -7L14 -13Z"/></svg>'),gt&&tell("點地上走過去，拖畫面轉頭"),gt=!1,render(0)}function xt(t,e,n){t.querySelector("svg").setAttribute("viewBox",[o[0]-e/2,o[1]-n/2,e,n].join(" ")),t.querySelector("svg>path:last-child").setAttribute("transform","translate("+o[0]+" "+o[1]+")rotate("+-y/spinRad+")")}function Dt(){let t=0,e;return U(o,n=>{const i=d[n];if(dist(o,i)<1e-5)return;const r=unit(o,i);let s=1;for(;safe(add(o,r,s));)s++;s>t&&(t=s,e=r)},d),e}function U(t,e,n=N){for(const[i,r,s]of K)Pt(n[i],n[r],t)&&(e(i,s),e(r,s))}function Et(){if(END.fpv){for(const{v:t}of near.fpv)near[t]=near[t].filter(e=>e.v!=="fpv");delete N.fpv,delete END.fpv,delete near.fpv}}const Ot=()=>Object.keys(d).find(t=>allowed(t)&&dist(d[t],o)<1e-5);function lt(){const t=Object.keys(END).find(n=>n!=="fpv"&&allowed(n)&&dist(N[n],o)<1e-5);if(t)return t;Et(),N.fpv=o,near.fpv=[];const e={name:"目前位置",c:C.teal,id:o[0]===N.ct[0]&&o[1]<GATE.y?"ct":"fpv"};return END.fpv={q:e,p:worldPt(o),out:Dt().map(n=>-n),fpv:!0,side:1,depth:1.6},U(o,(n,i)=>{i&&(e.id=i),dist(o,N[n])>1e-5&&(near.fpv.push({v:n}),near[n].push({v:"fpv"}))}),"fpv"}function Ct(t,e=o){let n=1/0,i;const r=new Map([[e,[0,[]]]]),s=[e];for(const c of s){const[l,f]=r.get(c);for(const[x,Z]of K){const M=d[x],D=d[Z];if(!Pt(M,D,c))continue;let g=Mt(M,D,t);dist(M,g)<1e-5&&(g=M),dist(D,g)<1e-5&&(g=D);const I=dist(t,g)+1e-5*(l+dist(c,g));I<n&&(n=I,i=[...f,g]);for(const E of[M,D]){const ut=l+dist(c,E);(!r.has(E)||r.get(E)[0]>ut)&&(r.set(E,[ut,[...f,E]]),s.push(E))}}}return i}function $t(t){const e=ray.ray;if(e.direction.y<0){const n=Math.min(-e.origin.y/e.direction.y,t?.distance??cam.far),{x:i,z:r}=e.at(n,pr);v(),p=Ct(pxOf([i,r]))}}const jt=Math.PI/2,Y=t=>(Math.round(t/jt)%4+4)%4,ct=new WeakMap;function dt(t){if(ct.has(t))return ct.get(t);const e=[];return U(t,n=>{const i=d[n];if(dist(t,i)>1e-5){const r=unit(t,i),s=yawOf(r);e[Y(s)]={at:t,to:i,d:r,angle:s}}},d),ct.set(t,e),e}const Ht=DOORS.filter(t=>!t.pass&&!t.node);function Gt([t,e]){return Ht.some(({p:[n,i],w:r,v:s})=>{if(s!==!!t)return!1;const c=(n-o[0])*t+(i-o[1])*e;return c>0&&c<2.5*PX&&Math.abs((n-o[0])*e-(i-o[1])*t)<r/2})}function Lt(){const t=dt(o).slice(),e=t.filter(Boolean);if(e.length===2&&dot(e[0].d,e[1].d)<0)for(const{to:n,d:i,angle:r}of e)for(let s=n;s&&dist(o,s)<=2*PX;){const c=dt(s);c.forEach((l,f)=>{!dot(i,l.d)&&(!t[f]||dist(o,s)<dist(o,t[f].at))&&!Gt(l.d)&&(t[f]=l)}),s=c[Y(r)]?.to}return t}function ft(t){G||(G=!0,tell(t==="cprDoor"?"這扇門平常關著，要由工作人員帶才能進":t==="pharmacy"?"急診藥局往這個門出去":"前面不能走，拖畫面轉頭"),clearTimeout(toastTimer),toastTimer=setTimeout(()=>$("toast").hidden=!0,3e3))}function pt(t,e=o){if(t){const n=yawOf(unit(e,t.clnSeat)),i=yawOf(unit(e,t.clnChair));return n+.77*angleGap(n,i)}}function St(){const t=q.get(o);t&&(ft(t),j=pt(END[t].clinic),calm&&j!=null&&(y=j))}function zt(t){if(!t||!fpv)return;v(),$("toast").hidden=!0;const{at:e,to:n,d:i,angle:r}=t,s=dist(e,n)>2.2*PX?add(e,i,2*PX):n;calm?(o=s,y=r,St()):(e!==o&&p.push(e),p.push(s),B=pt(END[q.get(s)]?.clinic,s)??r),render(0)}const At=5*spinRad-.16;function Ft(){P===At||!P||(calm?(P=0,render(0)):L={start:P,t:0})}function Kt(t,e){et(),L=null,y-=t*spinRad,P=clamp(P+e*spinRad,-15*spinRad,15*spinRad),render(0)}const qt=t=>{if(m.open)return;if(fpv&&!askState&&!urgentPanel.open&&t.key==="Escape"&&t.type==="keydown"&&!t.repeat)return nt();const e=["w","a","s","d","arrowup","arrowleft","arrowdown","arrowright"].indexOf(t.key.toLowerCase());fpv&&!askState&&!urgentPanel.open&&e>=0&&!t.ctrlKey&&!t.metaKey&&(t.preventDefault(),O[e]=t.type==="keydown",O[e]&&!t.repeat&&(et(),G=!1))};document.onkeyup=document.onkeydown=qt,window.onblur=v,document.onvisibilitychange=()=>{fpv&&v()},F.onpointerdown=t=>{F.setPointerCapture(t.pointerId),v(),O.h=!0},F.onpointerup=F.onpointercancel=F.onlostpointercapture=()=>O.h=!1;let _;function Vt(t){L&&(P=L.start*(1-smooth(L.t+=t*2)),L.t>=1&&(L=null));const e=a=>+(O[a]||O[a+4]||0),n=t*.785;let i=(e(1)-e(3))*n,r=(e(0)||+!!O.h)-e(2);for(;p.length&&dist(o,p[0])<1e-6;)p.shift();const s=p[0],c=s?B??yawOf(add(s,o,-1)):j;if(c!=null){const a=angleGap(y,c);i=clamp(a,-n,n),s?r=Math.abs(a)<(B==null?.15:n+1e-5)?1:0:Math.abs(a)<=n&&(j=null)}y+=i;const l=r*(s?Math.min(1.4*PX,Math.sqrt(190*dist(s,o))):1.4*PX);if(k=calm?l:k+clamp(l-k,-t*100,t*100),k&&t){let a=s;if(!s){const u=Lt()[Y(y+(k<0?Math.PI:0))];u&&(a=u.at===o?u.to:u.at)}if(a){const h=dist(o,a)<=Math.abs(k)*t?a:add(o,unit(o,a),Math.abs(k)*t),mt=worldPt(h),Yt=CLINICS.some(X=>dist(h,X.clnSeat)<2*PX);safe(h)&&!CLINICS.some(X=>dist(h,X.clnChair)<1.2*PX)&&!actors.some(X=>X.show&&dist(mt,[X.root.position.x,X.root.position.z])<(Yt?1.2:.43))?(G&&($("toast").hidden=!0,G=!1),o=h,o===s&&(p.shift(),p.length||(B=null,k=0)),!p.length&&o===a&&St()):(v(),ft())}else k=0,ft(q.get(o))}if(o!==tt){tt=o;const a=Ot();a&&arrFrom(a)}const f=worldPt(o),[x,Z]=f,M=1-smooth(Q=Math.min(1,Q+t));if(cam=persp,cam.near=.018,cam.aspect=W/V,cam.fov=W>V?84:98,cam.position.set(x,1.55+10*M,Z),cam.rotation.set(P-1.28*M,y+Math.PI,0,"YXZ"),cam.updateProjectionMatrix(),cam.updateMatrixWorld(),cam.position.y>H-.06)for(const a of ceilings)a.visible=!1;xt(S,196,126),_=Lt();const D=_.filter(Boolean);z.classList.toggle("fp2End",D.length===1),yt.forEach((a,u)=>{const h=D.length===1?u===3&&D[0]:_[(Y(y)+5-u)%4];a.fp2Way=h,a.hidden=!h});const g=a=>a.length&&a.reduce((u,h)=>dist(o,N[h])<dist(o,N[u])?h:u),I=q.get(o)||(o===d.pc?"pc":null)||g(Object.keys(d).filter(a=>a!=="cprDoor"&&a!=="cprJ"&&(N[a][2]||allowed(a)))),E="你在："+placeName(I==="cprDoor"?"ctJ":I).replaceAll(" ","")+(END[I]&&I!=="cprDoor"?"旁邊":"");$("title").textContent!==E&&($("title").textContent=E);const It=vt.some(([,a])=>Math.abs(a[0]-o[0])<81&&Math.abs(a[1]-o[1])<46&&dist(o,a)>39)?null:g(Object.keys(d).filter(a=>allowed(a)&&!END[a].q.lock)),Tt=It?placeName(It).replaceAll(" ","").replace("櫃台","").replace("留觀區護理站","留觀區"):"";S.dataset.fp2!==Tt&&(S.dataset.fp2=Tt);const ht=g(CLINICS.map(a=>a.id).filter(allowed));if(fpvDoc=ht&&dist(N[ht],o)<85&&END[ht].clinic,highlight(fpvDoc?.id),fpvDoc&&(docVisit(fpvDoc,f,!0),dist(o,d[fpvDoc.id])<PX)){for(const{a}of docDesks)if(a.show){const{x:u,z:h}=a.root.position;for(const mt of[-.65,.65])Math.abs(pr.set(u+mt,1.3,h).project(cam).x)>.98&&(a.show=!1)}}return f}const A=new T.InstancedMesh(geo,basic({color:"#14837e",side:T.DoubleSide,transparent:!0,opacity:.43,depthWrite:!1}),24);A.frustumCulled=!1,A.visible=!1,scene.add(A);function Zt(){let t=0;_.forEach(({at:e,to:n,d:i,angle:r},s)=>{for(;dist(e,n)<6*PX;){const l=dt(n)[s];if(!l)break;n=l.to}const c=dist(e,n);for(let l=e===o?1.9*PX:Math.min(8,c*.5);l<c-1&&!(t>=24||l>6*PX);l+=1.35*PX){const[f,x]=worldPt(add(e,i,l));clearInk(f,x,.25)&&(tmp.position.set(f,.035,x),tmp.rotation.set(0,r,0),tmp.scale.setScalar(Math.min(1.24,l/3,(c-l)/3)),tmp.updateMatrix(),A.setMatrixAt(t++,tmp.matrix))}}),A.count=t,A.instanceMatrix.needsUpdate=!0}function Jt(t){b&&(t(hereBadge,worldPt(b),pinHeight,"剛剛走到這裡","#192746",!0),hereBadge.fp2Resume=bt,hereBadge.el.tabIndex=-1)}function Ut(){if(A.visible=fpv,fpv&&Zt(),fpv&&p.length&&B==null){const[t,e]=worldPt(p.at(-1));ring.visible=!0,ring.position.set(t,.04,e),ring.scale.setScalar(.32)}if(b&&(mode==="home"||mode==="full")){const t=pins[0].root,[e,n]=worldPt(b);t.visible=!0,t.position.set(e,0,n),t.scale.setScalar(pinHeight)}}return{ui:Rt,stop:v,origin:lt,turn:Kt,draw:Vt,tap:$t,clear:Bt,mark:Ut,fp2Pin:Jt,fp2Level:Ft,fp2Nodes:d}})();/*/fpv*/
   resize()
   new ResizeObserver(resize).observe(document.documentElement)
   // 導航開始至首次送出畫面之後的下一個繪製機會，含載入three.js的時間。
@@ -7371,14 +7260,12 @@ function build(){
   requestAnimationFrame(tick);return api
 }
 window.__plot=plot;window.__G=layout
-try{
-  if(window.THREE){world=build();window.__w=world}
-}catch(error){console.warn('3D無法使用，改用平面圖',error)}
-$('load').remove()
-if(!world){
+function robFlat(){
+  $('load').hidden=true
   $('view').hidden=true;$('labels').hidden=true
   for(const id of ['mapTools','tourBar','mapCard'])$(id).hidden=true
   const flat=$('fallback')
+  if(!flat.hidden&&flat.innerHTML)return
   flat.hidden=false;flat.innerHTML=plan(null,true)
   flat.onclick=e=>{if(e.target.closest('[data-shut]'))tell()}
   const fit=()=>{
@@ -7390,7 +7277,7 @@ if(!world){
   if(window.ResizeObserver)new ResizeObserver(fit).observe($('home'))
   fit()
 }
-clnRestore()
+rob.boot()
 }
 </script>
 </body>
