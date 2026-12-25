@@ -319,7 +319,7 @@ footer[data-arr="kin"] #arrHome,footer[data-arr="two"] #next{flex-basis:100%}
 </dialog>
 <dialog id="busyPanel" class="instructions" aria-labelledby="busyTitle">
 <div class="bar"><h2 id="busyTitle">目前忙碌程度</h2><button id="busyClose">關閉</button></div>
-<p id="busyLead"></p><dl id="busyList"></dl><p id="busyNote"></p></dialog>
+<p id="busyLead"></p><p>床上的人是示意，不代表哪一床有人。</p><dl id="busyList"></dl><p id="busyNote"></p></dialog>
 <dialog id="urgentPanel" class="instructions" aria-labelledby="urgentTitle">
 <div class="bar"><h2 id="urgentTitle">症狀加重了</h2><button id="urgentClose">關閉</button></div>
 <p id="urgentText"></p><button id="urgentRead">念出來</button><label>從哪裡出發<select id="urgentStart"></select></label>
@@ -1523,7 +1523,7 @@ function busyRead(data,time){
   if(!h||typeof h.full!=='boolean'||n.some(v=>!Number.isInteger(v)||v<0)||!(time-at<BUSY_GONE&&at-time<6e5))return null
   return {time:at,full:h.full,see:n[0],admit:n[1],icu:n[2],at:data.sysdate.slice(11,16),day:+data.sysdate.slice(5,7)+'/'+ +data.sysdate.slice(8,10),old:time-at>=BUSY_OLD,level:h.full||n[1]>=BUSY_AT[1]?2:n[1]>=BUSY_AT[0]?1:0}
 }
-let busyAt=0,arrBusy
+let busyAt=0,arrBusy,redrawBeds
 function arrAge(){
   if(!arrBusy||arrBusy.sample||arrBusy.old&&Date.now()-arrBusy.time<BUSY_GONE)return
   const m=Math.floor((Date.now()-arrBusy.time)/60000)
@@ -1532,6 +1532,7 @@ function arrAge(){
 }
 function busyShow(b){
   arrBusy=b
+  redrawBeds?.()
   const old=b?.old,last=old?b.day+' '+b.at:''
   const [word,ink]=old?['暫停更新','']:b?BUSY_WORDS[b.level]:['目前沒有最新資料','']
   $('busy').style.setProperty('--busy',ink||'#8b93a5')
@@ -1742,8 +1743,9 @@ function build(){
     else if(q&&!inside(pxOf(pt),expand(q,4)))fade=mode==='tour'?.61:.43
     return fade?tinted.copy(item.rgb).lerp(fogTint,fade):item.rgb
   }
-  function cull(walk,bake){
+  function cull(walk,bake,people){
     bounds.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse))
+    people?.sync(walk)
     for(const {mesh,items,isMap,bedNumber} of culled){
       if(isMap===walk||!mesh.visible)continue
       if(mesh.material.opacity===0){mesh.visible=false;continue}
@@ -1756,6 +1758,7 @@ function build(){
       const owners=mesh.userData.owners
       let n=0
       for(const item of items){
+        if(item.hidden)continue
         if(!(bake&&mesh.castShadow)&&!bounds.intersectsSphere(item.ball))continue
         mesh.setMatrixAt(n,item.spinWall||bedNumber?spinMatrix(item,bedNumber):item.m)
         if(item.rgb)mesh.setColorAt(n,isMap?emphasize(item):item.rgb)
@@ -1788,6 +1791,7 @@ function build(){
       if(id==='structure'||id==='solid'||id==='lock'||id.startsWith('form')||arcWall){mesh.userData.owners=items.map(t=>t.owner);pickables.push(mesh)}
       if(id.startsWith('arcCeil'))ceilings.push(mesh)
       if(id.startsWith('bed'))bedPrints.set(id.slice(3),mesh)
+      if(id.startsWith('miniBed'))bedPrints.set(id,mesh)
       scene.add(mesh)
     }
     batches.clear()
@@ -2445,6 +2449,7 @@ function build(){
       unit[level].push({pool,m,rgb:new T.Color(c),ball:box.getBoundingSphere(new T.Sphere())})
       if(level==='near')unit.cost+=pool.tri
       pool.total++
+      return unit[level][unit[level].length-1]
     }
     return {base:put('base'),near:put('near'),far:put('far')}
   }
@@ -2457,9 +2462,26 @@ function build(){
       m.setColorAt(0,color.set('#ffffff'));m.instanceColor.setUsage(T.DynamicDrawUsage)
       m.userData.owners=[];pickables.push(m);lod.add(m)
     }
+    // 只用從地板封到天花板的實牆，略過門框有挖槽的整段。端點內縮以免誤遮門邊。
+    const walls=WALLS.filter(a=>!arcRebates.some(b=>arcOverlap(expand(a,.1),b))).map(([l,t,r,b])=>
+      l===r?{x:true,at:wx(l),lo:wz(t)+.02,hi:wz(b)-.02}:{x:false,at:wz(t),lo:wx(l)+.02,hi:wx(r)-.02})
+      .filter(w=>w.hi-w.lo>1)
+    function covered({min,max},eye){
+      if(eye.y>H||eye.y<0||min.y<0||max.y>H)return false
+      for(const w of walls){
+        const a=w.x?eye.x:eye.z,d=w.at-a
+        const p=(w.x?min.x:min.z)-a,q=(w.x?max.x:max.z)-a
+        if(Math.abs(d)<.35||(d>0?p<=d:q>=d))continue
+        // 外框四角投影都落在同一段牆內，才確定沒有一角能從門口看見。
+        const b=w.x?eye.z:eye.x,l=(w.x?min.z:min.x)-b,r=(w.x?max.z:max.x)-b
+        const u=d/p,v=d/q
+        if(b+Math.min(l*u,l*v)>w.lo&&b+Math.max(r*u,r*v)<w.hi)return true
+      }
+      return false
+    }
     function emit(list){
-      for(const {pool,m,rgb,ball} of list){
-        if(!frustum.intersectsSphere(ball))continue
+      for(const {pool,m,rgb,ball,hidden} of list){
+        if(hidden||!frustum.intersectsSphere(ball))continue
         const mesh=pool.mesh,i=mesh.count++
         mesh.setMatrixAt(i,m);mesh.setColorAt(i,rgb)
       }
@@ -2481,6 +2503,8 @@ function build(){
       for(const u of visible){
         u.close=u.distance<u.range+(u.close?.45:0)&&u.cost<=budget
         if(u.close)budget-=u.cost
+        // 放在遠近分配之後，避免改變其餘設備的細節。
+        if(covered(u.box,camera.position))continue
         emit(u.base);emit(u.close?u.near:u.far)
       }
       for(const {mesh} of eqpPools.values())if(mesh.count){
@@ -2928,150 +2952,7 @@ function build(){
     }
   }
   obsCurtains(false)
-  // 沿共用被面的外圈接下襬。兩側錯落，床尾收進端板，底緣往內回摺。
-  function obsHem(){
-    const {position:src,color,normal}=eqpForms.quilt[0].attributes,n=Math.sqrt(src.count),p=[],ix=[],rgb=[]
-    const edge=[]
-    for(const [start,step] of [[0,n],[n*(n-1),1],[n*n-1,-n],[n-1,-1]])
-      for(let j=0;j<n-1;j++)edge.push(start+step*j)
-    for(const [i,k] of edge.entries()){
-      const x=src.getX(k)*.935,y=src.getY(k)*.155+.786,z=src.getZ(k)*1.26+.322
-      const a=z*14+x*9,r=Math.sin(a)+.33*Math.sin(a*1.74)
-      const side=smooth((Math.abs(x)-.398)/.054),loose=side*smooth((.945-z)/.24)*smooth((z+.28)/.28)
-      const drop=.043+loose*(y-.497+.031*Math.cos(9*z+x*3)+.014*Math.sin(16*z+x*9))
-      const u=x+Math.sign(x)*loose*(.003+.006*r)
-      const obsBorder=(x,y,z,t)=>{p.push(x,y,z);rgb.push(t,t,t)}
-      obsBorder(x,y,z,color.getX(k))
-      obsBorder(u,y-drop+.021,z+.014*loose*r,.79+.16*r)
-      obsBorder(u*.998,y-drop,z+.014*loose*r,1.08)
-      obsBorder(u*.955,y-drop+.008,z*.988,.55)
-      obsBorder(x*.79,.61,z*.86,.65)
-      const a0=5*i,b0=5*((i+1)%edge.length)
-      for(let j=0;j<4;j++)ix.push(a0+j,a0+j+1,b0+j,b0+j,a0+j+1,b0+j+1)
-    }
-    const geo=eqpSkin(p,ix,rgb),v=new T.Vector3(),size=new T.Vector3(.935,.155,1.26)
-    for(const [i,k] of edge.entries()){
-      v.fromBufferAttribute(normal,k).divide(size).normalize()
-      geo.attributes.normal.setXYZ(5*i,v.x,v.y,v.z)
-    }
-    return geo
-  }
-  eqpForms.obsHem=[obsHem(),eqpLinen]
-  function obsCot(x,z,f,c){
-    const {base,near,far}=eqpUnit('cot',x,z,f>0?0:Math.PI,6)
-    const s=obsSteel,b=obsBlue,w=obsWhite
-    base('block',0,.219,0,.728,.077,1.656,b)
-    base('block',0,.514,0,.907,.078,1.966,'#b9d5dd')
-    far('block',0,.369,0,.41,.229,1.12,s)
-    for(const k of [-1,1]){
-      for(const j of [-1,1]){
-        near('bar',k*(j>0?.239:.172),.365,0,.05,.05,.78,s,j*.316)
-        const u=.315*k,v=.752*j
-        shade(x+f*u,z+f*v,.32,.35)
-        base('tube',u,.085,v,.158,.077,.158,'#263f56',Math.PI/2,Math.PI/2)
-        base('bar',u,.174,v,.067,.056,.062,s)
-        near('tube',u,.085,v,.098,.101,.098,'#d0e3e6',Math.PI/2,Math.PI/2)
-        near('bar',u+.049*k,.128,v-.01*j,.017,.121,.042,b,j*.25)
-        near('bar',u,.174,v+.067*j,.068,.025,.085,j>0?'#df8556':jade,.15*j)
-        near('bar',u,.176,v+.029*j,.031,.02,.057,s)
-      }
-      // 端板保留一個穿透式握孔，兩邊接回床架。
-      const v=1.011*k,h=k>0?.725:1.02
-      base('block',0,h-.168,v,.91,.195,.063,k>0?'#deeced':'#aac5cf')
-      base('shell',0,h,v,.91,.047,.076,b)
-      for(const j of [-1,1]){
-        base('block',j*.332,h-.049,v,.22,.088,.053,s)
-        if(k<0)base('bar',j*.334,.675,v,.042,.38,.048,b)
-      }
-      near('shell',0,h-.145,v+.031*k,.548,.083,.014,k>0?c:w)
-      // 兩支護欄臂以鉚釘固定，和下襬之間留縫。
-      const u=k*.485
-      base('bar',u,.815,-.207,.021,.027,1.026,s)
-      near('shell',u,.928,-.207,.029,.054,1.12,w)
-      far('bar',u,.928,-.207,.029,.054,1.12,w)
-      for(const j of [-1,1]){
-        const at=-.207+j*.42
-        base('bar',u,.717,at,.02,.414,.039,b,.25)
-        base('bar',k*.456,.537,at-.045,.087,.036,.061,s)
-        near('bar',u,.87,at*.63,.019,.101,.022,s)
-      }
-      near('bar',k*.48,.916,.235,.034,.051,.101,jade)
-    }
-    base('shell',0,.619,.263,.887,.144,1.295,w)
-    base('bar',0,.601,-.673,.854,.042,.619,s,.22)
-    base('shell',0,.685,-.673,.884,.14,.61,w,.22)
-    near('shell',0,.585,.279,.898,.02,1.274,'#8cbabe')
-    near('shell',0,.652,-.673,.897,.017,.601,'#8cbabe',.22)
-    near('pillow',0,.836,-.682,.74,.179,.452,'#fffdf8',.22)
-    far('shell',0,.829,-.682,.74,.17,.45,w,.22)
-    near('quilt',0,.786,.322,.935,.155,1.26,c)
-    near('obsHem',0,0,0,1,1,1,c)
-    far('shell',0,.71,.322,.924,.152,1.26,c)
-    base('shell',0,.792,-.262,.901,.074,.165,'#e5f2f0',.105)
-    near('bar',0,.816,-.183,.822,.016,.019,'#86bdbd',.105)
-  }
-  function obsBay(x,z,f,q){
-    const yaw=f>0?0:Math.PI,w=obsWhite,s=obsSteel,b=obsBlue
-    const {base,near}=eqpUnit('obsHead',x,z,yaw,5.6)
-    // 設備帶裝在床後短牆上，兩端伸到原床號牌支柱之外。
-    const wall=Math.abs(z-wz(q.box[f>0?1:3])),v=.12-wall
-    base('block',0,1.367,v,1.68,.231,.124,'#d9e6e7')
-    base('bar',0,1.428,v+.064,1.62,.037,.015,b)
-    base('block',-.61,1.335,v+.089,.109,.129,.058,jade)
-    base('bar',-.61,1.481,v+.127,.037,.243,.051,'#82d6ea')
-    near('tube',-.61,1.349,v+.148,.086,.092,.086,'#64a999',Math.PI/2)
-    near('tube',-.61,1.609,v+.127,.054,.03,.054,b)
-    near('tube',-.61,1.25,v+.13,.041,.13,.041,s)
-    for(const i of [-1,1])near('block',i*.383,1.34,v+.065,.105,.076,.026,'#758ea2')
-    base('block',.627,1.34,v+.082,.146,.155,.056,b)
-    base('tube',.627,1.342,v+.117,.091,.037,.091,'#ff925b',Math.PI/2)
-    near('bar',.627,1.159,v+.086,.014,.231,.014,b)
-    near('shell',.627,1.036,v+.094,.065,.123,.046,w)
-    // 床旁桌和家屬椅全放在床側，面向床心，床尾供迎接者站立。
-    const u=.726
-    shade(x+u*f,z-.764*f,.78,.87)
-    shade(x+u*f,z-.061*f,.74,.74)
-    const table=eqpUnit('obsTable',x,z,yaw,4.8)
-    table.base('block',u,.377,-.764,.357,.742,.437,'#accace')
-    table.near('shell',u,.767,-.764,.422,.053,.497,'#f1d4ac')
-    table.far('block',u,.767,-.764,.422,.053,.497,'#f1d4ac')
-    table.near('block',u,.583,-.54,.327,.213,.019,w)
-    table.near('bar',u,.614,-.522,.15,.028,.024,b)
-    table.near('block',u,.13,-.544,.335,.074,.009,s)
-    const seat=eqpUnit('obsSeat',x,z,yaw,4.4)
-    seat.near('shell',u,.448,-.061,.37,.084,.425,'#467c8f')
-    seat.far('block',u,.448,-.061,.37,.084,.425,'#467c8f')
-    seat.near('shell',.902,.68,-.061,.052,.324,.422,'#6098a6',0,0,-.085)
-    seat.far('block',.902,.68,-.061,.052,.324,.422,'#6098a6',0,0,-.085)
-    for(const i of [-1,1]){
-      seat.base('bar',.869,.349,-.061+i*.166,.028,.687,.029,b)
-      seat.base('bar',.581,.22,-.061+i*.166,.028,.43,.029,s)
-      seat.near('bar',u,.176,-.061+i*.166,.294,.025,.025,s)
-    }
-  }
-  function obsIV(x,z,f){
-    const {base,near,far}=eqpUnit('iv',x,z,f>0?0:Math.PI)
-    shade(x,z,.58,.57)
-    base('tube',0,.667,0,.036,1.22,.036,obsSteel)
-    base('bar',0,1.585,0,.019,.711,.019,obsBlue)
-    base('bar',0,1.94,0,.29,.027,.027,obsSteel)
-    base('bar',0,.073,0,.351,.028,.034,obsSteel,0,.57)
-    base('bar',0,.073,0,.351,.031,.034,obsSteel,0,-.57)
-    for(const i of [-1,1]){
-      base('bar',.107*i,1.91,0,.018,.068,.018,obsBlue)
-      near('bar',.123*i,1.882,0,.047,.013,.017,obsBlue)
-      near('bar',.141*i,1.893,0,.013,.025,.016,obsBlue)
-      for(const j of [-1,1])near('tube',i*.144,.039,j*.092,.068,.04,.068,navy,Math.PI/2,Math.PI/2)
-    }
-    far('block',0,.037,0,.32,.064,.217,obsBlue)
-    base('shell',.109,1.77,0,.139,.222,.061,'#b4e4ed')
-    base('block',.109,1.872,0,.142,.022,.063,snow)
-    near('shell',.109,1.744,0,.142,.127,.065,'#75c9da')
-    near('block',.113,1.767,.034,.086,.052,.009,snow)
-    near('bar',.113,1.637,0,.024,.054,.026,obsWhite)
-    near('bar',.113,1.381,0,.01,.463,.01,'#a2cbd1')
-    near('bar',.057,1.151,0,.119,.013,.013,'#a2cbd1')
-  }
+  /*bed*/const bedLinen=new Map,bedAngle=35*Math.PI/180;function bedSlope(F,m){const f=Math.sin(bedAngle),A=Math.cos(bedAngle);return[.691+f*F+A*m,-.04-A*F+f*m]}const[obsCot,obsBay,obsIV]=(()=>{const m="shell",f="block",A="tube",Y=obsSteel,Z=obsWhite,y=obsBlue;function C(){const{position:h,color:a,normal:s}=eqpForms.quilt[0].attributes,r=Math.sqrt(h.count),i=[],b=[],n=[],l=[];for(const[M,p]of[[0,r],[r*(r-1),1],[r*r-1,-r],[r-1,-1]])for(let u=0;u<r-1;u++)l.push(M+p*u);for(const[M,p]of l.entries()){const u=h.getX(p)*.935,d=h.getY(p)*.184+.932,x=h.getZ(p)*.982+.461,D=x*14+u*9,V=Math.sin(D)+.33*Math.sin(D*1.74),B=smooth((Math.abs(u)-.398)/.054),t=B*smooth((.945-x)/.19)*smooth((x+.03)/.14),o=mix(Math.max(.043,d-.658),d-.539+.021*Math.cos(9*x+u*3)+.014*Math.sin(16*x+u*9),t),c=u+Math.sign(u)*t*(.003+.006*V),e=(g,X,v,U)=>{i.push(g,X,v),n.push(U,U,U)};e(u,d,x,a.getX(p)),e(c,d-o+.021,x+.014*t*V,.79+.16*V),e(c*.998,d-o,x+.014*t*V,1.08),e(c*.955,d-o+.008,x*.988,.55),e(u*.79,.61,x*.86,.65);const P=5*M,j=5*((M+1)%l.length);for(let g=0;g<4;g++)b.push(P+g,P+g+1,j+g,j+g,P+g+1,j+g+1)}const q=eqpSkin(i,b,n),I=new T.Vector3,H=new T.Vector3(.935,.184,.982);for(const[M,p]of l.entries())I.fromBufferAttribute(s,p).divide(H).normalize(),q.attributes.normal.setXYZ(5*M,I.x,I.y,I.z);return q}eqpForms.obsHem=[C(),eqpLinen];function w(h,a,s,r,i){const b={hinge:[],blanket:[],cloth:new T.Color(r).lerp(new T.Color("#c5d7e4"),.065)};bedLinen.set(i,b);const{base:n,near:l,far:q}=eqpUnit("cot",h,a,s>0?0:Math.PI,6),I=Y,H=y,M=Z;n(f,0,.219,0,.728,.077,1.656,H),n(f,0,.514,0,.907,.078,1.966,"#b9d5dd"),q(f,0,.369,0,.41,.229,1.12,I);for(const d of[-1,1]){for(const B of[-1,1]){l("bar",d*(B>0?.239:.172),.365,0,.05,.05,.78,I,B*.316);const t=.315*d,o=.752*B;shade(h+s*t,a+s*o,.32,.35),n(A,t,.085,o,.158,.077,.158,"#263f56",Math.PI/2,Math.PI/2),n("bar",t,.174,o,.067,.056,.062,I),l(A,t,.085,o,.098,.101,.098,"#d0e3e6",Math.PI/2,Math.PI/2),l("bar",t+.049*d,.128,o-.01*B,.017,.121,.042,H,B*.25),l("bar",t,.174,o+.067*B,.068,.025,.085,B>0?"#df8556":jade,.15*B),l("bar",t,.176,o+.029*B,.031,.02,.057,I)}const x=1.011*d,D=d>0?.725:1.02;n(f,0,D-.168,x,.91,.195,.063,d>0?"#deeced":"#aac5cf"),n(m,0,D,x,.91,.047,.076,H);for(const B of[-1,1])n(f,B*.332,D-.049,x,.22,.088,.053,I),d<0&&n("bar",B*.334,.675,x,.042,.38,.068,H);l(m,0,D-.145,x+.031*d,.548,.083,.014,d>0?"#b5d3db":M);const V=d*.485;n("bar",V,.815,-.207,.021,.027,1.026,I),l(m,V,.928,-.207,.029,.054,1.12,M),q("bar",V,.928,-.207,.029,.054,1.12,M);for(const B of[-1,1]){const t=-.207+B*.42;n("bar",V,.717,t,.02,.414,.039,H,.25),n("bar",d*.456,.537,t-.045,.087,.036,.061,I),l("bar",V,.87,t*.63,.019,.101,.022,I)}l("bar",d*.48,.916,.235,.034,.051,.101,jade)}b.plate=n(f,0,.869,.901,.494,.362,.024,M,-.7),b.plate.hidden=!0,n(m,0,.619,.464,.887,.144,1.014,M),l(m,0,.585,.464,.898,.02,1.014,"#8cbabe");function p(d,x,D,V,B,t,o,c){const[e,P]=bedSlope(D,V);b.hinge.push(d(x,0,e,P,B,t,o,c,bedAngle))}p(n,"bar",.458,-.131,.854,.042,.916,I),p(n,m,.458,-.07,.884,.14,.916,M),p(l,m,.458,-.109,.897,.017,.916,"#8cbabe"),p(l,"pillow",.694,.0808,.746,.182,.443,"#fffdf8"),p(q,m,.694,.0658,.746,.1324,.443,M);const u=b.cloth;b.blanket.push(l("quilt",0,.932,.461,.935,.184,.982,u),l("obsHem",0,0,0,1,1,1,u),q(m,0,.809,.461,.93,.246,.982,u),n(m,0,.934,.039,.908,.058,.136,u.clone().lerp(new T.Color("#fff5f0"),.16)),l("bar",0,.958,.099,.843,.014,.018,u))}function k(h,a,s,r){const i=s>0?0:Math.PI,b=Z,n=Y,l=y,{base:q,near:I}=eqpUnit("obsHead",h,a,i,5.6),H=Math.abs(a-wz(r.box[s>0?1:3])),M=.12-H;q(f,0,1.367,M,1.68,.231,.124,"#d9e6e7"),q("bar",0,1.428,M+.064,1.62,.037,.015,l),q(f,-.61,1.335,M+.089,.109,.129,.058,jade),q("bar",-.61,1.481,M+.127,.037,.243,.051,"#82d6ea"),I(A,-.61,1.349,M+.148,.086,.092,.086,"#64a999",Math.PI/2),I(A,-.61,1.609,M+.127,.054,.03,.054,l),I(A,-.61,1.25,M+.13,.041,.13,.041,n);for(const x of[-1,1])I(f,x*.383,1.34,M+.065,.105,.076,.026,"#758ea2");q(f,.627,1.34,M+.082,.146,.155,.056,l),q(A,.627,1.342,M+.117,.091,.037,.091,"#ff925b",Math.PI/2),I("bar",.627,1.159,M+.086,.014,.231,.014,l),I(m,.627,1.036,M+.094,.065,.123,.046,b);const p=.726;shade(h+p*s,a-.764*s,.78,.87),shade(h+p*s,a-.061*s,.74,.74);const u=eqpUnit("obsTable",h,a,i,4.8);u.base(f,p,.377,-.764,.357,.742,.437,"#accace"),u.near(m,p,.767,-.764,.422,.053,.497,"#f1d4ac"),u.far(f,p,.767,-.764,.422,.053,.497,"#f1d4ac"),u.near(f,p,.583,-.54,.327,.213,.019,b),u.near("bar",p,.614,-.522,.15,.028,.024,l),u.near(f,p,.13,-.544,.335,.074,.009,n);const d=eqpUnit("obsSeat",h,a,i,4.4);d.near(m,p,.448,-.061,.37,.084,.425,"#467c8f"),d.far(f,p,.448,-.061,.37,.084,.425,"#467c8f"),d.near(m,.902,.68,-.061,.052,.324,.422,"#6098a6",0,0,-.085),d.far(f,.902,.68,-.061,.052,.324,.422,"#6098a6",0,0,-.085);for(const x of[-1,1])d.base("bar",.869,.349,-.061+x*.166,.028,.687,.029,l),d.base("bar",.581,.22,-.061+x*.166,.028,.43,.029,n),d.near("bar",p,.176,-.061+x*.166,.294,.025,.025,n)}function S(h,a,s){const{base:r,near:i,far:b}=eqpUnit("iv",h,a,s>0?0:Math.PI);shade(h,a,.58,.57),r(A,0,.667,0,.036,1.22,.036,Y),r("bar",0,1.585,0,.019,.711,.019,y),r("bar",0,1.94,0,.29,.027,.027,Y),r("bar",0,.073,0,.351,.028,.034,Y,0,.57),r("bar",0,.073,0,.351,.031,.034,Y,0,-.57);for(const n of[-1,1]){r("bar",.107*n,1.91,0,.018,.068,.018,y),i("bar",.123*n,1.882,0,.047,.013,.017,y),i("bar",.141*n,1.893,0,.013,.025,.016,y);for(const l of[-1,1])i(A,n*.144,.039,l*.092,.068,.04,.068,navy,Math.PI/2,Math.PI/2)}b(f,0,.037,0,.32,.064,.217,y),r(m,.109,1.77,0,.139,.222,.061,"#b4e4ed"),r(f,.109,1.872,0,.142,.022,.063,snow),i(m,.109,1.744,0,.142,.127,.065,"#75c9da"),i(f,.113,1.767,.034,.086,.052,.009,snow),i("bar",.113,1.637,0,.024,.054,.026,Z),i("bar",.113,1.381,0,.01,.463,.01,"#a2cbd1"),i("bar",.057,1.151,0,.119,.013,.013,"#a2cbd1")}return[w,k,S]})();function bedMini({id:F,x:m,y:f,f:A}){const{hinge:Y,blanket:Z,cloth:y}=bedLinen.get(F);model(m,f+A*7.14,15,15.6,.797,.184,snow,cushion);for(const[C,w,k,S,h]of[[.458,-.092,14.75,.184,.916],[.694,.066,11.4,.132,.443]]){const[a,s]=bedSlope(C,w);Y.push(model(m,f+A*s*PX,k,h*PX,a+.198,S,"#fffaf5",cushion,0,A*bedAngle))}Z.push(model(m,f+A*6.91,14.2,14.85,1.002,.256,y,cushion),model(m,f+A*.58,13.65,2.04,1.134,.056,y.clone().lerp(new T.Color("#fffaf5"),.12)))}function bedPoses(F,m,f){const{hinge:A,blanket:Y,number:Z,miniNumber:y,plate:C}=bedLinen.get(F.id),w=F.f,k=[];function S(a,s,r){const i=a===Z||a===y,b=n=>{a.m.copy(n),i?a.ball.copy(plane.boundingSphere).applyMatrix4(n):a.ball.center.setFromMatrixPosition(n)};k.push(n=>b(n?s:r))}for(const a of A){const s=a.pool?.691:.889,r=f-.04*w,i=new T.Matrix4().makeTranslation(m,s,r).multiply(new T.Matrix4().makeRotationX(-bedAngle*w)).multiply(new T.Matrix4().makeTranslation(-m,-s,-r)).multiply(a.m);S(a,a.m.clone(),i)}const h=(a,s,r,i,b,n)=>new T.Matrix4().makeRotationY(n).multiply(new T.Matrix4().makeRotationX(b)).scale(new T.Vector3(r,i,1)).setPosition(m,a,f+w*s);return S(Z,Z.m.clone(),h(.919,.883,.433,.212,-.7,w>0?0:Math.PI)),S(y,h(1.135,.594,.61,.292,-Math.PI/2,0),h(.9,.658,.468,.229,-Math.PI/2,0)),a=>{C.hidden=a;for(const s of Y)s.hidden=!a;for(const s of k)s(a)}}function bedPeople(){const F=[[15642762,3548727,12115697,5410228],[16762269,6041639,16770232,14389858],[14853245,9998489,12183519,4691855]];function m(C,w){const[k,S,h,a]=F[w],s=[],r=[],i=[],b=C?1.25:1,n=C?.88:.21,l=C?.198:0,[q,I]=bedSlope(.657,C?.3921:.3462),H=Math.sin(n),M=Math.cos(n);function p(t,o,c,e){return color.set(e).toArray(i,s.length),s.push(t,o+l,c),s.length/3-1}const u=(t,o,c,e)=>p(b*t/1e3,q+b*(o*M+c*H)/1e3,I+b*(c*M-o*H)/1e3,e),d=(t,o,c,e)=>p(t/1e3,...bedSlope(o/1e3,c/1e3),e);function x(t,o,c,e){for(const[P,j]of o.entries())for(let g=0;g<t;g++){const X=2*Math.PI*g/t,v=s.length/3,U=v-g+(g+1)%t;c(j,Math.sin(X),Math.cos(X),P),P&&!e?.(P,g)&&(o[P-1][1]&&r.push(v-t,U-t,v),j[1]&&r.push(U-t,U,v))}}x(12,[[-180,0,0,46],[-152,106,110,36],[-89,169,158,22],[-39,188,176,15],[18,191,181,9],[96,172,157,6],[161,105,97,1],[187,0,0,0]],([t,o,c,e],P,j)=>u(o*P,t,e+c*j,t===-39&&j>.3&&j<.7?15765882:k),(t,o)=>t>2&&o>=4&&o<8),x(12,[[-166,1],[-130,1],[-23,1],[102,1],[180,1],[218,0]],([t],o,c,e)=>{const P=smooth((c-.04)/.58),j=[92+19*Math.sin(o*7),122-35*o,113+13*Math.cos(o*10)][w],g=smooth((c+.52)/.52),X=w===1&&e<3?g:0,v=w===1?t:mix(t,[-45,-11,39,116,181,218][e],g),U=mix(v,[j,j+19,j+42,j+62,195,218][e],P),L=Math.sqrt(Math.max(0,1-(U/218)**2)),N=e===0&&X?160:214*L+28*X-(e<2&&c<-.2?31*Math.abs(o):0);u(N*o,U-21*X+(e===0&&!X&&c<-.2?52*o*o:0),(199*L+P*(e<3?16:0))*c-9+(e===0&&c<-.2?39*o*o:0),S)});function D(t,o,c,e,P,j,g,X=u){x(4,[[-P,0],[0,1],[P,0]],([v,U],L,N)=>X(t+U*e*L,o+v,c+U*j*N,g))}function V(t,o,c,e,P,j,g=8){const X=(U,L)=>u(U,L,c-.0028*U*U-.0017*L*L,j),v=X(t,o);for(let U=0;U<g;U++){const L=2*Math.PI*U/g;X(t+e*Math.cos(L),o+P*Math.sin(L)),r.push(v,v+U+1,v+(U+1)%g+1)}}function B(t,o){for(let c=0;c<=t;c++){const e=s.length/3;for(const P of[-1,1])o(2*c/t-1,P);c&&r.push(e-2,e,e-1,e-1,e,e+1)}}for(const t of[-1,1])D(t*188,-26,2,32,50,36,k),V(t*73,0,196,w===2?44:36,w===2?43:36,w===2?4997454:4468280),V(t*73,-3,199,w===2?37:34,w===2?36:32,16776436),V(t*70,-1,203,23,29,2432298),V(t*70-7,10,206,8,8,16777215,5),B(3,(o,c)=>{const e=t*74+37*o;u(e,63-12*o*o-4*o*t+c*7,186-.003*e*e,w===2?6837331:S)});B(2,(t,o)=>u(32*t,5*o,w===2?198:187,w===2?4997454:k)),D(0,-39,191,22,20,22,k),B(5,(t,o)=>u(46*t,-92+18*t*t+o*6,183-3*t*t,8862020)),x(8,[[20,202,92,103],[170,226,124,128],[362,239,143,148],[448,212,124,147],[495,100,77,192],[581,81,71,223]],([t,o,c,e],P,j,g)=>d(o*P,t,e+c*j,g<5?h:k));for(const t of[-1,1])B(3,(o,c)=>{const e=(1+o*t)/2;d(t*98*e,366+97*e+10*c,296-18*e-31*e*e,a)}),x(6,[[-340,0,0,186,1061],[-279,90,98,202,1049],[-141,80,87,266,976],[-36,72,72,282,995],[84,65,60,245,1025],[108,46,37,234,1007],[203,63,44,195,980],[258,48,37,179,969],[281,0,0,167,963]],([o,c,e,P,j],g,X,v)=>p((P*t+c*g)/1e3,(j-e*X)/1e3,o/1e3,v<4?h:v===4?a:k)),D(146*t,978,194,33,27,46,k,(o,c,e,P)=>p(o/1e3,c/1e3,e/1e3,P));return eqpSkin(s,r,i)}const f=BEDS.filter(C=>!C.q.lock).map((C,w)=>{const{index:k,x:S,y:h,q:a}=C,s=wx(S),r=wz(h),i=[1,8,5,7,3,10,2,9,4,6].indexOf(a.id==="U"?k:11-k),b=new T.Box3(new T.Vector3(s-.5,0,r-1.05),new T.Vector3(s+.5,1.86,r+1.05)),n=new T.Matrix4().makeRotationY(C.f>0?0:Math.PI).setPosition(s,0,r);return{b:C,rank:i,box:b,m:n,style:w%F.length,set:bedPoses(C,s,r)}});function A(C){const w=F.map((i,b)=>m(C,b)),k=new T.BufferGeometry,S=w[0],h=S.attributes.position.count,a=S.index.count;for(const i of["position","normal","color"]){const b=new T.BufferAttribute(new Float32Array(f.length*h*3),3);k.setAttribute(i,b);for(const[n,{style:l,m:q}]of f.entries()){const I=w[l].attributes[i].clone();i==="position"&&I.applyMatrix4(q),i==="normal"&&I.transformDirection(q),b.array.set(I.array,3*n*h)}}const s=f.map((i,b)=>Uint16Array.from(S.index.array,n=>n+h*b));k.setIndex(new T.BufferAttribute(new Uint16Array(a*f.length),1).setUsage(T.DynamicDrawUsage));let r=-1;return i=>{if(i!==r){let b=0;for(let n=0;n<s.length;n++)i&1<<n&&(k.index.array.set(s[n],b),b+=a);k.index.needsUpdate=!0,k.setDrawRange(0,b),r=i}return k}}const Y=A(!0),Z=A(!1),y=new T.Mesh(Y(0),eqpLinen);return y.name="resting",y.frustumCulled=!1,y.raycast=()=>{},scene.add(y),y.sync=C=>{const w=!arrBusy||arrBusy.old?3:arrBusy.full?10:[3,6,8][arrBusy.level],k=f.find(({b:a})=>a.box===stopCircle||R?.dest.bed===a);let S=0,h=0;for(const[a,s]of f.entries()){const{b:r,box:i,rank:b}=s,n=bounds.intersectsBox(i);if(!fpv||!n){const l=k?.b.q===r.q&&k.rank>=w,q=s===k||b<w-Number(l);q!==s.on&&(s.set(q),s.on=q)}s.on&&n&&(h|=1<<a,S++)}y.geometry=(C?Z:Y)(h),y.count=S,y.visible=S>0},y}/*/bed*/
   // 長側保留螢幕底座高度。內側白色書寫面、外側抬高的檯緣、入口兩翼低檯。
   function obsDesk({base:put,near},span,depth,long,dir){
     const h=long?1.039:.856,e=depth/2,v=e-.102
@@ -3831,13 +3712,13 @@ function build(){
   function bed(x,y,f,c,no,q,node){
     const X=wx(x),Z=wz(y)
     shade(X,Z,2,3.36);shade(X,Z,1.42,2.76)
-    if(no){obsCot(X,Z,f,c);obsBay(X,Z,f,q)}
+    if(no){obsCot(X,Z,f,c,node);obsBay(X,Z,f,q)}
     else eqpCot(X,Z,f>0?0:Math.PI,.98,2.098,c,.789)
     if(no){
       const h=Z-1.034*f
       soft(1.1,.6,.045,X,1.91,h,'#fff')
       sign(q,String(no),c,X,1.91,h+.036*f,f>0?0:Math.PI,1.04,.54,node)
-      instance('bed'+node,plane,letters(no,c),X,.795,Z+.44*f,.85,.44,1,null,-Math.PI/2,f>0?0:Math.PI)
+      bedLinen.get(node).number=instance('bed'+node,plane,letters(no,c),X,.936,Z+.538*f,.733,.344,1,null,-Math.PI/2,f>0?0:Math.PI)
     }
     // 點滴架放在靠床頭的一側，床尾留給迎接者。
     const pole=X-f*.685,b=Z-f*.57
@@ -5039,18 +4920,22 @@ function build(){
       model(x,z,w,d,.89,.21,snow,rim);model(x,z,w+1,d+1,1.04,.146,c,modelWall)
     }
     for(const d of CLINICS)if(allowed(d.id))cliMapDesk(d)
-    function cot(x,z,f,c,horizontal=false,box=null){
+    function cot(x,z,f,c,horizontal=false,box=null,ward=null){
       const sx=box?(box[2]-box[0])/((horizontal?31:15)+.6):1,sz=box?(box[3]-box[1])/((horizontal?15:31)+.6):1
       const part=(u,v,w,d,y,h,t,geo)=>model(x+(horizontal?v:u)*sx,z+(horizontal?u:v)*sz,(horizontal?d:w)*sx,(horizontal?w:d)*sz,y,h,t,geo)
       pool(x,z,horizontal?44:24,horizontal?25:45)
-      part(0,0,15,31,.42,.57,'#7798a7');part(0,0,15,31,.742,.294,snow,cushion)
-      part(0,f*5.5,14,18,.955,.231,c,cushion)
-      part(0,-f*10,11.4,6.4,.974,.244,'#fffaf5',cushion)
-      part(0,-f*2,14.3,2.1,1.07,.068,'#eaf5fc')
+      part(0,0,15,31,.42,.57,'#7798a7')
+      if(ward)bedMini(ward)
+      else{
+        part(0,0,15,31,.742,.294,snow,cushion)
+        part(0,f*5.5,14,18,.955,.231,c,cushion)
+        part(0,-f*10,11.4,6.4,.974,.244,'#fffaf5',cushion)
+        part(0,-f*2,14.3,2.1,1.07,.068,'#eaf5fc')
+      }
       for(const i of [-1,1])part(i*7.13,-f*6,1.24,13,.904,.17,'#a7bac1')
     }
     cliEmergency()
-    for(const b of BEDS)if(!b.q.lock)cot(b.x,b.y,b.f,b.q.c)
+    for(const b of BEDS)if(!b.q.lock)cot(b.x,b.y,b.f,b.q.c,false,null,b)
     for(const [k,x,z,f] of EXAM_BEDS)if(!byId[k].lock)cot(x,z,f,'#3194ba')
     for(const b of extraCots)if(!b.q.lock){
       if(cliBay(b))cliMapBed(b)
@@ -5075,13 +4960,15 @@ function build(){
     // 近看時沿被面放正床號，沿用步行版材質，所有床號都朝向地圖下緣。
     for(const b of allBeds)if(!b.q.lock){
       const [l,t,r,d]=b.box,w=Math.min(16,r-l-1.8),x=b.x+(b.horizontal?b.f*5:0),z=b.y+(b.horizontal?0:b.f*4)
-      instance('miniBed'+b.id,plane,letters(b.n,b.q.c),wx(x),1.076,wz(z),w/PX,Math.min(7,w*.47)/PX,1,null,-Math.PI/2)
+      const item=instance('miniBed'+b.id,plane,letters(b.n,b.q.c),wx(x),1.076,wz(z),w/PX,Math.min(7,w*.47)/PX,1,null,-Math.PI/2)
+      if(bedLinen.has(b.id))bedLinen.get(b.id).miniNumber=item
     }
     const index=scene.children.length
     flush()
     miniatures.push(...scene.children.slice(index))
   }
   miniature()
+  const resting=bedPeople()
   let now=0,slowMode=false,featured=null,hot=0
   let greeting=null,since=0
   function gesture(actor,a,wave){
@@ -6155,7 +6042,7 @@ function build(){
     animateArrows();fpvUI.mark()
     const bake=walk&&!baked&&renderer.shadowMap.enabled
     if(bake){renderer.shadowMap.needsUpdate=true;baked=true}
-    if(walk||updateMap)cull(walk,bake)
+    if(walk||updateMap)cull(walk,bake,resting)
     askUniforms(walk)
     if(!askBox.hidden&&!askState)askHints()
     docMarkers()
@@ -6678,7 +6565,7 @@ function build(){
     get s(){return s},get mode(){return mode},get playback(){return playback()},get idle(){return !tw||tw.paused},get R(){return R},get cam(){return cam},
     stats(){
       const {calls,triangles}=renderer.info.render
-      return {calls,drawCalls:calls,triangles,peakCalls,peakTriangles,slowMode,qualityLevel,
+      return {resting:resting.count,calls,drawCalls:calls,triangles,peakCalls,peakTriangles,slowMode,qualityLevel,
         textureBytes:Math.ceil(texBytes),pixelRatio:renderer.getPixelRatio(),firstFrameMs,
         shadows:renderer.shadowMap.enabled,reflections:!!floorMat.envMap,shadowAutoUpdate:renderer.shadowMap.autoUpdate}
     }
@@ -6689,6 +6576,7 @@ function build(){
   new ResizeObserver(resize).observe(document.documentElement)
   // 導航開始至首次送出畫面之後的下一個繪製機會，含載入three.js的時間。
   requestAnimationFrame(()=>requestAnimationFrame(()=>{firstFrameMs=Math.round(performance.now())}))
+  redrawBeds=()=>{framed=null;render(0)}
   requestAnimationFrame(tick);return api
 }
 window.__plot=plot;window.__G=layout
