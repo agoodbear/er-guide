@@ -1946,36 +1946,37 @@ $('previewClinic').onclick=()=>{
   playRoute()
 }
 /* busy 開始。忙碌程度只和本院平常比，級距取自近30天每小時紀錄（待住院中位數4、第75百分位11）。
-   BUSY_URL留空就顯示示意數字。資料超過3小時不顯示。 */
+   BUSY_URL留空就顯示示意數字。資料超過3小時不分級，只列最後一筆並寫明時間；超過24小時不顯示。 */
 // 網站部署常慢幾小時，先讀原始檔，讀不到或過期才讀網站上的備援。
 const BUSY_URL='https://raw.githubusercontent.com/agoodbear/tw-er-ref-2x9k/main/data/congestion-latest.json'
 const BUSY_BACKUP='https://agoodbear.com/tw-er-ref-2x9k/data/congestion-latest.json'
 const BUSY_ID='0434010518'
-const BUSY_AT=[5,12],BUSY_OLD=3*36e5
+const BUSY_AT=[5,12],BUSY_OLD=3*36e5,BUSY_GONE=24*36e5
 const BUSY_WORDS=[['平常','#007a6c'],['有點忙','#94600a'],['很忙','#b3263a']]
 function busyRead(data,time){
   const h=data?.hospitals?.find(h=>h.id===BUSY_ID),at=Date.parse(String(data?.sysdate).replace(' ','T')+':00+08:00')
   const n=[h?.wait_see,h?.wait_admit,h?.wait_icu]
-  if(!h||typeof h.full!=='boolean'||n.some(v=>!Number.isInteger(v)||v<0)||!(time-at<BUSY_OLD&&at-time<6e5))return null
-  return {time:at,full:h.full,see:n[0],admit:n[1],icu:n[2],at:data.sysdate.slice(11,16),level:h.full||n[1]>=BUSY_AT[1]?2:n[1]>=BUSY_AT[0]?1:0}
+  if(!h||typeof h.full!=='boolean'||n.some(v=>!Number.isInteger(v)||v<0)||!(time-at<BUSY_GONE&&at-time<6e5))return null
+  return {time:at,full:h.full,see:n[0],admit:n[1],icu:n[2],at:data.sysdate.slice(11,16),day:+data.sysdate.slice(5,7)+'/'+ +data.sysdate.slice(8,10),old:time-at>=BUSY_OLD,level:h.full||n[1]>=BUSY_AT[1]?2:n[1]>=BUSY_AT[0]?1:0}
 }
 let busyAt=0,arrBusy
 function arrAge(){
-  if(!arrBusy||arrBusy.sample)return
+  if(!arrBusy||arrBusy.sample||arrBusy.old&&Date.now()-arrBusy.time<BUSY_GONE)return
   const m=Math.floor((Date.now()-arrBusy.time)/60000)
-  if(m*60000>=BUSY_OLD)return busyShow(null)
+  if(m*60000>=BUSY_OLD)return busyShow(m*60000<BUSY_GONE?{...arrBusy,old:true}:null)
   $('busyTime').textContent=arrBusy.at+'，'+(m<1?'剛剛':'約'+(m<60?m+'分鐘':Math.round(m/60)+'小時')+'前')
 }
 function busyShow(b){
   arrBusy=b
-  const [word,ink]=b?BUSY_WORDS[b.level]:['目前沒有最新資料','']
+  const old=b?.old,last=old?b.day+' '+b.at:''
+  const [word,ink]=old?['暫停更新','']:b?BUSY_WORDS[b.level]:['目前沒有最新資料','']
   $('busy').style.setProperty('--busy',ink||'#8b93a5')
   $('busyWord').textContent=word
-  $('busyTime').textContent=b?.sample?'示意數字':''
-  document.querySelectorAll?.('.busyBars i').forEach((e,i)=>e.classList.toggle('on',!!b&&i<=b.level))
-  $('busyLead').textContent='看診順序依病情輕重，不是先來先看。'+(b?word+'。'+(b.sample?'以下是示意數字。':'這是'+b.at+'的資料，更新時間不固定。'):'目前沒有最新資料，請看現場狀況或詢問工作人員。')
+  $('busyTime').textContent=b?.sample?'示意數字':old?'最後'+last:''
+  document.querySelectorAll?.('.busyBars i').forEach((e,i)=>e.classList.toggle('on',!!b&&!old&&i<=b.level))
+  $('busyLead').textContent='看診順序依病情輕重，不是先來先看。'+(old?'資料來源暫停更新，以下是'+last+'的數字，不是現在的情形。請看現場狀況或詢問工作人員。':b?word+'。'+(b.sample?'以下是示意數字。':'這是'+b.at+'的資料，更新時間不固定。'):'目前沒有最新資料，請看現場狀況或詢問工作人員。')
   $('busyList').innerHTML=b?[['通報急診滿床',b.full?'有':'沒有'],['等看診',b.see+'人'],['等住院病床',b.admit+'人'],['等加護病房',b.icu+'人']].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join(''):''
-  $('busyNote').textContent=b&&!b.sample?'忙碌程度是和這裡平常比較，數字來自健保署公開資料。':''
+  $('busyNote').textContent=!b||b.sample?'':(old?'':'忙碌程度是和這裡平常比較，')+'數字來自健保署公開資料。'
   arrAge()
 }
 async function busyLoad(){
@@ -1984,8 +1985,8 @@ async function busyLoad(){
   busyAt=Date.now()
   // 全頁唯一的連外讀取，不帶使用者資料、cookie與來源頁。
   for(const url of [BUSY_URL,BUSY_BACKUP]){
-    try{const r=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(r.ok)b=busyRead(await r.json(),Date.now())}catch{}
-    if(b)break
+    try{const r=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(r.ok){const n=busyRead(await r.json(),Date.now());if(n&&!(b?.time>=n.time))b=n}}catch{}
+    if(b&&!b.old)break
   }
   busyShow(b)
 }
