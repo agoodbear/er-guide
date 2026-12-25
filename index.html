@@ -1821,7 +1821,9 @@ $('previewClinic').onclick=()=>{
 }
 /* busy 開始。忙碌程度只和本院平常比，級距取自近30天每小時紀錄（待住院中位數4、第75百分位11）。
    BUSY_URL留空就顯示示意數字。資料超過3小時不顯示。 */
-const BUSY_URL='https://agoodbear.com/tw-er-ref-2x9k/data/congestion-latest.json'
+// 網站部署常慢幾小時，先讀原始檔，讀不到或過期才讀網站上的備援。
+const BUSY_URL='https://raw.githubusercontent.com/agoodbear/tw-er-ref-2x9k/main/data/congestion-latest.json'
+const BUSY_BACKUP='https://agoodbear.com/tw-er-ref-2x9k/data/congestion-latest.json'
 const BUSY_ID='0434010518'
 const BUSY_AT=[5,12],BUSY_OLD=3*36e5
 const BUSY_WORDS=[['平常','#007a6c'],['有點忙','#94600a'],['很忙','#b3263a']]
@@ -1847,7 +1849,10 @@ async function busyLoad(){
   let b=null
   busyAt=Date.now()
   // 全頁唯一的連外讀取，不帶使用者資料、cookie與來源頁。
-  try{const r=await fetch(BUSY_URL,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(r.ok)b=busyRead(await r.json(),Date.now())}catch{}
+  for(const url of [BUSY_URL,BUSY_BACKUP]){
+    try{const r=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});if(r.ok)b=busyRead(await r.json(),Date.now())}catch{}
+    if(b)break
+  }
   busyShow(b)
 }
 $('busy').onclick=()=>$('busyPanel').showModal()
